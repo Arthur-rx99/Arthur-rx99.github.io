@@ -4,117 +4,110 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Arthur ROUX - Portfolio restauration</title>
+    <title>Arthur Roux, la carte de mes expériences en restauration</title>
     <meta name="description"
-        content="Portfolio d'Arthur ROUX retraçant mon parcours en restauration et hôtellerie de luxe.">
+        content="Le parcours d'Arthur Roux en restauration et hôtellerie de luxe, présenté comme une carte de bar.">
+    <meta name="theme-color" content="#17302A">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:wght@500;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Karla:ital,wght@0,400;0,500;1,400&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <link rel="icon" type="image/png" href="img/cocktail.png">
 </head>
 
-<body id="page-top">
+<body>
 
-    <canvas id="bg-canvas" aria-hidden="true"></canvas>
-
-    <!-- NAVIGATION -->
-    <nav class="navbar">
-        <a class="brand" href="#page-top">ARTHUR ROUX</a>
-        <ul class="nav-links">
-            <li><a href="#accueil">Accueil</a></li>
-            <li><a href="#parcours">Parcours</a></li>
-        </ul>
-    </nav>
-
-    <!-- HEADER -->
-    <header class="hero" id="accueil">
-        <div class="hero-content">
-            <p class="hero-sub">Arthur ROUX · Restauration &amp; Hôtellerie</p>
-            <h1>Un parcours au service de l'excellence</h1>
-            <p class="hero-text">Du café à l'Hôtel 5*, découvrez mes expériences en restauration, étape après étape.</p>
-            <a class="btn" href="#parcours">Découvrir mon parcours</a>
-        </div>
+    <header class="topbar">
+        <a class="brand" href="#carte">Arthur Roux</a>
+        <a class="topbar-contact" href="mailto:arthurroux99@gmail.com">M'écrire</a>
     </header>
 
-    <!-- PARCOURS -->
-    <section class="section" id="parcours">
-        <div class="container">
-            <h2 class="section-title">Expériences</h2>
-            <h3 class="section-subtitle">Voici mes expériences en hôtellerie & restaurations.</h3>
+    <main class="table">
+        <div class="carte-wrap">
 
-            <ul class="timeline">
-                <li class="inverted reveal">
-                    <span class="tl-dot"></span>
-                    <article class="timeline-panel">
-                        <a class="photo" href="https://amazoniaparis.fr/" target="_blank" rel="noopener">
-                            <img src="img/amazonia.jpg" data-base="img/amazonia" alt="Restaurant Amazonia">
-                        </a>
-                        <div class="info">
-                            <h4 class="year">2026</h4>
-                            <h4 class="place"><a href="https://amazoniaparis.fr/" target="_blank" rel="noopener">Restaurant Amazonia <span class="ext">↗</span></a></h4>
-                            <p class="job">Chef de rang</p>
-                            <p>Brasserie touristique proche de la Tour Eiffel, où j’ai contribué à l’ouverture de
-                                l’établissement et à la mise en place du service.</p>
+            <article class="carte" id="carte" aria-labelledby="carte-titre">
+                <header class="carte-head">
+                    <h1 id="carte-titre">La carte</h1>
+                    <p class="carte-intro">Quatre maisons, du bar d'une ancienne église de Dublin aux bars des palaces
+                        parisiens. Servies dans l'ordre, de la plus récente à la première.</p>
+                </header>
+
+                <ol class="entrees">
+                    <li class="entree" data-photo="img/amazonia.webp" data-alt="Salle du restaurant Amazonia">
+                        <div class="entree-ligne">
+                            <h2><a href="https://amazoniaparis.fr/" target="_blank" rel="noopener">Amazonia</a></h2>
+                            <span class="leader" aria-hidden="true"></span>
+                            <time datetime="2026">2026</time>
                         </div>
-                    </article>
-                </li>
+                        <p class="poste">Chef de rang</p>
+                        <p class="desc">Brasserie touristique au pied de la tour Eiffel. J'ai participé à l'ouverture
+                            de la maison et à la mise en place du service.</p>
+                        <p class="ingredients">Ouverture, mise en place, service en salle</p>
+                        <img class="photo-inline" src="img/amazonia.webp" alt="Salle du restaurant Amazonia"
+                            loading="lazy" width="640" height="400">
+                    </li>
 
-                <li class="reveal">
-                    <span class="tl-dot"></span>
-                    <article class="timeline-panel">
-                        <a class="photo" href="https://www.hotelsbarriere.com/collection-fouquet-s/paris/restaurants-et-bars/joy-bar" target="_blank" rel="noopener">
-                            <img src="img/fouquets.webp" data-base="img/fouquets-hotel" alt="Fouquet's Hôtel 5*">
-                        </a>
-                        <div class="info">
-                            <h4 class="year">2025</h4>
-                            <h4 class="place"><a href="https://www.hotelsbarriere.com/collection-fouquet-s/paris/restaurants-et-bars/joy-bar" target="_blank" rel="noopener">Fouquet's Hôtel <span class="stars">★★★★★</span> <span class="ext">↗</span></a></h4>
-                            <p class="job">Barman</p>
-                            <p>Établissement prestigieux où j’ai appris l’art de la création de cocktails, dans
-                                l’exigence d’un Hôtel 5*.</p>
+                    <li class="entree" data-photo="img/fouquets.webp" data-alt="Le Joy Bar du Fouquet's">
+                        <div class="entree-ligne">
+                            <h2><a href="https://www.hotelsbarriere.com/collection-fouquet-s/paris/restaurants-et-bars/joy-bar"
+                                    target="_blank" rel="noopener">Fouquet's</a></h2>
+                            <span class="leader" aria-hidden="true"></span>
+                            <time datetime="2025">2025</time>
                         </div>
-                    </article>
-                </li>
+                        <p class="poste">Barman, hôtel cinq étoiles</p>
+                        <p class="desc">Au Joy Bar du Fouquet's, j'ai appris l'art de la création de cocktails avec
+                            l'exigence d'un palace.</p>
+                        <p class="ingredients">Mixologie, service palace, clientèle internationale</p>
+                        <img class="photo-inline" src="img/fouquets.webp" alt="Le Joy Bar du Fouquet's"
+                            loading="lazy" width="640" height="400">
+                    </li>
 
-                <li class="inverted reveal">
-                    <span class="tl-dot"></span>
-                    <article class="timeline-panel">
-                        <a class="photo" href="https://www.hyattrestaurants.com/fr/paris/bar/officine-du-louvre" target="_blank" rel="noopener">
-                            <img src="img/officine.jpg" data-base="img/hotel-du-louvre" alt="Hôtel du Louvre 5*">
-                        </a>
-                        <div class="info">
-                            <h4 class="year">2024</h4>
-                            <h4 class="place"><a href="https://www.hyattrestaurants.com/fr/paris/bar/officine-du-louvre" target="_blank" rel="noopener">Hôtel du Louvre <span class="stars">★★★★★</span> <span class="ext">↗</span></a></h4>
-                            <p class="job">Barman</p>
-                            <p>Lieu mythique où j’ai fait mes premiers pas dans l’hôtellerie de luxe.</p>
+                    <li class="entree" data-photo="img/officine.jpg" data-alt="L'Officine du Louvre">
+                        <div class="entree-ligne">
+                            <h2><a href="https://www.hyattrestaurants.com/fr/paris/bar/officine-du-louvre"
+                                    target="_blank" rel="noopener">Hôtel du Louvre</a></h2>
+                            <span class="leader" aria-hidden="true"></span>
+                            <time datetime="2024">2024</time>
                         </div>
-                    </article>
-                </li>
+                        <p class="poste">Barman, hôtel cinq étoiles</p>
+                        <p class="desc">À l'Officine du Louvre, un lieu mythique, j'ai fait mes premiers pas dans
+                            l'hôtellerie de luxe.</p>
+                        <p class="ingredients">Bar d'hôtel, cocktails classiques</p>
+                        <img class="photo-inline" src="img/officine.jpg" alt="L'Officine du Louvre" loading="lazy"
+                            width="640" height="400">
+                    </li>
 
-                <li class="reveal">
-                    <span class="tl-dot"></span>
-                    <article class="timeline-panel">
-                        <a class="photo" href="https://www.thechurch.ie/" target="_blank" rel="noopener">
-                            <img src="img/church.jpg" data-base="img/church" alt="The Church Café">
-                        </a>
-                        <div class="info">
-                            <h4 class="year">2023</h4>
-                            <h4 class="place"><a href="https://www.thechurch.ie/" target="_blank" rel="noopener">The Church Café <span class="ext">↗</span></a></h4>
-                            <p class="job">Barman</p>
-                            <p>Ancienne église transformée en gigantesque bar-restaurant, avec un très gros flux de
-                                clients, où j’ai appris l’anglais.</p>
+                    <li class="entree" data-photo="img/church.jpg" data-alt="Intérieur de The Church à Dublin">
+                        <div class="entree-ligne">
+                            <h2><a href="https://www.thechurch.ie/" target="_blank" rel="noopener">The Church</a></h2>
+                            <span class="leader" aria-hidden="true"></span>
+                            <time datetime="2023">2023</time>
                         </div>
-                    </article>
-                </li>
+                        <p class="poste">Barman</p>
+                        <p class="desc">Une ancienne église de Dublin devenue un immense bar-restaurant. Un très gros
+                            débit de clients, et l'anglais appris au comptoir.</p>
+                        <p class="ingredients">Gros débit, anglais, travail en équipe</p>
+                        <img class="photo-inline" src="img/church.jpg" alt="Intérieur de The Church à Dublin"
+                            loading="lazy" width="640" height="400">
+                    </li>
+                </ol>
 
-            </ul>
+                <footer class="carte-pied">
+                    <p>Basé à Paris. Disponible pour un poste en salle ou au bar.</p>
+                    <p class="contact"><a href="mailto:arthurroux99@gmail.com">arthurroux99@gmail.com</a></p>
+                </footer>
+            </article>
+
+            <figure class="sous-verre" aria-hidden="true">
+                <img src="" alt="">
+            </figure>
         </div>
-    </section>
+    </main>
 
-    <footer>
-        <p>© Arthur ROUX | 2026</p>
+    <footer class="site-pied">
+        <p>© Arthur Roux, 2026</p>
     </footer>
 
     <script src="script.js"></script>
