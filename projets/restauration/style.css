@@ -3,49 +3,41 @@
    ========================================================= */
 
 :root {
-  /* couleurs */
-  --vert: #17302A;        /* fond : le zinc / le feutre du bar */
+  --vert: #17302A;
   --vert-profond: #10231E;
-  --laiton: #B89452;      /* filets, pointillés */
-  --papier: #EEE7D8;      /* la carte */
-  --bordeaux: #6E1F2A;    /* postes et millésimes */
-  --encre: #1C1A17;       /* texte principal */
-  --encre-douce: #5A5249; /* texte secondaire (6:1 sur le papier) */
+  --laiton: #B89452;
+  --laiton-clair: rgba(184, 148, 82, .4);
+  --papier: #EEE7D8;
+  --bordeaux: #6E1F2A;
+  --encre: #1C1A17;
+  --encre-douce: #5A5249;   /* 6:1 sur le papier */
 
-  /* typo */
-  --display: 'Bodoni Moda', 'Didot', 'Bodoni 72', Georgia, serif;
-  --texte: 'Karla', 'Helvetica Neue', Arial, sans-serif;
+  --serif: 'Newsreader', Georgia, 'Times New Roman', serif;
 
-  /* mouvement */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-entree: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-*,
-*::before,
-*::after { box-sizing: border-box; }
-
+*, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 
 body {
   margin: 0;
   min-height: 100vh;
-  font-family: var(--texte);
-  font-size: 1rem;
-  line-height: 1.6;
+  font-family: var(--serif);
+  font-size: 1.0625rem;
+  line-height: 1.65;
   color: var(--papier);
   background-color: var(--vert);
-  /* une seule lumière, comme une lampe au-dessus du comptoir */
   background-image: radial-gradient(ellipse 70% 55% at 50% 0%, #1F3E35 0%, var(--vert) 60%, var(--vert-profond) 100%);
   background-attachment: fixed;
 }
 
 ::selection { background: var(--bordeaux); color: var(--papier); }
 
-h1, h2, p, ol, figure { margin: 0; }
-ol { padding: 0; list-style: none; }
+h1, h2, h3, p, ol, ul, dl, dd, figure { margin: 0; }
+ol, ul { padding: 0; list-style: none; }
 img { display: block; max-width: 100%; }
-
 a { color: inherit; }
 
 :focus-visible {
@@ -64,7 +56,6 @@ a { color: inherit; }
 }
 
 .brand {
-  font-family: var(--display);
   font-style: italic;
   font-size: 1.375rem;
   text-decoration: none;
@@ -72,7 +63,6 @@ a { color: inherit; }
 }
 
 .topbar-contact {
-  font-size: 0.9375rem;
   color: var(--laiton);
   text-decoration: none;
   padding: 10px 0;
@@ -80,45 +70,18 @@ a { color: inherit; }
   transition: border-color 150ms ease;
 }
 
-.contact {
-  margin-top: 12px;
-  font-family: var(--display);
-  font-style: italic;
-  font-size: 1.25rem;
-}
-
-.contact a {
-  color: var(--bordeaux);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
-  text-decoration-color: rgba(110, 31, 42, .35);
-  transition: text-decoration-color 150ms ease;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .topbar-contact:hover { border-bottom-color: var(--laiton); }
-  .contact a:hover { text-decoration-color: var(--bordeaux); }
-}
-
 /* ---------- la carte ---------- */
-.table {
-  padding: 0 24px 96px;
-}
-
-.carte-wrap {
-  position: relative;
-  max-width: 780px;
-  margin: 0 auto;
-}
+.table { padding: 0 24px 96px; }
 
 .carte {
   position: relative;
+  max-width: 980px;
+  margin: 0 auto;
   background: var(--papier);
   color: var(--encre);
   border: 1px solid var(--laiton);
   border-radius: 3px;
-  padding: 72px 88px 56px;
+  padding: 80px 80px 64px;
   box-shadow:
     0 2px 4px rgba(0, 0, 0, .18),
     0 30px 60px -12px rgba(0, 0, 0, .5);
@@ -133,38 +96,136 @@ a { color: inherit; }
   pointer-events: none;
 }
 
+/* ---------- en-tête de la carte ---------- */
 .carte-head {
   text-align: center;
-  padding-bottom: 48px;
-  border-bottom: 1px solid var(--laiton);
+  padding-bottom: 56px;
+}
+
+.maison {
+  font-style: italic;
+  font-size: 1.125rem;
+  color: var(--bordeaux);
+  margin-bottom: 8px;
 }
 
 h1 {
-  font-family: var(--display);
   font-weight: 400;
-  font-size: clamp(3.5rem, 9vw, 5.5rem);
+  font-size: clamp(3.5rem, 9vw, 6rem);
   line-height: 1;
-  letter-spacing: -0.02em;
-  margin-bottom: 20px;
+  letter-spacing: -0.025em;
+  margin-bottom: 24px;
 }
 
 .carte-intro {
-  max-width: 32rem;
+  max-width: 30rem;
   margin: 0 auto;
-  font-size: 1.0625rem;
-  line-height: 1.65;
+  font-size: 1.1875rem;
   color: var(--encre-douce);
   text-wrap: balance;
 }
 
-/* ---------- les entrées ---------- */
-.entree {
-  padding: 36px 0;
+/* « Service depuis 2018 », encadré de deux filets */
+.depuis {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 32px;
+  font-style: italic;
+  font-size: 0.9375rem;
+  color: var(--encre-douce);
 }
 
-.entree + .entree {
-  border-top: 1px solid rgba(184, 148, 82, .4);
+.depuis::before,
+.depuis::after {
+  content: "";
+  width: 56px;
+  height: 1px;
+  background: var(--laiton);
 }
+
+/* ---------- rubriques ---------- */
+.rubrique {
+  padding: 56px 0 8px;
+  border-top: 1px solid var(--laiton);
+}
+
+h2 {
+  font-weight: 400;
+  font-style: italic;
+  font-size: 2.25rem;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--bordeaux);
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.rubrique-note {
+  text-align: center;
+  font-style: italic;
+  font-size: 0.9375rem;
+  color: var(--encre-douce);
+  margin: -28px 0 32px;
+}
+
+/* apéritif */
+.aperitif {
+  max-width: 38rem;
+  margin: 0 auto 40px;
+  font-size: 1.1875rem;
+  line-height: 1.7;
+  text-align: center;
+  text-wrap: pretty;
+}
+
+.fiche {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--laiton-clair);
+  border-bottom: 1px solid var(--laiton-clair);
+  margin-bottom: 48px;
+}
+
+.fiche > div {
+  padding: 20px 16px;
+  text-align: center;
+}
+
+.fiche > div + div { border-left: 1px solid var(--laiton-clair); }
+
+.fiche dt {
+  font-style: italic;
+  font-size: 0.9375rem;
+  color: var(--encre-douce);
+}
+
+.fiche dd { font-weight: 500; }
+
+/* ---------- les maisons ---------- */
+.entree {
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+  gap: 40px;
+  align-items: start;
+  padding: 40px 0;
+}
+
+.entree + .entree { border-top: 1px solid var(--laiton-clair); }
+.entree:first-child { padding-top: 0; }
+
+.photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border: 6px solid #FBF7EE;
+  outline: 1px solid rgba(184, 148, 82, .55);
+  box-shadow: 0 1px 2px rgba(28, 26, 23, .12), 0 8px 18px -8px rgba(28, 26, 23, .35);
+}
+
+.entree-texte { padding-top: 4px; }
 
 .entree-ligne {
   display: flex;
@@ -173,15 +234,14 @@ h1 {
   margin-bottom: 6px;
 }
 
-h2 {
-  font-family: var(--display);
+h3 {
   font-weight: 500;
-  font-size: 2.125rem;
+  font-size: 2rem;
   line-height: 1.15;
   letter-spacing: -0.01em;
 }
 
-h2 a {
+h3 a {
   text-decoration: none;
   background-image: linear-gradient(var(--encre), var(--encre));
   background-size: 0% 1px;
@@ -190,6 +250,8 @@ h2 a {
   transition: background-size 220ms var(--ease-out);
 }
 
+h3 a:focus-visible { background-size: 100% 1px; }
+
 .leader {
   flex: 1;
   min-width: 24px;
@@ -197,48 +259,112 @@ h2 a {
   transform: translateY(-6px);
 }
 
-time {
-  font-family: var(--display);
+.annees {
+  flex-shrink: 0;
   font-style: italic;
-  font-size: 1.625rem;
+  font-size: 1.375rem;
   color: var(--bordeaux);
   font-variant-numeric: lining-nums tabular-nums;
+  white-space: nowrap;
 }
 
 .poste {
-  font-family: var(--display);
   font-style: italic;
-  font-size: 1.1875rem;
+  font-size: 1.125rem;
   color: var(--bordeaux);
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 
 .desc {
-  max-width: 33rem;
+  max-width: 34rem;
   text-wrap: pretty;
 }
 
-.ingredients {
-  margin-top: 8px;
-  font-style: italic;
-  font-size: 0.9375rem;
+.missions {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px dotted var(--laiton-clair);
+  font-size: 1rem;
   color: var(--encre-douce);
 }
 
-.photo-inline {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-  margin-top: 20px;
+.missions li {
+  position: relative;
+  padding-left: 20px;
 }
 
+.missions li + li { margin-top: 4px; }
+
+/* petit losange laiton, comme un fleuron d'imprimeur */
+.missions li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.72em;
+  width: 5px;
+  height: 5px;
+  background: var(--laiton);
+  transform: rotate(45deg);
+}
+
+/* ---------- savoir-faire ---------- */
+.savoir {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px;
+  margin-bottom: 48px;
+  text-align: center;
+}
+
+.savoir h3 {
+  font-size: 1.5rem;
+  margin-bottom: 8px;
+}
+
+.savoir p {
+  color: var(--encre-douce);
+  text-wrap: balance;
+}
+
+/* ---------- formation ---------- */
+.formation {
+  max-width: 44rem;
+  margin: 0 auto 48px;
+}
+
+.formation li + li { margin-top: 28px; }
+
+.formation h3 { font-size: 1.375rem; }
+.formation .annees { font-size: 1.125rem; }
+.formation p { color: var(--encre-douce); }
+
+/* ---------- pied de carte ---------- */
 .carte-pied {
   border-top: 1px solid var(--laiton);
-  padding-top: 28px;
+  padding-top: 40px;
   text-align: center;
-  font-size: 0.9375rem;
   color: var(--encre-douce);
+}
+
+.contact {
+  margin-top: 8px;
+  font-style: italic;
+  font-size: 1.5rem;
+}
+
+.contact a,
+.contact-autre a {
+  color: var(--bordeaux);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  text-decoration-color: rgba(110, 31, 42, .35);
+  transition: text-decoration-color 150ms ease;
+}
+
+.contact-autre {
+  margin-top: 4px;
+  font-size: 1rem;
 }
 
 .site-pied {
@@ -248,67 +374,17 @@ time {
   color: #C9C0AE;
 }
 
-/* ---------- le sous-verre (photo au survol) ----------
-   Seulement avec une souris et assez de place à droite de la carte.
-   Sinon les photos restent dans la carte. */
-.sous-verre { display: none; }
-
-@media (hover: hover) and (pointer: fine) and (min-width: 1180px) {
-  .photo-inline { display: none; }
-
-  .sous-verre {
-    display: block;
-    position: absolute;
-    top: 0;
-    left: calc(100% - 36px);
-    width: 232px;
-    height: 232px;
-    border-radius: 50%;
-    overflow: hidden;
-    border: 8px solid var(--papier);
-    box-shadow: 0 14px 28px rgba(0, 0, 0, .45);
-    pointer-events: none;
-    opacity: 0;
-    transform: rotate(-6deg) scale(0.95);
-    transition:
-      opacity 150ms ease,
-      transform 150ms ease;
-  }
-
-  .sous-verre.visible {
-    opacity: 1;
-    transform: rotate(-6deg) scale(1);
-    transition:
-      opacity 220ms var(--ease-out),
-      transform 220ms var(--ease-out);
-  }
-
-  .sous-verre img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  .entree:hover h2 a,
-  h2 a:focus-visible { background-size: 100% 1px; }
+@media (hover: hover) and (pointer: fine) {
+  .topbar-contact:hover { border-bottom-color: var(--laiton); }
+  h3 a:hover { background-size: 100% 1px; }
+  .contact a:hover,
+  .contact-autre a:hover { text-decoration-color: var(--bordeaux); }
 }
 
 /* ---------- le seul moment animé : la carte qu'on pose sur le comptoir ---------- */
 @media (prefers-reduced-motion: no-preference) {
-  .carte {
-    animation: carte-posee 800ms var(--ease-entree) both;
-  }
-  .carte-head,
-  .entree,
-  .carte-pied {
-    animation: ligne-imprimee 520ms var(--ease-out) both;
-  }
-  .carte-head { animation-delay: 300ms; }
-  .entree:nth-child(1) { animation-delay: 380ms; }
-  .entree:nth-child(2) { animation-delay: 440ms; }
-  .entree:nth-child(3) { animation-delay: 490ms; }
-  .entree:nth-child(4) { animation-delay: 530ms; }
-  .carte-pied { animation-delay: 560ms; }
+  .carte { animation: carte-posee 800ms var(--ease-entree) both; }
+  .carte-head { animation: ligne-imprimee 520ms var(--ease-out) 300ms both; }
 }
 
 @keyframes carte-posee {
@@ -321,23 +397,38 @@ time {
   to   { opacity: 1; transform: none; }
 }
 
-/* ---------- tablette et mobile ---------- */
-@media (max-width: 760px) {
-  .topbar { padding: 20px 24px 28px; }
-
-  .table { padding: 0 12px 64px; }
-
-  .carte { padding: 48px 28px 40px; }
-  .carte::before { inset: 8px; }
-  .carte-head { padding-bottom: 32px; }
-
-  h2 { font-size: 1.625rem; }
-  time { font-size: 1.25rem; }
-  .poste { font-size: 1.0625rem; }
-  .entree { padding: 28px 0; }
+/* ---------- tablette ---------- */
+@media (max-width: 860px) {
+  .carte { padding: 64px 48px 48px; }
+  .entree { grid-template-columns: 180px minmax(0, 1fr); gap: 28px; }
+  .savoir { grid-template-columns: minmax(0, 1fr); gap: 28px; }
 }
 
-@media (max-width: 400px) {
-  .carte { padding: 40px 20px 32px; }
-  h2 { font-size: 1.4375rem; }
+/* ---------- mobile ---------- */
+@media (max-width: 640px) {
+  .topbar { padding: 20px 24px 28px; }
+  .table { padding: 0 12px 64px; }
+
+  .carte { padding: 48px 24px 40px; }
+  .carte::before { inset: 8px; }
+  .carte-head { padding-bottom: 40px; }
+
+  .rubrique { padding-top: 44px; }
+  h2 { font-size: 1.875rem; margin-bottom: 28px; }
+  .rubrique-note { margin: -16px 0 24px; }
+
+  .aperitif { font-size: 1.0625rem; text-align: left; }
+  .fiche { grid-template-columns: minmax(0, 1fr); }
+  .fiche > div { padding: 14px 8px; }
+  .fiche > div + div { border-left: 0; border-top: 1px solid var(--laiton-clair); }
+
+  .entree { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 32px 0; }
+  .photo { aspect-ratio: 3 / 2; }
+  h3 { font-size: 1.625rem; }
+  .annees { font-size: 1.125rem; }
+
+  /* sur petit écran, les années passent sous le titre de la formation */
+  .formation .entree-ligne { flex-wrap: wrap; }
+  .formation .leader { display: none; }
+  .formation .annees { width: 100%; }
 }
