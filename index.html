@@ -210,9 +210,10 @@
       <p class="subtitle reveal">Une sélection de ce que j'ai construit.</p>
 
       <div class="filters reveal" role="group" aria-label="Filtrer les projets">
-        <button class="filter active" data-filter="all">Tous<span class="compte">4</span></button>
+        <button class="filter active" data-filter="all">Tous<span class="compte">5</span></button>
         <button class="filter" data-filter="cyber">Cybersécurité<span class="compte">1</span></button>
         <button class="filter" data-filter="web">Web<span class="compte">3</span></button>
+        <button class="filter" data-filter="mobile">Mobile<span class="compte">1</span></button>
       </div>
 
       <div class="projects">
@@ -231,6 +232,21 @@ PORT   STATE SERVICE
               rapport de pentest professionnel.</p>
             <div class="tags small"><span>Kali</span><span>Nmap</span><span>Metasploit</span></div>
             <a href="https://github.com/Arthur-rx99/lab-pentest-kali" target="_blank" rel="noopener noreferrer" class="link">Voir sur GitHub<svg class="fleche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+          </div>
+        </article>
+
+        <article class="project project-phare project-inverse reveal" data-cat="mobile">
+          <div class="project-visual project-video">
+            <video src="img/projets/frigo-chef.mp4" poster="img/projets/frigo-chef.jpg" autoplay muted loop playsinline preload="metadata"
+              aria-label="Démonstration de l'application Mon Frigo Chef : ajout d'ingrédients, recherche, recettes proposées et recette pas à pas"></video>
+          </div>
+          <div class="project-body">
+            <span class="date">Nov. 2026</span>
+            <h3>Mon Frigo Chef</h3>
+            <p>Application mobile iPhone et Android : on indique ce qu'il y a dans son frigo, elle propose des entrées, plats et
+              desserts faisables. 259 ingrédients, 97 recettes utilisables hors ligne, filtres végétarien, vegan, sans gluten et
+              sans lactose, et des recettes inventées sur mesure par l'IA Claude.</p>
+            <div class="tags small"><span>React Native</span><span>Expo</span><span>TypeScript</span><span>API Claude</span></div>
           </div>
         </article>
 
@@ -426,8 +442,8 @@ PORT   STATE SERVICE
         <label>Email *<input type="email" name="email" maxlength="254" placeholder="franck.leboeuf@gmail.com" required></label>
         <label>Message *<textarea name="message" rows="5" maxlength="5000" placeholder="Salut c'est Franck Leboeuf !" required></textarea></label>
         <input type="text" name="botcheck" class="piege" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <div class="h-captcha" data-captcha="true" data-theme="dark" data-lang="fr"></div>
-        <button type="submit" class="btn btn-clair"><span class="btn-txt">Envoyer le message</span><span class="key-legend" aria-hidden="true">↵</span></button>
+        <div class="h-captcha" data-captcha="true" data-theme="light" data-lang="fr"></div>
+        <button type="submit" class="btn"><span class="btn-txt">Envoyer le message</span><span class="key-legend" aria-hidden="true">↵</span></button>
         <p class="form-statut" id="form-statut" role="status" aria-live="polite"></p>
       </form>
     </div>

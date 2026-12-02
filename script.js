@@ -274,6 +274,11 @@ const obsReveal = new IntersectionObserver((entries) => {
 }, { threshold: 0.15 });
 document.querySelectorAll(".reveal").forEach((el) => obsReveal.observe(el));
 
+// ===== Vidéo de Mon Frigo Chef : pas de lecture automatique si l'utilisateur préfère moins d'animations =====
+document.querySelectorAll(".project-video video").forEach((v) => {
+  if (calme) { v.removeAttribute("autoplay"); v.pause(); v.controls = true; }
+});
+
 // ===== Filtres des projets =====
 document.querySelectorAll(".filter").forEach((btn) => {
   btn.addEventListener("click", () => {
