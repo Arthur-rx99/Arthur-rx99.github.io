@@ -13,13 +13,13 @@
   <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
   <link rel="icon" href="favicon-192.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <meta name="theme-color" content="#0a110e">
+  <meta name="theme-color" content="#0f1a15">
   <meta name="description"
     content="Portfolio d'Arthur Roux, étudiant en BTS SIO, futur pentester, passionné de cybersécurité et de développement web.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=JetBrains+Mono:wght@400;600&display=swap"
     rel="stylesheet">
   <link rel="preload" href="fonts/share-tech-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
@@ -43,6 +43,7 @@
       <a href="#projets">Projets</a>
       <a href="#parcours">Parcours</a>
       <a href="#contact">Contact</a>
+      <button type="button" class="nav-term" data-term-ouvrir aria-label="Ouvrir le terminal (Ctrl+K)"><span class="nav-term-icone" aria-hidden="true">&gt;_</span>Terminal<kbd>Ctrl K</kbd></button>
     </nav>
   </header>
 
@@ -52,25 +53,29 @@
         <div class="hero-content">
       <h1>Arthur Roux</h1>
       <p class="hero-sub">Étudiant en BTS SIO, futur pentester.</p>
-      <p class="hero-text">À la recherche d'une <strong>alternance de 2 ans</strong> (rythme une semaine sur deux).</p>
+      <dl class="fiche">
+        <div><dt>Recherche</dt><dd><span class="caviar">Alternance de 2 ans</span></dd></div>
+        <div><dt>Rythme</dt><dd><span class="caviar">Une semaine sur deux</span></dd></div>
+        <div><dt>Basé à</dt><dd><span class="caviar">Courbevoie (92)</span></dd></div>
+      </dl>
       <div class="hero-btns">
-        <a href="#apropos" class="btn">Faisons connaissance<span class="key-legend" aria-hidden="true">↵</span></a>
+        <a href="#apropos" class="btn btn-clair"><span class="btn-txt">Faisons connaissance</span><span class="key-legend" aria-hidden="true">↵</span></a>
         <a href="cv-arthur-roux.pdf" class="btn-cmd" target="_blank" rel="noopener noreferrer" aria-label="Voir mon CV"><span class="prompt">$</span> open mon-cv.pdf<span class="cursor" aria-hidden="true"></span></a>
       </div>
-      <p class="hero-astuce">Envie d'explorer autrement ? <a href="#" data-term-ouvrir>Ouvrir le terminal</a> <kbd>Ctrl</kbd>+<kbd>K</kbd></p>
+      <p class="hero-astuce">Envie d'explorer autrement ? <a href="#" data-term-ouvrir>Ouvrir le terminal</a> <kbd>Ctrl</kbd> <kbd>K</kbd></p>
     </div>
   </section>
 
   <!--A PROPOS-->
   <section class="section" id="apropos">
     <div class="container about">
-      <figure class="avatar">
-        <img src="img/photo.jpg" alt="Photo d'Arthur Roux">
-        <span>AR</span>
-        <figcaption aria-hidden="true"><b>$ whoami</b>arthur · 23 ans · futur pentester</figcaption>
-      </figure>
       <div class="reveal">
-        <h2 class="title">Faisons connaissance <span>:)</span></h2>
+        <h2 class="title"><span class="chap-num" aria-hidden="true">1</span>Faisons connaissance</h2>
+        <figure class="avatar">
+          <img src="img/photo.jpg" alt="Photo d'Arthur Roux">
+          <span>AR</span>
+          <figcaption aria-hidden="true"><b>$ whoami</b>arthur · 23 ans · futur pentester</figcaption>
+        </figure>
         <p>Je m'appelle Arthur, j'ai <strong>23 ans</strong> et je suis étudiant en <strong>BTS SIO</strong> (Services
           Informatiques aux Organisations) à MyDigitalSchool Paris.</p>
         <p>Mon objectif : me spécialiser en <strong>cybersécurité</strong> et devenir <strong>pentester</strong>. En
@@ -92,7 +97,7 @@
   <!--ATOUTS-->
   <section class="section section-alt" id="competences">
     <div class="container">
-      <h2 class="title reveal">À votre service !</h2>
+      <h2 class="title reveal"><span class="chap-num" aria-hidden="true">2</span>À votre service</h2>
       <p class="subtitle reveal">Ce que j'apporte à une équipe.</p>
       <div class="atouts reveal" id="atouts">
         <div class="atouts-bar" aria-hidden="true"><span class="bar-icon">&gt;_</span><span class="bar-title">arthur@portfolio: ~/atouts</span><span class="bar-ctrl"><b>–</b><b>□</b><b class="fermer">×</b></span></div>
@@ -201,17 +206,17 @@
   <!--PROJETS-->
   <section class="section" id="projets">
     <div class="container">
-      <h2 class="title reveal">Projets</h2>
+      <h2 class="title reveal"><span class="chap-num" aria-hidden="true">3</span>Projets</h2>
       <p class="subtitle reveal">Une sélection de ce que j'ai construit.</p>
 
-      <div class="filters reveal">
-        <button class="filter active" data-filter="all">Tous</button>
-        <button class="filter" data-filter="cyber">Cybersécurité</button>
-        <button class="filter" data-filter="web">Web</button>
+      <div class="filters reveal" role="group" aria-label="Filtrer les projets">
+        <button class="filter active" data-filter="all">Tous<span class="compte">4</span></button>
+        <button class="filter" data-filter="cyber">Cybersécurité<span class="compte">1</span></button>
+        <button class="filter" data-filter="web">Web<span class="compte">3</span></button>
       </div>
 
       <div class="projects">
-        <article class="project reveal" data-cat="cyber">
+        <article class="project project-phare reveal" data-cat="cyber">
           <div class="project-visual cyber-visual">
             <pre>$ nmap -sV 192.168.56.101
 PORT   STATE SERVICE
@@ -225,8 +230,7 @@ PORT   STATE SERVICE
             <p>Déploiement de 2 VMs (Kali Linux / Metasploitable 2) sous VirtualBox, tests d'intrusion et rédaction d'un
               rapport de pentest professionnel.</p>
             <div class="tags small"><span>Kali</span><span>Nmap</span><span>Metasploit</span></div>
-            <a href="https://github.com/Arthur-rx99/lab-pentest-kali" target="_blank" rel="noopener noreferrer" class="link">Voir sur GitHub
-              →</a>
+            <a href="https://github.com/Arthur-rx99/lab-pentest-kali" target="_blank" rel="noopener noreferrer" class="link">Voir sur GitHub<svg class="fleche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
           </div>
         </article>
 
@@ -237,7 +241,7 @@ PORT   STATE SERVICE
             <h3>Portfolio restauration</h3>
             <p>Site retraçant mon parcours dans l'hôtellerie et la restauration de luxe.</p>
             <div class="tags small"><span>HTML</span><span>CSS</span><span>JS</span></div>
-            <div class="links"><a href="https://arthur-rx99.github.io/projets/restauration/" target="_blank" rel="noopener noreferrer" class="link">Voir le site →</a><a
+            <div class="links"><a href="https://arthur-rx99.github.io/projets/restauration/" target="_blank" rel="noopener noreferrer" class="link">Voir le site<svg class="fleche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a
                 href="https://github.com/Arthur-rx99/Arthur-rx99.github.io/tree/main/projets/restauration" target="_blank" rel="noopener noreferrer"
                 class="link link-code">Voir le code</a></div>
           </div>
@@ -250,7 +254,7 @@ PORT   STATE SERVICE
             <h3>Site Stephen Curry · Biographie</h3>
             <p>Site hommage à la star NBA : biographie, records et carrière, avec animations en JavaScript.</p>
             <div class="tags small"><span>HTML</span><span>CSS</span><span>JS</span></div>
-            <div class="links"><a href="https://arthur-rx99.github.io/projets/stephen-curry/" target="_blank" rel="noopener noreferrer" class="link">Voir le site →</a><a
+            <div class="links"><a href="https://arthur-rx99.github.io/projets/stephen-curry/" target="_blank" rel="noopener noreferrer" class="link">Voir le site<svg class="fleche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a
                 href="https://github.com/Arthur-rx99/Arthur-rx99.github.io/tree/main/projets/stephen-curry" target="_blank" rel="noopener noreferrer"
                 class="link link-code">Voir le code</a></div>
           </div>
@@ -264,7 +268,7 @@ PORT   STATE SERVICE
             <p>Landing page responsive pour un restaurant de burgers fictif, réalisée à partir de maquettes desktop et
               mobile.</p>
             <div class="tags small"><span>HTML</span><span>CSS</span><span>Responsive</span></div>
-            <div class="links"><a href="https://arthur-rx99.github.io/projets/chez-bun/" target="_blank" rel="noopener noreferrer" class="link">Voir le site →</a><a
+            <div class="links"><a href="https://arthur-rx99.github.io/projets/chez-bun/" target="_blank" rel="noopener noreferrer" class="link">Voir le site<svg class="fleche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a
                 href="https://github.com/Arthur-rx99/Arthur-rx99.github.io/tree/main/projets/chez-bun" target="_blank" rel="noopener noreferrer"
                 class="link link-code">Voir le code</a></div>
           </div>
@@ -276,7 +280,7 @@ PORT   STATE SERVICE
   <!--PARCOURS-->
   <section class="section section-alt" id="parcours">
     <div class="container">
-      <h2 class="title reveal">Parcours</h2>
+      <h2 class="title reveal"><span class="chap-num" aria-hidden="true">4</span>Parcours</h2>
       <p class="subtitle reveal">De l'hôtellerie de luxe à la cybersécurité.</p>
 
       <div class="timeline">
@@ -349,8 +353,8 @@ PORT   STATE SERVICE
       </div>
 
       <div class="cv-banner reveal">
-        <p>Consultez mon curriculum vitae</p>
-        <a href="cv-arthur-roux.pdf" download="CV-Arthur-Roux.pdf" class="btn">Télécharger mon CV<span class="key-legend" aria-hidden="true">Ctrl S</span></a>
+        <p>Tout mon parcours tient sur une page.</p>
+        <a href="cv-arthur-roux.pdf" download="CV-Arthur-Roux.pdf" class="btn btn-clair"><span class="btn-txt">Télécharger mon CV</span><span class="key-legend" aria-hidden="true">PDF</span></a>
       </div>
     </div>
   </section>
@@ -358,7 +362,8 @@ PORT   STATE SERVICE
   <!--HORS ECRAN-->
   <section class="section" id="loisirs">
     <div class="container">
-      <h2 class="title reveal">En dehors de l'écran</h2>
+      <h2 class="title reveal"><span class="chap-num" aria-hidden="true">5</span>En dehors de l'écran</h2>
+      <p class="subtitle reveal">Ce qui me fait tenir la distance.</p>
       <div class="loisirs reveal">
         <article class="loisir loisir-basket">
           <img class="loisir-logo" src="img/logos/jordan.svg" alt="" width="56" height="56" loading="lazy">
@@ -394,7 +399,7 @@ PORT   STATE SERVICE
           </div>
           <h3>Pentesting</h3>
           <p>CTF et labs <span class="blink" aria-hidden="true">_</span></p>
-          <a href="https://tryhackme.com/p/ArthurRX" target="_blank" rel="noopener noreferrer" class="link link-thm">Mon parcours TryHackMe →</a>
+          <a href="https://tryhackme.com/p/ArthurRX" target="_blank" rel="noopener noreferrer" class="link link-thm">Mon parcours TryHackMe<svg class="fleche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
         </article>
       </div>
     </div>
@@ -403,8 +408,8 @@ PORT   STATE SERVICE
   <!--CONTACT-->
   <section class="section section-alt" id="contact">
     <div class="container contact">
+      <h2 class="title reveal"><span class="chap-num" aria-hidden="true">6</span>Contact</h2>
       <div class="reveal">
-        <h2 class="title">Contact</h2>
         <p>Une alternance, un projet ou simplement une question ? N'hésitez pas à me contacter.</p>
         <ul class="contact-list">
           <li><span>Email</span><a href="mailto:arthurroux99@gmail.com">arthurroux99@gmail.com</a></li>
@@ -422,7 +427,7 @@ PORT   STATE SERVICE
         <label>Message *<textarea name="message" rows="5" maxlength="5000" placeholder="Salut c'est Franck Leboeuf !" required></textarea></label>
         <input type="text" name="botcheck" class="piege" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="h-captcha" data-captcha="true" data-theme="dark" data-lang="fr"></div>
-        <button type="submit" class="btn">Envoyer<span class="key-legend" aria-hidden="true">↵ Entrée</span></button>
+        <button type="submit" class="btn btn-clair"><span class="btn-txt">Envoyer le message</span><span class="key-legend" aria-hidden="true">↵</span></button>
         <p class="form-statut" id="form-statut" role="status" aria-live="polite"></p>
       </form>
     </div>
