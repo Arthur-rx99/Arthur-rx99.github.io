@@ -621,7 +621,7 @@ kbd {
 /* l'appli mobile : vidéo à droite, texte à gauche */
 .project-inverse { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
 .project-inverse .project-visual { order: 2; }
-.project-video { aspect-ratio: 16 / 10; min-height: 0; background: #fbb327; }
+.project-video { aspect-ratio: 16 / 10; min-height: 0; background: #f4f1ea; }
 .project-video video { display: block; width: 100%; height: 100%; object-fit: cover; }
 
 /* =========================================================
