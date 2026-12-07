@@ -2,7 +2,9 @@
    MODE SOMBRE
    L'interrupteur bascule le thème ; la nouvelle page apparaît en cercle
    depuis le bouton (View Transitions), sinon en simple fondu.
-   Le choix est gardé dans localStorage.
+   Par défaut, le thème suit l'appareil (et change avec lui en direct).
+   Un clic sur l'interrupteur est gardé dans localStorage ; s'il revient
+   au même thème que l'appareil, on oublie le choix et on resuit l'appareil.
    ========================================================= */
 (() => {
   const racine = document.documentElement;
@@ -10,19 +12,37 @@
   if (!bouton) return;
 
   const reduit = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const systemeSombre = window.matchMedia("(prefers-color-scheme: dark)");
   const metaCouleur = document.querySelector('meta[name="theme-color"]');
   const estSombre = () => racine.getAttribute("data-theme") === "sombre";
 
-  function appliquer(sombre) {
+  function afficher(sombre) {
     if (sombre) racine.setAttribute("data-theme", "sombre");
     else racine.removeAttribute("data-theme");
     bouton.setAttribute("aria-checked", String(sombre));
-    if (metaCouleur) metaCouleur.setAttribute("content", sombre ? "#0a120e" : "#0f1a15");
-    try { localStorage.setItem("theme", sombre ? "sombre" : "clair"); } catch (e) {}
+    if (metaCouleur) metaCouleur.setAttribute("content", sombre ? "#0a120e" : "#f2f4ef");
     document.dispatchEvent(new Event("changement-theme"));
   }
 
-  bouton.setAttribute("aria-checked", String(estSombre()));
+  // choix du visiteur : gardé seulement s'il diffère du réglage de l'appareil
+  function appliquer(sombre) {
+    afficher(sombre);
+    try {
+      if (sombre === systemeSombre.matches) localStorage.removeItem("theme");
+      else localStorage.setItem("theme", sombre ? "sombre" : "clair");
+    } catch (e) {}
+  }
+
+  function choixGarde() {
+    try { return localStorage.getItem("theme"); } catch (e) { return null; }
+  }
+
+  afficher(estSombre());
+
+  // l'appareil passe en clair / sombre (ex. le soir) : on suit, sauf choix du visiteur
+  systemeSombre.addEventListener("change", (e) => {
+    if (!choixGarde()) afficher(e.matches);
+  });
 
   bouton.addEventListener("click", () => {
     const sombre = !estSombre();
