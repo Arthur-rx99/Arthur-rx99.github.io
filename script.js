@@ -5,7 +5,8 @@
 const canvas = document.getElementById("hero-canvas");
 const ctx = canvas.getContext("2d");
 const hero = document.getElementById("accueil");
-const VERT = "52, 211, 153";
+let VERT = "52, 211, 153";
+let TEXTE = "240, 247, 243";
 const PORTS = ["21/tcp ftp", "22/tcp ssh", "80/tcp http", "443/tcp https", "445/tcp smb", "3306/tcp mysql", "8080/tcp http-alt"];
 const PORTEE = 90;      // rayon du scanner en px
 const ETIQUETTE = 60;   // distance sous laquelle l'IP s'affiche
@@ -75,6 +76,10 @@ function initFond() {
 
 function dessinerFond(t) {
   ctx.clearRect(0, 0, largeur, hauteur);
+  // le fond suit le thème : vert phosphore sur la nuit, vert encre sur le papier
+  const sombre = document.documentElement.getAttribute("data-theme") === "sombre";
+  VERT = sombre ? "52, 211, 153" : "8, 112, 74";
+  TEXTE = sombre ? "240, 247, 243" : "15, 26, 21";
 
   // Sans souris, le scanner suit une boucle lente
   if (!sourisActive) {
@@ -140,7 +145,7 @@ function dessinerFond(t) {
     }
     if (d < ETIQUETTE) {
       const alpha = 1 - d / ETIQUETTE;
-      ctx.fillStyle = `rgba(240, 247, 243, ${0.85 * alpha})`;
+      ctx.fillStyle = `rgba(${TEXTE}, ${0.85 * alpha})`;
       ctx.fillText(h.ip, h.x + 11, h.y - 6);
       ctx.fillStyle = `rgba(${VERT}, ${0.9 * alpha})`;
       ctx.fillText(`${h.port} open`, h.x + 11, h.y + 8);
@@ -199,6 +204,8 @@ if ("ResizeObserver" in window) {
     requestAnimationFrame(() => { resizePrevu = false; initFond(); });
   }).observe(hero);
 }
+// sans animation, le fond n'est dessiné qu'une fois : on le redessine au changement de thème
+document.addEventListener("changement-theme", () => { if (calme) requestAnimationFrame(dessinerFond); });
 initFond();
 requestAnimationFrame(dessinerFond);
 
