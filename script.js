@@ -81,8 +81,10 @@ function dessinerFond(t) {
     scanner.cibleX = largeur * (0.62 + 0.25 * Math.sin(t / 5200));
     scanner.cibleY = hauteur * (0.48 + 0.3 * Math.sin(t / 3700));
   }
-  scanner.x += (scanner.cibleX - scanner.x) * 0.08;
-  scanner.y += (scanner.cibleY - scanner.y) * 0.08;
+  // avec la souris, la croix colle au pointeur ; seule la promenade automatique est lissée
+  const suivi = sourisActive ? 0.5 : 0.08;
+  scanner.x += (scanner.cibleX - scanner.x) * suivi;
+  scanner.y += (scanner.cibleY - scanner.y) * suivi;
   scanner.angle = (t / 900) % (Math.PI * 2);
 
   // Balayage radar (secteur qui tourne)
@@ -187,6 +189,16 @@ window.addEventListener("resize", () => {
   resizePrevu = true;
   requestAnimationFrame(() => { resizePrevu = false; initFond(); });
 });
+// La hauteur du haut de page peut changer sans « resize » (polices chargées après coup,
+// contenu plus haut que l'écran…). Sans ça, le canvas restait à l'ancienne taille, était
+// étiré par le CSS, et la croix de visée n'était plus sous la souris.
+if ("ResizeObserver" in window) {
+  new ResizeObserver(() => {
+    if (resizePrevu) return;
+    resizePrevu = true;
+    requestAnimationFrame(() => { resizePrevu = false; initFond(); });
+  }).observe(hero);
+}
 initFond();
 requestAnimationFrame(dessinerFond);
 
