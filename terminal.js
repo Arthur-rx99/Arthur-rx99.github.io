@@ -277,7 +277,7 @@
     afficher([`Téléchargement de ${v(nom)}… ✓`, g("Partage-le où tu veux (LinkedIn, Discord…) !")]);
   }
 
-  const SECTIONS = { accueil: "accueil", apropos: "apropos", about: "apropos", competences: "competences", projets: "projets", parcours: "parcours", loisirs: "loisirs", contact: "contact" };
+  const SECTIONS = { accueil: "accueil", apropos: "apropos", about: "apropos", competences: "competences", projets: "projets", parcours: "parcours", veille: "veille", loisirs: "loisirs", contact: "contact" };
 
   const COMMANDES = {
     help: () => [
