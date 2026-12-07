@@ -789,6 +789,176 @@ kbd {
 /* =========================================================
    RESPONSIVE
    ========================================================= */
+/* =========================================================
+   5. VEILLE : le phishing à l'ère de l'IA
+   Un constat, puis les articles en cartes (visuel, titre, date, extrait,
+   « lire plus »). Les visuels sont faits maison, sur l'écran du site :
+   aucune photo de presse n'est reprise.
+   ========================================================= */
+#veille .title { margin-bottom: 14px; }
+.veille { --orange: #c2410c; margin-left: var(--marge); display: grid; gap: 80px; }
+.veille h3 { font-variation-settings: "wdth" 80; color: var(--encre); letter-spacing: -0.01em; }
+.veille mark { background: linear-gradient(transparent 58%, var(--surligneur) 58%, var(--surligneur) 92%, transparent 92%); color: inherit; }
+
+/* le constat */
+.veille-intro { display: grid; gap: 28px; }
+.veille-lead { max-width: 30em; font-size: clamp(1.3rem, 2.2vw, 1.65rem); line-height: 1.4; font-weight: 500; letter-spacing: -0.01em; color: var(--encre); text-wrap: pretty; }
+.veille-source { display: block; margin-top: 10px; font-size: 0.92rem; font-weight: 500; color: var(--encre-3); text-decoration: underline; text-underline-offset: 3px; }
+.veille-source:hover { color: var(--encre); }
+
+/* ----- les cartes ----- */
+.articles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; align-items: stretch; }
+.article {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--filet);
+  border-radius: 4px;
+  box-shadow: 0 14px 30px -18px rgba(15, 26, 21, 0.45);
+  transition: transform 260ms var(--ease-out), box-shadow 260ms var(--ease-out);
+}
+@media (hover: hover) {
+  .article:hover { transform: translateY(-2px); box-shadow: 0 22px 40px -20px rgba(15, 26, 21, 0.5); }
+  .article:hover .lire-plus .fleche { transform: translateX(3px); }
+}
+.article-visuel { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--nuit); color: var(--texte); display: grid; place-items: center; }
+.article-corps { display: flex; flex-direction: column; flex: 1; padding: 26px 26px 24px; }
+.article h3 { font-size: 1.32rem; line-height: 1.18; font-weight: 800; text-wrap: balance; }
+.article-date { margin: 12px 0 14px; font-size: 0.92rem; color: var(--encre-3); }
+.article-extrait { color: var(--encre-2); line-height: 1.7; }
+.lire-plus { display: inline-flex; align-items: center; gap: 6px; margin-top: auto; padding-top: 18px; color: var(--orange); font-weight: 500; }
+.lire-plus::after { content: ""; position: absolute; inset: 0; z-index: 1; } /* toute la carte est cliquable */
+.lire-plus:focus-visible { outline: none; }
+.article:has(.lire-plus:focus-visible) { outline: 2px solid var(--orange); outline-offset: 3px; }
+.article:target { outline: 2px solid var(--vert-fonce); outline-offset: 3px; }
+
+/* la carte à la une : le cas MSG, sur deux colonnes */
+.article-une { grid-column: 1 / -1; flex-direction: row; }
+.article-une .article-visuel { flex: 0 0 52%; aspect-ratio: auto; padding: 40px 32px; }
+.article-une .article-corps { padding: 34px 36px 30px; }
+.article-une h3 { font-size: clamp(1.5rem, 2.4vw, 1.9rem); line-height: 1.1; }
+.article-pieges { list-style: none; counter-reset: piege; display: grid; gap: 8px; margin-top: 10px; font-size: 0.92rem; color: var(--encre-2); }
+.article-pieges b { color: var(--encre); }
+.article-pieges li { counter-increment: piege; display: flex; align-items: baseline; gap: 10px; }
+.article-pieges li::before { content: counter(piege); flex: none; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--orange); color: #fff; font: 700 0.68rem/1 var(--mono); transform: translateY(3px); }
+.article-liens { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 22px; margin-top: auto; padding-top: 22px; }
+.article-liens .lire-plus { padding-top: 0; }
+.lire-aussi { position: relative; z-index: 2; font-size: 0.88rem; color: var(--encre-3); text-decoration: underline; text-underline-offset: 3px; }
+.lire-aussi:hover { color: var(--encre); }
+
+/* visuel 1 : une vraie boîte mail, claire, posée sur l'écran */
+.visuel-mail { background: radial-gradient(120% 90% at 30% 20%, #1c3a2d 0%, var(--nuit) 70%); }
+.boite {
+  width: 100%;
+  max-width: 470px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #fff;
+  color: #1f2937;
+  box-shadow: 0 30px 60px -24px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  font-size: 13px;
+  text-align: left;
+}
+.boite-barre { display: flex; align-items: center; gap: 12px; padding: 9px 12px; background: #f3f4f6; border-bottom: 1px solid #e5e7eb; color: #6b7280; font-size: 11px; }
+.boite-feux { display: flex; gap: 5px; }
+.boite-feux b { width: 9px; height: 9px; border-radius: 50%; background: #fca5a5; }
+.boite-feux b:nth-child(2) { background: #fcd34d; }
+.boite-feux b:nth-child(3) { background: #86efac; }
+.boite-cadre { display: grid; grid-template-columns: 104px minmax(0, 1fr); }
+.boite-dossiers { list-style: none; padding: 12px 8px; background: #f9fafb; border-right: 1px solid #e5e7eb; display: grid; align-content: start; gap: 2px; color: #4b5563; font-size: 11.5px; }
+.boite-dossiers li { display: flex; justify-content: space-between; padding: 5px 8px; border-radius: 6px; }
+.boite-dossiers .actif { background: #e0f2ec; color: #065f46; font-weight: 600; }
+.boite-dossiers em { font-style: normal; font-weight: 700; }
+.boite-message { padding: 16px 16px 18px; display: grid; gap: 12px; }
+.boite-objet { font-size: 15px; line-height: 1.3; font-weight: 700; color: #111827; }
+.boite-exp { display: flex; align-items: center; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid #e5e7eb; }
+.boite-avatar { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #1e3a8a; color: #fff; font-size: 9px; font-weight: 800; letter-spacing: 0.02em; }
+.boite-exp b { display: block; font-size: 12.5px; color: #111827; }
+.boite-exp small { display: block; font-size: 11px; color: #6b7280; }
+.boite-corps { display: grid; gap: 12px; justify-items: start; }
+.boite-bagues { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.boite-bagues span { display: grid; justify-items: center; gap: 4px; padding: 8px 10px 7px; border: 1px solid #e5e7eb; border-radius: 8px; font-size: 11px; font-weight: 600; color: #374151; background: #fafafa; }
+.bague { width: 30px; height: 30px; }
+.boite-gratuit { display: flex; align-items: center; font-size: 13px; color: #111827; }
+.boite-cta { display: flex; align-items: center; }
+.boite-bouton { padding: 8px 16px; border-radius: 6px; background: #1d4ed8; color: #fff; font-weight: 700; font-size: 12px; }
+
+/* les repères : numéros orange, les mêmes que dans la liste des signaux */
+.pin {
+  flex: none;
+  display: inline-grid; place-items: center;
+  width: 20px; height: 20px; margin-left: 8px;
+  border-radius: 50%;
+  background: var(--orange); color: #fff;
+  font: normal 700 0.68rem/1 var(--mono);
+  vertical-align: 0.1em;
+  box-shadow: 0 0 0 3px rgba(194, 65, 12, 0.18);
+}
+/* à l'arrivée de la carte, les repères tombent un par un */
+.article-une.reveal .pin { opacity: 0; transform: scale(0.6); filter: blur(2px); transition: opacity 320ms var(--ease-out), transform 420ms var(--ease-out), filter 320ms var(--ease-out); }
+.article-une.reveal.visible .pin { opacity: 1; transform: none; filter: none; }
+.article-une.reveal.visible .boite-objet .pin { transition-delay: 300ms; }
+.article-une.reveal.visible .boite-bagues .pin { transition-delay: 500ms; }
+.article-une.reveal.visible .boite-gratuit .pin { transition-delay: 700ms; }
+.article-une.reveal.visible .boite-cta .pin { transition-delay: 900ms; }
+
+/* le contenu explicite de la carte MSG */
+.msg-faits { display: grid; gap: 10px; color: var(--encre-2); line-height: 1.65; }
+.msg-faits b, .msg-faits strong { color: var(--encre); }
+.msg-sous-titre { margin-top: 20px; font-weight: 700; color: var(--encre); }
+.msg-note { margin-top: 14px; font-size: 0.78rem; color: var(--encre-3); }
+
+/* visuel 2 : le chiffre */
+.visuel-chiffre { align-content: center; gap: 8px; }
+.v-nombre { font: 800 clamp(3.2rem, 6vw, 4.4rem)/1 var(--sans); font-variation-settings: "wdth" 72; color: var(--vert); font-variant-numeric: tabular-nums; }
+.v-legende { font: 500 0.72rem var(--mono); color: var(--gris); text-transform: uppercase; letter-spacing: 0.06em; text-align: center; }
+
+/* visuel 3 : l'onde d'une voix clonée */
+.visuel-onde { align-content: center; gap: 12px; }
+.v-onde { width: 82%; height: auto; fill: var(--vert); }
+.v-onde rect:nth-child(odd) { fill: var(--vert-fonce); }
+
+/* visuel 4 : le QR code (motif décoratif, il ne mène nulle part) */
+.v-qr { width: 46%; max-width: 150px; height: auto; border-radius: 6px; }
+
+/* visuel 5 : le proxy au milieu */
+.visuel-proxy { align-content: center; gap: 18px; padding: 0 16px; }
+.v-chaine { display: flex; align-items: center; justify-content: center; }
+.v-noeud { padding: 6px 10px; border: 1px solid var(--bordure); border-radius: 4px; font: 500 0.72rem var(--mono); color: var(--titre); white-space: nowrap; }
+.v-pirate { border-color: var(--orange); color: #fdba74; background: rgba(194, 65, 12, 0.16); }
+.v-lien { width: 22px; height: 2px; background: var(--vert); }
+.v-vol { justify-self: center; font: 500 0.7rem var(--mono); color: #fdba74; }
+.v-vol::before { content: "↓ "; }
+
+/* les contre-mesures */
+.veille-defenses h3 { font-size: clamp(1.5rem, 2.6vw, 2rem); line-height: 1.08; margin-bottom: 24px; }
+.veille-defenses ul { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+.veille-defenses li { display: grid; align-content: start; gap: 8px; padding-top: 16px; border-top: 2px solid var(--encre); }
+.veille-defenses b { font-size: 1.08rem; line-height: 1.3; color: var(--encre); }
+.veille-defenses span { color: var(--encre-2); }
+.veille-ref { justify-self: start; padding: 1px 7px; border: 1px solid var(--filet-fort); border-radius: 4px; font: 600 0.72rem/1.5 var(--mono); color: var(--encre-2); transition: background-color 160ms ease, color 160ms ease; }
+@media (hover: hover) { .veille-ref:hover { background: var(--encre); color: var(--papier-3); } }
+
+@media (max-width: 1000px) {
+  .articles { gap: 20px; }
+  .article-corps { padding: 22px 20px 20px; }
+  .article-une .article-visuel { padding: 28px 24px; }
+}
+@media (max-width: 760px) {
+  .articles { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .article-une { flex-direction: column; }
+  .article-une .article-visuel { flex: none; padding: 24px 14px; }
+  .boite-cadre { grid-template-columns: minmax(0, 1fr); }
+  .boite-dossiers { display: none; }
+  .veille-defenses ul { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .veille { gap: 64px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .article, .article-une.reveal .pin { transition: none !important; }
+}
+
 @media (max-width: 1000px) {
   :root { --marge: 0px; }
   .chap-num { width: auto; margin-right: 14px; }
