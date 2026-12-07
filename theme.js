@@ -19,6 +19,7 @@
     bouton.setAttribute("aria-checked", String(sombre));
     if (metaCouleur) metaCouleur.setAttribute("content", sombre ? "#0a120e" : "#0f1a15");
     try { localStorage.setItem("theme", sombre ? "sombre" : "clair"); } catch (e) {}
+    document.dispatchEvent(new Event("changement-theme"));
   }
 
   bouton.setAttribute("aria-checked", String(estSombre()));

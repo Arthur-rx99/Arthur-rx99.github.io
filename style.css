@@ -1500,3 +1500,49 @@ html[data-theme="sombre"] .marquee-track img[src$="github.svg"],
 html[data-theme="sombre"] .marquee-track img[src$="tryhackme.svg"],
 html[data-theme="sombre"] .loisir-basket .loisir-logo { filter: brightness(0) invert(1) opacity(0.85); }
 html[data-theme="sombre"] .veille { --orange: #f97316; }
+
+/* =========================================================
+   MODE CLAIR UNI : les zones « écran » (accueil, terminal des atouts,
+   bandeau CV, encarts…) passent elles aussi sur papier.
+   Même DA : encre, vert, mono ; seul le fond change.
+   ========================================================= */
+html:not([data-theme="sombre"]) :is(.nav, .hero, .atouts, .cyber-visual, .cv-banner, .loisir-pentest, .article-visuel, .term-btn) {
+  --nuit: var(--papier-3);
+  --nuit-2: var(--papier-2);
+  --titre: var(--encre);
+  --texte: var(--encre-2);
+  --gris: var(--encre-3);
+  --bordure: var(--filet);
+  --vert: var(--signal);
+  --vert-doux: rgba(8, 112, 74, 0.08);
+}
+html:not([data-theme="sombre"]) .hero {
+  background:
+    radial-gradient(ellipse 60% 70% at 78% 45%, rgba(8, 112, 74, 0.07), transparent 70%),
+    var(--papier-3);
+}
+html:not([data-theme="sombre"]) .fiche,
+html:not([data-theme="sombre"]) .fiche > div + div { border-color: var(--filet); }
+/* bouton principal de l'accueil : encre, surligné en vert phosphore au survol */
+html:not([data-theme="sombre"]) .hero .btn-clair { background: var(--encre); color: var(--papier-3); }
+html:not([data-theme="sombre"]) .hero .btn-clair::before { background: #34d399; }
+html:not([data-theme="sombre"]) .btn-cmd { background: rgba(255, 255, 255, 0.55); border-color: var(--filet-fort); }
+html:not([data-theme="sombre"]) .nav-term:hover,
+html:not([data-theme="sombre"]) .nav-term:hover .nav-term-icone,
+html:not([data-theme="sombre"]) .atout-tab[aria-selected="true"],
+html:not([data-theme="sombre"]) .atout-tab[aria-selected="true"] .num { color: var(--papier-3); }
+html:not([data-theme="sombre"]) .atout-tab .num { color: var(--encre-3); }
+html:not([data-theme="sombre"]) .atout-tab:hover { background: rgba(15, 26, 21, 0.05); }
+html:not([data-theme="sombre"]) .atouts { box-shadow: 0 0 0 1px var(--filet), 0 30px 60px -34px rgba(15, 26, 21, 0.45); }
+html:not([data-theme="sombre"]) .atouts-progress { background: var(--filet); }
+html:not([data-theme="sombre"]) .cv-banner,
+html:not([data-theme="sombre"]) .loisir-pentest { box-shadow: 0 0 0 1px var(--filet); }
+html:not([data-theme="sombre"]) .loisir-pentest { border-color: var(--filet); }
+html:not([data-theme="sombre"]) .loisir-logos img { background: var(--encre); border-color: var(--encre); }
+html:not([data-theme="sombre"]) .jeux li { background: var(--papier-2); color: var(--encre); box-shadow: inset 0 0 0 1px var(--filet); }
+html:not([data-theme="sombre"]) .jeux img[src$="gta6.png"] { filter: invert(1); }
+html:not([data-theme="sombre"]) .visuel-mail { background: radial-gradient(120% 90% at 30% 20%, #d3ded6 0%, var(--papier-3) 70%); }
+html:not([data-theme="sombre"]) .boite { box-shadow: 0 24px 50px -24px rgba(15, 26, 21, 0.45), 0 0 0 1px var(--filet); }
+html:not([data-theme="sombre"]) .term-btn { border-color: var(--filet-fort); box-shadow: 0 10px 24px -10px rgba(15, 26, 21, 0.35); }
+/* menu mobile ouvert : papier aussi */
+html:not([data-theme="sombre"]) .nav:has(.menu.open) .theme-switch { color: var(--encre); }
