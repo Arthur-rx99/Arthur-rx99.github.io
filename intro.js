@@ -35,6 +35,10 @@
   const decalage = ((sy - b) + clavierY + clavierH * 0.5) / 2 - H / 2;
 
   /* ----- construction ----- */
+  const anims = [], minuteurs = [];
+  const plus = (a) => { anims.push(a); return a; };
+  const apres = (ms, f) => minuteurs.push(setTimeout(f, ms));
+
   const px = (v) => Math.round(v * 10) / 10 + "px";
   const el = (tag, cls, parent) => { const n = document.createElement(tag); if (cls) n.className = cls; parent && parent.appendChild(n); return n; };
   const place = (n, x, y, w, h) => Object.assign(n.style, { left: px(x), top: px(y), width: px(w), height: px(h) });
@@ -74,6 +78,21 @@
 
   const clavier = el("div", "intro-clavier", monde);
   place(clavier, cw / 2 - clavierL / 2, clavierY, clavierL, clavierH);
+
+  // la chaise de bureau, devant à droite : dossier et assise pivotent doucement
+  const chaise = el("div", "intro-chaise", monde);
+  const chL = sw * (portrait ? 0.32 : 0.27), chH = sh * (portrait ? 0.85 : 0.8);
+  place(chaise, cw / 2 + plateauL * 0.17, avant - chH * 0.3, chL, chH);
+  const haut = el("div", "intro-chaise-haut", chaise);
+  el("div", "intro-dossier", haut);
+  el("div", "intro-accoudoir g", haut);
+  el("div", "intro-accoudoir d", haut);
+  el("div", "intro-assise", haut);
+  el("div", "intro-verin", chaise);
+  el("div", "intro-etoile", chaise);
+  plus(haut.animate(
+    [{ transform: "perspective(600px) rotateY(-16deg)" }, { transform: "perspective(600px) rotateY(14deg)" }],
+    { duration: 1700, direction: "alternate", iterations: Infinity, easing: "ease-in-out" }));
 
   const moniteur = el("div", "intro-moniteur", monde);
   place(moniteur, sx - b, sy - b, sw + 2 * b, sh + b + menton);
@@ -157,9 +176,6 @@
   // instant (en ms) où l'échelle atteint une valeur donnée
   const quand = (sc) => { for (let i = 0; i <= 200; i++) if (echelle(i / 200) >= sc) return DUREE * i / 200; return DUREE; };
 
-  const anims = [], minuteurs = [];
-  const plus = (a) => { anims.push(a); return a; };
-  const apres = (ms, f) => minuteurs.push(setTimeout(f, ms));
 
   plus(monde.animate(images, { duration: DUREE, easing: "linear", fill: "forwards" }));
   plus(plan.animate(imagesSol, { duration: DUREE, easing: "linear", fill: "forwards" }));
