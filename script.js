@@ -259,7 +259,7 @@ if (photo) {
 const nav = document.getElementById("nav");
 const burger = document.getElementById("burger");
 const menu = document.getElementById("menu");
-const liens = menu.querySelectorAll("a");
+const liens = [...menu.querySelectorAll("a"), document.getElementById("veille-btn")];
 
 window.addEventListener("scroll", () => nav.classList.toggle("scrolled", window.scrollY > 50));
 

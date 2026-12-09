@@ -44,15 +44,21 @@
     </button>
     <button class="burger" id="burger" aria-label="Ouvrir le menu"><span></span><span></span><span></span></button>
     <nav class="menu" id="menu">
-      <a href="#apropos">À propos</a>
-      <a href="#competences">Compétences</a>
-      <a href="#projets">Projets</a>
-      <a href="#parcours">Parcours</a>
-      <a href="#veille">Veille</a>
-      <a href="#contact">Contact</a>
-      <button type="button" class="nav-term" data-term-ouvrir aria-label="Ouvrir le terminal (Ctrl+K)"><span class="nav-term-icone" aria-hidden="true">&gt;_</span>Terminal<kbd>Ctrl K</kbd></button>
+      <div class="menu-groupe menu-gauche">
+        <a href="#apropos">À propos</a>
+        <a href="#competences">Compétences</a>
+        <a href="#projets">Projets</a>
+      </div>
+      <div class="menu-groupe menu-droite">
+        <a href="#parcours">Parcours</a>
+        <a href="#contact">Contact</a>
+        <button type="button" class="nav-term" data-term-ouvrir aria-label="Ouvrir le terminal (Ctrl+K)"><span class="nav-term-icone" aria-hidden="true">&gt;_</span>Terminal<kbd>Ctrl K</kbd></button>
+      </div>
     </nav>
   </header>
+
+  <!--BOUTON VEILLE (fixe, en bas à gauche)-->
+  <a href="#veille" class="veille-btn" id="veille-btn"><span class="veille-btn-point" aria-hidden="true"></span>Veille</a>
 
   <!--HERO-->
   <section class="hero" id="accueil">

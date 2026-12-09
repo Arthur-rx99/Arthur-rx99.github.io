@@ -1506,7 +1506,7 @@ html[data-theme="sombre"] .veille { --orange: #f97316; }
    bandeau CV, encarts…) passent elles aussi sur papier.
    Même DA : encre, vert, mono ; seul le fond change.
    ========================================================= */
-html:not([data-theme="sombre"]) :is(.nav, .hero, .atouts, .cyber-visual, .cv-banner, .loisir-pentest, .article-visuel, .term-btn) {
+html:not([data-theme="sombre"]) :is(.nav, .hero, .atouts, .cyber-visual, .cv-banner, .loisir-pentest, .article-visuel, .term-btn, .veille-btn) {
   --nuit: var(--papier-3);
   --nuit-2: var(--papier-2);
   --titre: var(--encre);
@@ -1543,6 +1543,69 @@ html:not([data-theme="sombre"]) .jeux li { background: var(--papier-2); color: v
 html:not([data-theme="sombre"]) .jeux img[src$="gta6.png"] { filter: invert(1); }
 html:not([data-theme="sombre"]) .visuel-mail { background: radial-gradient(120% 90% at 30% 20%, #d3ded6 0%, var(--papier-3) 70%); }
 html:not([data-theme="sombre"]) .boite { box-shadow: 0 24px 50px -24px rgba(15, 26, 21, 0.45), 0 0 0 1px var(--filet); }
-html:not([data-theme="sombre"]) .term-btn { border-color: var(--filet-fort); box-shadow: 0 10px 24px -10px rgba(15, 26, 21, 0.35); }
+html:not([data-theme="sombre"]) :is(.term-btn, .veille-btn) { border-color: var(--filet-fort); box-shadow: 0 10px 24px -10px rgba(15, 26, 21, 0.35); }
 /* menu mobile ouvert : papier aussi */
 html:not([data-theme="sombre"]) .nav:has(.menu.open) .theme-switch { color: var(--encre); }
+
+/* =========================================================
+   NAVIGATION CENTRÉE : logo au milieu, liens répartis à gauche et à droite,
+   bouton « Veille » fixe en bas à gauche (pendant du bouton terminal à droite)
+   ========================================================= */
+.nav { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+.nav > .logo { grid-column: 2; grid-row: 1; margin-right: 0; justify-self: center; }
+
+@media (min-width: 821px) {
+  .menu { display: contents; }
+  .menu-groupe { display: flex; align-items: center; gap: 28px; grid-row: 1; }
+  .menu-gauche { grid-column: 1; justify-self: start; }
+  /* la place de l'interrupteur clair / sombre est réservée à l'extrême droite */
+  .menu-droite { grid-column: 3; justify-self: end; margin-right: calc(58px + 24px); }
+  .nav > .theme-switch { grid-column: 3; grid-row: 1; justify-self: end; }
+}
+@media (min-width: 821px) and (max-width: 1000px) {
+  .menu-groupe { gap: 18px; }
+  .menu-droite { margin-right: calc(58px + 16px); }
+  .menu a { font-size: 0.9rem; }
+  .nav-term kbd { display: none; }
+  .nav { gap: 16px; }
+}
+
+@media (max-width: 820px) {
+  /* téléphone : interrupteur à gauche, logo au centre, burger à droite */
+  .nav > .theme-switch { grid-column: 1; grid-row: 1; justify-self: start; }
+  .nav > .burger { grid-column: 3; grid-row: 1; justify-self: end; }
+  .menu-groupe { display: contents; }
+}
+
+.veille-btn {
+  position: fixed; left: 22px; bottom: 22px; z-index: 900;
+  display: inline-flex; align-items: center; gap: 10px;
+  height: 52px;
+  padding: 0 18px 0 16px;
+  border: 1px solid rgba(52, 211, 153, 0.5);
+  border-radius: 10px;
+  background: var(--nuit);
+  color: var(--titre);
+  font: 600 0.92rem var(--sans);
+  box-shadow: 0 10px 24px -8px rgba(15, 26, 21, 0.6), 0 2px 0 rgba(15, 26, 21, 0.4);
+  transition: transform 160ms var(--ease-out), box-shadow 200ms var(--ease-out), border-color 200ms var(--ease-out), opacity 200ms;
+}
+.veille-btn-point {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--vert);
+  box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.55);
+  animation: veille-pouls 2s var(--ease-out) infinite;
+}
+@keyframes veille-pouls {
+  0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.55); }
+  70%, 100% { box-shadow: 0 0 0 8px rgba(52, 211, 153, 0); }
+}
+.veille-btn:hover { transform: translateY(-2px); border-color: var(--vert); box-shadow: 0 14px 28px -8px rgba(15, 26, 21, 0.65), 0 0 0 4px rgba(52, 211, 153, 0.14); }
+.veille-btn:active { transform: scale(0.95); }
+.veille-btn:focus-visible { outline: 2px solid var(--vert); outline-offset: 3px; }
+.veille-btn.active { border-color: var(--vert); }
+.term-actif .veille-btn, body:has(.menu.open) .veille-btn { opacity: 0; pointer-events: none; }
+@media (max-width: 560px) {
+  .veille-btn { left: 14px; bottom: 14px; height: 50px; padding: 0 16px 0 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .veille-btn-point { animation: none; } }
