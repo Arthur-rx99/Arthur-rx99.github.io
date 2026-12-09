@@ -625,143 +625,173 @@ kbd {
 .project-video video { display: block; width: 100%; height: 100%; object-fit: cover; }
 
 /* =========================================================
-   4. PARCOURS : un index qui se dévoile ligne par ligne.
-   Au survol, la ligne se remplit d'encre de gauche à droite,
-   s'ouvre sur son détail, et un badge suit le curseur.
+   4. PARCOURS : le récit
+   Inspiré de « Valet » (Dribbble) : une scène plein écran reste
+   fixe pendant qu'on fait défiler ; à chaque cran, la photo change,
+   le titre monte en bas à gauche, le rail des années avance.
+   Sans JS ou avec « moins d'animations », les étapes s'empilent.
    ========================================================= */
-.parcours-liste { list-style: none; margin-left: var(--marge); border-top: 1px solid var(--filet-fort); }
-.px { position: relative; outline: none; cursor: default; }
-/* le filet du bas, tracé à l'apparition */
-.px::after {
-  content: "";
-  position: absolute;
-  left: 0; right: 0; bottom: 0;
-  height: 1px;
-  background: var(--filet-fort);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 900ms var(--ease-out) calc(var(--i) * 90ms);
-}
-/* l'encre qui remplit la ligne au survol */
-.px::before {
+.recit { position: relative; width: 100vw; margin-left: calc(50% - 50vw); --bord: max(24px, calc(50vw - 560px)); }
+.recit-scene { position: relative; background: var(--nuit); color: #f2f4ef; }
+.etape { position: relative; min-height: 78vh; display: flex; align-items: flex-end; overflow: hidden; }
+.etape-fond { position: absolute; inset: 0; overflow: hidden; background: var(--nuit); }
+.etape-fond img { width: 100%; height: 100%; object-fit: cover; transform: scale(calc(1.1 - var(--t, 0) * 0.1)); }
+/* voile pour la lisibilité du texte, comme sur Valet */
+.etape-fond::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: var(--encre);
-  clip-path: inset(0 100% 0 0);
-  transition: clip-path 520ms var(--ease-in-out);
+  background:
+    linear-gradient(to top, rgba(7, 13, 10, 0.92) 0%, rgba(7, 13, 10, 0.55) 38%, rgba(7, 13, 10, 0.1) 70%),
+    linear-gradient(to right, rgba(7, 13, 10, 0.55), transparent 60%),
+    linear-gradient(to left, rgba(7, 13, 10, 0.6), transparent 28%);
 }
-.px-ligne {
-  position: relative;
-  display: grid;
-  grid-template-columns: 120px minmax(0, 1fr) 250px 84px 18px;
-  gap: 20px;
-  align-items: baseline;
-  padding: 26px 16px;
+.etape-texte { position: relative; z-index: 1; padding: 0 var(--bord) 11vh; max-width: calc(var(--bord) + 760px); }
+.etape-chap {
+  display: flex; align-items: center; gap: 14px;
+  margin-bottom: 18px;
+  font: 600 0.74rem/1.4 var(--sans);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(242, 244, 239, 0.72);
 }
-/* chaque texte monte depuis sous sa ligne (masque) */
-.px-an, .px-titre, .px-lieu { display: block; overflow: hidden; padding-bottom: 2px; }
-.px-an > span, .px-titre > span, .px-lieu > span {
-  display: block;
-  transform: translateY(105%);
-  transition: transform 800ms var(--ease-out) calc(120ms + var(--i) * 90ms), color 300ms ease;
+.etape-chap span { font: 500 0.8rem var(--mono); letter-spacing: 0; color: var(--vert); }
+.etape-chap span::after { content: ""; display: inline-block; width: 28px; height: 1px; margin-left: 12px; background: rgba(242, 244, 239, 0.4); vertical-align: middle; }
+.etape h3 {
+  color: #f6f8f4;
+  font: 800 clamp(2.4rem, 6.2vw, 5.4rem)/0.95 var(--sans);
+  font-variation-settings: "wdth" 66;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
 }
-.px-type, .px-fleche { opacity: 0; transition: opacity 600ms ease calc(300ms + var(--i) * 90ms), color 300ms ease, transform 450ms var(--ease-out); }
-.parcours-liste.visible .px::after { transform: none; }
-.parcours-liste.visible .px-an > span, .parcours-liste.visible .px-titre > span, .parcours-liste.visible .px-lieu > span { transform: none; }
-.parcours-liste.visible .px-type, .parcours-liste.visible .px-fleche { opacity: 1; }
+.etape-maison { margin-top: 14px; font-weight: 600; font-size: 1.05rem; color: var(--vert); }
+.etape-desc { margin-top: 10px; max-width: 34em; color: rgba(242, 244, 239, 0.82); }
+.etape-intro .etape-desc { font-size: 1.05rem; }
 
-.px-an { font: 500 0.82rem/1.6 var(--mono); color: var(--encre-3); }
-.px-titre {
-  font: 800 clamp(1.3rem, 2.4vw, 1.85rem)/1.08 var(--sans);
-  font-variation-settings: "wdth" 74;
-  letter-spacing: -0.005em;
-  color: var(--encre);
+/* fonds sans photo : dessinés en CSS */
+.fond-mot {
+  position: absolute;
+  right: -2vw; top: 50%;
+  transform: translateY(-58%);
+  font: 800 clamp(8rem, 30vw, 26rem)/0.8 var(--sans);
+  font-variation-settings: "wdth" 62;
+  letter-spacing: -0.04em;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(52, 211, 153, 0.28);
+  white-space: nowrap;
 }
-.px-titre > span { transition-property: transform, color, translate; }
-.px-lieu { font-weight: 600; font-size: 0.92rem; color: var(--signal); }
-.px-type { justify-self: start; padding: 2px 8px; border: 1px solid var(--filet-fort); border-radius: 999px; font: 500 0.68rem/1.5 var(--mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--encre-3); }
-.px-fleche { width: 16px; height: 16px; fill: none; stroke: var(--encre-3); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.px-actuel .px-an { color: var(--signal); font-weight: 600; }
-.px-actuel .px-an > span::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 8px; border-radius: 50%; background: var(--vert-fonce); vertical-align: 1px; animation: pouls 2.4s var(--ease-out) infinite; }
+.fond-intro { background: radial-gradient(ellipse at 75% 30%, rgba(52, 211, 153, 0.16), transparent 55%), var(--nuit); }
+.fond-bac { background: radial-gradient(ellipse at 80% 20%, #14583f, transparent 60%), linear-gradient(160deg, #0d3a2a, var(--nuit) 70%); }
+.fond-mc { background: radial-gradient(circle at 72% 42%, rgba(201, 138, 82, 0.38), transparent 42%), linear-gradient(160deg, #20160e, #0c0a07 75%); }
+.fond-medaille {
+  position: absolute;
+  left: 72%; top: 42%;
+  width: clamp(160px, 22vw, 300px); aspect-ratio: 1;
+  transform: translate(-50%, -50%) rotate(calc(-12deg + var(--t, 0) * 12deg));
+  display: grid; place-items: center;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, transparent 60%, rgba(74, 42, 18, 0.45) 61%, transparent 63%),
+    radial-gradient(circle at 32% 28%, #f6d6b3, #c98a52 45%, #8a5126 80%, #5e3416);
+  box-shadow: 0 30px 80px -20px rgba(201, 138, 82, 0.55), inset 0 0 0 6px rgba(255, 230, 200, 0.18);
+  color: #3d220d;
+  text-align: center;
+  font: 800 clamp(2rem, 3.4vw, 3.2rem)/0.9 var(--sans);
+  font-variation-settings: "wdth" 66;
+}
+.fond-medaille small { display: block; margin-top: 8px; font: 700 0.75rem/1 var(--sans); letter-spacing: 0.3em; text-transform: uppercase; }
+.fond-bts {
+  background:
+    linear-gradient(rgba(52, 211, 153, 0.07) 1px, transparent 1px) 0 0 / 48px 48px,
+    linear-gradient(90deg, rgba(52, 211, 153, 0.07) 1px, transparent 1px) 0 0 / 48px 48px,
+    radial-gradient(ellipse at 70% 40%, rgba(52, 211, 153, 0.22), transparent 55%),
+    var(--nuit);
+}
+.fond-bts .fond-mot { -webkit-text-stroke-color: rgba(52, 211, 153, 0.45); }
+.etape-actuelle .etape-chap span { position: relative; }
+.etape-actuelle .etape-chap::before { content: ""; order: 1; width: 8px; height: 8px; border-radius: 50%; background: var(--vert); box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.25); animation: pouls 2.4s var(--ease-out) infinite; }
 @keyframes pouls { 50% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); } }
 
-/* le détail, replié jusqu'au survol */
-.px-detail { position: relative; display: grid; grid-template-rows: 0fr; transition: grid-template-rows 520ms var(--ease-in-out); }
-.px-detail > div { overflow: hidden; }
-.px-detail p { padding: 0 16px 26px calc(120px + 20px + 16px); max-width: calc(38em + 156px); color: var(--encre-2); opacity: 0; transform: translateY(-8px); transition: opacity 400ms ease, transform 500ms var(--ease-out), color 300ms ease; }
+.recit-rail, .recit-compteur { display: none; }
 
-/* survol (ou focus clavier) */
-.px:hover::before, .px:focus-visible::before { clip-path: inset(0 0 0 0); }
-.px:hover .px-detail, .px:focus-visible .px-detail { grid-template-rows: 1fr; }
-.px:hover .px-detail p, .px:focus-visible .px-detail p { opacity: 1; transform: none; transition-delay: 120ms; color: rgba(242, 244, 239, 0.78); }
-.px:hover .px-titre > span, .px:focus-visible .px-titre > span { color: var(--papier-3); translate: 10px 0; }
-.px:hover .px-an > span, .px:focus-visible .px-an > span { color: rgba(242, 244, 239, 0.6); }
-.px:hover .px-lieu > span, .px:focus-visible .px-lieu > span { color: var(--vert); }
-.px:hover .px-type, .px:focus-visible .px-type { color: var(--vert); border-color: rgba(52, 211, 153, 0.5); }
-.px:hover .px-fleche, .px:focus-visible .px-fleche { stroke: var(--vert); transform: rotate(-45deg); }
-/* les autres lignes s'effacent un peu */
-.parcours-liste.visible .px { transition: opacity 400ms ease; }
-@media (hover: hover) { .parcours-liste:hover .px:not(:hover) { opacity: 0.45; } }
+/* ----- mode scène (JS actif) ----- */
+.recit-on .recit { height: calc(100vh + var(--n, 8) * 72vh); }
+.recit-on .recit-scene { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.recit-on .etape { position: absolute; inset: 0; min-height: 0; pointer-events: none; }
+.recit-on .etape-fond { opacity: 0; transition: opacity 900ms var(--ease-out); }
+.recit-on .etape.on .etape-fond { opacity: 1; }
+.recit-on .etape.on { pointer-events: auto; }
+/* le texte : chaque ligne monte, l'une après l'autre */
+.recit-on .etape-texte > * { opacity: 0; transform: translateY(34px); transition: opacity 500ms ease, transform 700ms var(--ease-out); }
+.recit-on .etape.on .etape-texte > * { opacity: 1; transform: none; }
+.recit-on .etape.on .etape-texte > :nth-child(2) { transition-delay: 90ms; }
+.recit-on .etape.on .etape-texte > :nth-child(3) { transition-delay: 180ms; }
+.recit-on .etape.on .etape-texte > :nth-child(4) { transition-delay: 260ms; }
+.recit-on .etape.on .fond-mot { animation: monte 1200ms var(--ease-out) both; }
+@keyframes monte { from { opacity: 0; translate: 0 6%; } }
 
-/* le badge qui suit le curseur */
-.px-curseur {
-  position: fixed;
-  left: 0; top: 0;
-  z-index: 60;
-  pointer-events: none;
-}
-.px-curseur span {
+/* rail des années, à droite */
+.recit-on .recit-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
   position: absolute;
-  left: 18px; top: -46px;
-  display: grid;
-  place-items: center;
-  width: 92px; height: 92px;
-  padding: 8px;
-  border-radius: 50%;
+  right: var(--bord); top: 50%;
+  z-index: 2;
+  list-style: none;
+  transform: translateY(-50%);
+}
+.recit-rail button {
+  display: flex; align-items: center; justify-content: flex-end; gap: 12px;
+  width: 100%;
+  padding: 6px 0;
+  border: 0; background: none; cursor: pointer;
+  font: 500 0.78rem var(--mono);
+  color: rgba(242, 244, 239, 0.45);
+  transition: color 300ms ease;
+}
+.recit-rail button::after { content: ""; width: 18px; height: 1.5px; background: currentColor; transition: width 400ms var(--ease-out), background-color 300ms ease; }
+.recit-rail button:hover { color: #f2f4ef; }
+.recit-rail button.on { color: var(--vert); }
+.recit-rail button.on::after { width: 46px; }
+.recit-rail button:focus-visible { outline: 2px solid var(--vert); outline-offset: 2px; }
+.recit-on .recit-compteur {
+  display: block;
+  position: absolute;
+  right: var(--bord); bottom: 11vh;
+  z-index: 2;
+  font: 500 0.85rem var(--mono);
+  color: rgba(242, 244, 239, 0.55);
+  transition: opacity 400ms ease;
+}
+.recit-num { color: #f2f4ef; font-size: 1.6rem; }
+.recit-scene.au-debut .recit-compteur { opacity: 0; }
+/* fine barre de progression en haut de la scène */
+.recit-on .recit-scene::after {
+  content: "";
+  position: absolute;
+  left: 0; bottom: 0;
+  z-index: 2;
+  width: 100%; height: 3px;
   background: var(--vert);
-  color: var(--nuit);
-  font: 800 0.95rem/1.05 var(--sans);
-  font-variation-settings: "wdth" 72;
-  text-align: center;
-  text-transform: uppercase;
-  transform: scale(0) rotate(-20deg);
-  transition: transform 380ms var(--ease-out);
-  box-shadow: 0 12px 30px -12px rgba(16, 185, 129, 0.7);
+  transform-origin: left;
+  transform: scaleX(var(--p, 0));
 }
-.px-curseur.on span { transform: scale(1) rotate(0deg); }
 
-/* sombre : l'encre devient vert phosphore */
-html[data-theme="sombre"] .px::before { background: var(--vert); }
-html[data-theme="sombre"] .px:hover .px-titre > span, html[data-theme="sombre"] .px:focus-visible .px-titre > span { color: var(--nuit); }
-html[data-theme="sombre"] .px:hover .px-an > span, html[data-theme="sombre"] .px:focus-visible .px-an > span,
-html[data-theme="sombre"] .px:hover .px-detail p, html[data-theme="sombre"] .px:focus-visible .px-detail p { color: rgba(15, 26, 21, 0.78); }
-html[data-theme="sombre"] .px:hover .px-lieu > span, html[data-theme="sombre"] .px:focus-visible .px-lieu > span,
-html[data-theme="sombre"] .px:hover .px-type, html[data-theme="sombre"] .px:focus-visible .px-type { color: var(--nuit); border-color: rgba(15, 26, 21, 0.4); }
-html[data-theme="sombre"] .px:hover .px-fleche, html[data-theme="sombre"] .px:focus-visible .px-fleche { stroke: var(--nuit); }
-html[data-theme="sombre"] .px-curseur span { background: var(--titre); box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.8); }
+.recit + .cv-banner { margin-top: 72px; }
 
-@media (max-width: 1000px) {
-  .px-ligne { grid-template-columns: 110px minmax(0, 1fr) 200px 18px; }
-  .px-type { display: none; }
-  .px-detail p { padding-left: calc(110px + 20px + 16px); }
-}
-/* tactile : pas de survol, le détail reste ouvert */
-@media (hover: none), (max-width: 820px) {
-  .px-detail { grid-template-rows: 1fr; }
-  .px-detail p { opacity: 1; transform: none; }
-}
 @media (max-width: 820px) {
-  .px-ligne { grid-template-columns: minmax(0, 1fr); gap: 6px 12px; padding: 22px 4px 8px; }
-  .px-an { grid-column: 1; grid-row: 1; }
-  .px-titre { grid-column: 1; grid-row: 2; }
-  .px-lieu { grid-column: 1; grid-row: 3; }
-  .px-fleche { display: none; }
-  .px-detail p { padding: 0 4px 22px; }
+  .etape-texte { padding-bottom: 9vh; }
+  .etape-chap { font-size: 0.66rem; letter-spacing: 0.16em; }
+  .etape h3 { font-size: clamp(2rem, 10vw, 3rem); }
+  .etape-desc { font-size: 0.95rem; }
+  .recit-on .recit-rail { display: none; }
+  .recit-on .recit-compteur { top: 84px; bottom: auto; }
+  .fond-mot { top: 34%; }
+  .fond-medaille { left: 68%; top: 30%; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .px::after, .px::before, .px-an > span, .px-titre > span, .px-lieu > span, .px-type, .px-fleche, .px-detail, .px-detail p { transition: none !important; }
-  .px-actuel .px-an > span::before { animation: none; }
+  .etape-actuelle .etape-chap::before { animation: none; }
 }
 
 /* Bandeau CV : un retour à l'écran */
