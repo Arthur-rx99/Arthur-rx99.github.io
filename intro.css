@@ -10,7 +10,7 @@ html.intro-on .intro, .intro.intro-sortie {
   overflow: hidden;
   cursor: pointer;
   background: #040806;
-  perspective: 1400px;
+  perspective: 1600px;
 }
 /* filet de sécurité : si le script ne tourne pas, l'intro s'efface seule */
 html.intro-on .intro { animation: intro-secours 0.4s 7s forwards; }
@@ -26,7 +26,7 @@ html.intro-on .intro.intro-js { animation: none; }
 .intro-monde { position: absolute; inset: 0; transform-origin: 50% 50%; }
 /* sol quadrillé qui file sous la caméra */
 .intro-sol {
-  position: absolute; left: -250%; right: -250%; bottom: -250%;
+  position: absolute; left: -150%; right: -150%; bottom: -150%;
   top: var(--bureau-y, 70%);
   background:
     repeating-linear-gradient(90deg, rgba(52, 211, 153, 0.13) 0 1px, transparent 1px 44px) 50% 0,

@@ -106,31 +106,43 @@
   passer.type = "button";
   passer.innerHTML = "Passer l'intro <kbd>Échap</kbd>";
 
-  /* ----- la chorégraphie -----
-     La caméra arrive du haut à gauche, en survol, se redresse face à l'écran
-     (aucune rotation à l'arrivée : la plongée reste exacte), puis plonge. */
-  const T_APPROCHE = 1700, T_PAUSE = 140, T_PLONGEE = 1050, T_FONDU = 420;
-  const total = T_APPROCHE + T_PAUSE + T_PLONGEE;
-  const k = portrait ? 0.6 : 1; // survol plus serré sur téléphone
-  const pose = (x, y, ry, rx, rz, sc) => `translate(${px(x)}, ${px(y)}) rotateY(${ry}deg) rotateX(${rx}deg) rotateZ(${rz}deg) scale(${sc})`;
-  const loin = pose(-cw * 0.46 * k, -H * 0.34, 38, 24, -7, 0.3);
-  const survol = pose(-cw * 0.17 * k, -H * 0.1 - decalage * 0.6, 17, 10, -2.5, 0.62);
-  const proche = pose(0, -decalage, 0, 0, 0, 1);
-  const dedans = pose(0, 0, 0, 0, 0, Z);
+  /* ----- la chorégraphie : un seul mouvement de caméra, sans arrêt -----
+     La caméra tourne autour de l'écran (arrivée de trois quarts, en hauteur)
+     tout en avançant, se retrouve face à lui et continue droit dedans.
+     Le zoom avance à vitesse constante en échelle logarithmique puis freine
+     jusqu'à l'arrêt complet pile quand la vitre recouvre la page.
+     Le trajet est calculé ici puis confié au navigateur (animation fluide). */
+  const DUREE = 2900, T_FONDU = 450, N = 90;
+  const k = portrait ? 0.55 : 1;
+  const S0 = portrait ? 0.42 : 0.36;
+  const lisse = (x) => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
+  // part déjà lancé, garde de l'élan au milieu, s'arrête en douceur à l'arrivée
+  const zoom = (t) => 0.35 * (1 - (1 - t) * (1 - t)) + 0.65 * t * t * (3 - 2 * t);
+  const echelle = (t) => Math.exp(Math.log(S0) + (Math.log(Z) - Math.log(S0)) * zoom(t));
+  const pose = (t) => {
+    const sc = echelle(t);
+    const g = 1 - Math.pow(1 - Math.min(1, zoom(t) / 0.72), 2); // orbite terminée avant d'entrer
+    const centre = sc <= 1 ? 1 : 1 - lisse((sc - 1) / (Z - 1)); // le moniteur centré, puis la vitre
+    const x = cw * 0.3 * k * (1 - g);
+    const y = -decalage * Math.min(sc, 1) * centre - H * 0.1 * (1 - g);
+    return `translate(${px(x)}, ${px(y)}) rotateY(${(-48 * (1 - g)).toFixed(3)}deg) rotateX(${(14 * (1 - g)).toFixed(3)}deg) rotateZ(${(2.5 * (1 - g)).toFixed(3)}deg) scale(${sc.toFixed(5)})`;
+  };
+  const images = [];
+  for (let i = 0; i <= N; i++) {
+    const t = i / N;
+    images.push({ transform: pose(t), opacity: Math.min(1, 0.25 + t * 6) });
+  }
+  // instant (en ms) où l'échelle atteint une valeur donnée
+  const quand = (sc) => { for (let i = 0; i <= 200; i++) if (echelle(i / 200) >= sc) return DUREE * i / 200; return DUREE; };
 
   const anims = [], minuteurs = [];
   const plus = (a) => { anims.push(a); return a; };
   const apres = (ms, f) => minuteurs.push(setTimeout(f, ms));
 
-  plus(monde.animate([
-    { transform: loin, opacity: 0.35, offset: 0, easing: "cubic-bezier(0.3, 0, 0.6, 1)" },
-    { transform: survol, opacity: 1, offset: (T_APPROCHE * 0.55) / total, easing: "cubic-bezier(0.25, 0.6, 0.3, 1)" },
-    { transform: proche, opacity: 1, offset: T_APPROCHE / total },
-    { transform: proche, opacity: 1, offset: (T_APPROCHE + T_PAUSE) / total, easing: "cubic-bezier(0.6, 0, 0.12, 1)" },
-    { transform: dedans, opacity: 1, offset: 1 },
-  ], { duration: total, fill: "forwards" }));
+  plus(monde.animate(images, { duration: DUREE, easing: "linear", fill: "forwards" }));
 
-  // le terminal se tape pendant le survol
+  // le terminal se tape pendant l'orbite
+  const tAccueil = quand(portrait ? 0.95 : 0.8);
   function taper(i, debut) {
     const [prefixe, texte, vitesse] = lignes[i];
     const ligne = ps[i];
@@ -141,19 +153,20 @@
       if (vitesse && n < texte.length) { n++; apres(vitesse, pas); }
     });
   }
-  taper(0, 150);
-  taper(1, 820);
-  taper(2, 1000);
+  taper(0, 80);
+  taper(1, Math.min(560, tAccueil - 420));
+  taper(2, Math.min(680, tAccueil - 300));
 
-  // face à l'écran : la fenêtre se ferme, l'accueil apparaît, on plonge
-  // (fondu enchaîné pendant la fin de l'approche : pas d'arrêt sec)
-  plus(term.animate([{ opacity: 1, transform: "none", filter: "blur(0)" }, { opacity: 0, transform: "scale(1.04)", filter: "blur(3px)" }], { duration: 380, delay: T_APPROCHE - 300, fill: "forwards", easing: "ease-in-out" }));
-  plus(copie.animate([{ opacity: 0, transform: "scale(0.98)" }, { opacity: 1, transform: "none" }], { duration: 420, delay: T_APPROCHE - 260, fill: "both", easing: "ease-out" }));
-  // balayage, reflet et halo s'effacent pendant la plongée : on arrive sur une page nette
-  plus(reflet.animate([{ opacity: 1 }, { opacity: 0 }], { duration: T_PLONGEE * 0.3, delay: T_APPROCHE + T_PAUSE, fill: "forwards", easing: "ease-in" }));
-  plus(halo.animate([{ opacity: 1 }, { opacity: 0 }], { duration: T_PLONGEE * 0.6, delay: T_APPROCHE + T_PAUSE, fill: "forwards" }));
+  // l'accueil remplace le terminal en fondu, sans que la caméra ralentisse
+  plus(term.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 360, delay: tAccueil, fill: "forwards", easing: "ease-in-out" }));
+  plus(copie.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 360, delay: tAccueil - 60, fill: "both", easing: "ease-in-out" }));
+  // balayage, reflet et halo s'effacent dès que la vitre grandit : page nette à l'arrivée
+  const tVitre = quand(1.05);
+  plus(reflet.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 380, delay: tVitre, fill: "forwards", easing: "ease-in" }));
+  plus(halo.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 500, delay: tVitre, fill: "forwards" }));
 
-  apres(total, () => sortir(T_FONDU));
+  // la vraie page prend le relais juste avant l'arrêt (la différence n'est plus visible)
+  apres(DUREE * 0.95, () => sortir(T_FONDU));
 
   /* ----- sortie (fin normale ou « passer ») ----- */
   let fini = false;
