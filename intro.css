@@ -47,6 +47,27 @@ html.intro-on .intro.intro-js { animation: none; }
   background: radial-gradient(ellipse 50% 40% at 50% 20%, rgba(52, 211, 153, 0.18), transparent 70%);
 }
 
+/* ----- le bureau : plateau graphite mat, reflet vert de l'écran, chant et pieds ----- */
+.intro-plateau {
+  position: absolute;
+  clip-path: polygon(9% 0, 91% 0, 100% 100%, 0 100%);
+  background:
+    radial-gradient(ellipse 45% 70% at 50% 0%, rgba(52, 211, 153, 0.16), transparent 70%),
+    linear-gradient(180deg, #121814 0%, #1b2420 100%);
+}
+.intro-chant {
+  position: absolute;
+  border-radius: 0 0 3px 3px;
+  background: linear-gradient(180deg, #2a3530 0%, #0d1210 35%, #070a08 100%);
+  box-shadow: 0 18px 40px -10px rgba(0, 0, 0, 0.9);
+}
+.intro-pied-bureau {
+  position: absolute;
+  background: linear-gradient(90deg, #070a08, #1c2420 50%, #070a08);
+  -webkit-mask-image: linear-gradient(180deg, #000 40%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 40%, transparent 100%);
+}
+
 /* ----- le moniteur : dalle à bordures fines, menton, webcam ----- */
 .intro-moniteur {
   position: absolute;
@@ -195,6 +216,16 @@ html:not([data-theme="sombre"]) .intro-moniteur {
     0 0 0 1px #000,
     0 50px 80px -30px rgba(15, 26, 21, 0.6);
 }
+html:not([data-theme="sombre"]) .intro-plateau {
+  background:
+    radial-gradient(ellipse 45% 70% at 50% 0%, rgba(8, 112, 74, 0.08), transparent 70%),
+    linear-gradient(180deg, #c9d1c6 0%, #d8dfd5 100%);
+}
+html:not([data-theme="sombre"]) .intro-chant {
+  background: linear-gradient(180deg, #eef2ec 0%, #b7c0b4 35%, #a3ad9f 100%);
+  box-shadow: 0 18px 36px -12px rgba(15, 26, 21, 0.45);
+}
+html:not([data-theme="sombre"]) .intro-pied-bureau { background: linear-gradient(90deg, #8f998b, #c3ccbf 50%, #8f998b); }
 html:not([data-theme="sombre"]) .intro-ombre { background: radial-gradient(ellipse, rgba(15, 26, 21, 0.45), transparent 70%); }
 html:not([data-theme="sombre"]) .intro-clavier { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 0 0 1px #000, 0 14px 22px -8px rgba(15, 26, 21, 0.5); }
 html:not([data-theme="sombre"]) .intro-passer { background: rgba(242, 244, 239, 0.8); color: #0f1a15; border-color: rgba(15, 26, 21, 0.3); }

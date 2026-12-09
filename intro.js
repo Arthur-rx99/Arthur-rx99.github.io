@@ -50,6 +50,18 @@
   monde.setAttribute("aria-hidden", "true");
   const halo = el("div", "intro-halo", monde);
   place(halo, sx - sw * 0.35, sy - sh * 0.35, sw * 1.7, sh * 1.7);
+  // le bureau : plateau vu en perspective (plus large devant), chant et pieds
+  const arriere = bas - sh * 0.07, avant = clavierY + clavierH + sh * 0.1;
+  const plateauL = sw * (portrait ? 1.25 : 1.5), chant = Math.max(5, sh * 0.045);
+  const piedsH = sh * 0.75;
+  [-1, 1].forEach((cote) => {
+    const pb = el("div", "intro-pied-bureau", monde);
+    place(pb, cw / 2 + cote * plateauL * 0.44 - sw * 0.02, avant + chant - 2, sw * 0.04, piedsH);
+  });
+  const plateau = el("div", "intro-plateau", monde);
+  place(plateau, cw / 2 - plateauL / 2, arriere, plateauL, avant - arriere);
+  const chantEl = el("div", "intro-chant", monde);
+  place(chantEl, cw / 2 - plateauL / 2, avant, plateauL, chant);
   const lueur = el("div", "intro-lueur", monde);   // lumière de l'écran sur le bureau
   place(lueur, sx - sw * 0.2, horizon - sh * 0.05, sw * 1.4, sh * 0.7);
 
