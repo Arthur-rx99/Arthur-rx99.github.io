@@ -635,7 +635,7 @@ kbd {
 .recit-scene { position: relative; background: var(--nuit); color: #f2f4ef; }
 .etape { position: relative; min-height: 78vh; display: flex; align-items: flex-end; overflow: hidden; }
 .etape-fond { position: absolute; inset: 0; overflow: hidden; background: var(--nuit); }
-.etape-fond img { width: 100%; height: 100%; object-fit: cover; transform: scale(calc(1.05 - var(--t, 0) * 0.05)); }
+.etape-fond > img { width: 100%; height: 100%; object-fit: cover; transform: scale(calc(1.05 - var(--t, 0) * 0.05)); }
 /* voile pour la lisibilité du texte, comme sur Valet */
 .etape-fond::after {
   content: "";
@@ -666,7 +666,6 @@ kbd {
 }
 .etape-maison { margin-top: 14px; font-weight: 600; font-size: 1.05rem; color: var(--vert); }
 .etape-desc { margin-top: 10px; max-width: 34em; color: rgba(242, 244, 239, 0.82); }
-.etape-intro .etape-desc { font-size: 1.05rem; }
 
 /* fonds sans photo : dessinés en CSS */
 .fond-mot {
@@ -680,8 +679,13 @@ kbd {
   -webkit-text-stroke: 1.5px rgba(52, 211, 153, 0.28);
   white-space: nowrap;
 }
-.fond-intro { background: radial-gradient(ellipse at 75% 30%, rgba(52, 211, 153, 0.16), transparent 55%), var(--nuit); }
-.fond-bac { background: radial-gradient(ellipse at 80% 20%, #14583f, transparent 60%), linear-gradient(160deg, #0d3a2a, var(--nuit) 70%); }
+.fond-bac {
+  background:
+    repeating-radial-gradient(ellipse at 50% 140%, transparent 0 22px, rgba(160, 214, 230, 0.06) 22px 23px),
+    radial-gradient(ellipse at 78% 35%, rgba(255, 226, 180, 0.22), transparent 45%),
+    linear-gradient(165deg, #134a5c 0%, #0b2e3a 45%, #071a20 100%);
+}
+.fond-bac .fond-mot { -webkit-text-stroke-color: rgba(160, 214, 230, 0.16); }
 .fond-mc { background: radial-gradient(circle at 72% 42%, rgba(201, 138, 82, 0.38), transparent 42%), linear-gradient(160deg, #20160e, #0c0a07 75%); }
 .fond-medaille {
   position: absolute;
@@ -700,6 +704,42 @@ kbd {
   font-variation-settings: "wdth" 66;
 }
 .fond-medaille small { display: block; margin-top: 8px; font: 700 0.75rem/1 var(--sans); letter-spacing: 0.3em; text-transform: uppercase; }
+/* cartes (logos) et portrait posés sur les fonds dessinés */
+.fond-carte {
+  position: absolute;
+  left: 70%; top: 42%;
+  z-index: 1;
+  width: clamp(220px, 25vw, 340px);
+  margin: 0;
+  padding: clamp(22px, 2.6vw, 36px) clamp(26px, 3vw, 42px);
+  background: #fbfaf6;
+  border-radius: 6px;
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.4);
+  transform: translate(-50%, -50%) rotate(calc(-4deg + var(--t, 0) * 4deg));
+}
+.fond-carte img { display: block; width: 100%; height: auto; }
+.carte-mds { transform: translate(-50%, -50%) rotate(calc(3deg - var(--t, 0) * 3deg)); box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.5), 0 0 60px -10px rgba(52, 211, 153, 0.55), 0 30px 60px -20px rgba(0, 0, 0, 0.7); }
+.fond-portrait {
+  position: absolute;
+  right: calc(var(--bord) + 110px); top: 47%;
+  z-index: 1;
+  height: min(60vh, 540px);
+  aspect-ratio: 750 / 1123;
+  margin: 0;
+  padding: 8px;
+  background: #f4efe6;
+  box-shadow: 0 40px 80px -24px rgba(0, 0, 0, 0.75);
+  transform: translateY(-50%) rotate(calc(3deg - var(--t, 0) * 2deg));
+}
+.fond-portrait img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.fond-mc .fond-medaille {
+  left: auto; right: calc(var(--bord) + 50px); top: auto; bottom: calc(53% - min(30vh, 270px) - 30px);
+  width: clamp(96px, 10vw, 140px);
+  z-index: 2;
+  transform: rotate(calc(-12deg + var(--t, 0) * 12deg));
+  font-size: clamp(1.3rem, 2vw, 1.9rem);
+}
+.fond-mc .fond-medaille small { font-size: 0.6rem; margin-top: 4px; }
 .fond-bts {
   background:
     linear-gradient(rgba(52, 211, 153, 0.07) 1px, transparent 1px) 0 0 / 48px 48px,
@@ -767,7 +807,6 @@ kbd {
   transition: opacity 400ms ease;
 }
 .recit-num { color: #f2f4ef; font-size: 1.6rem; }
-.recit-scene.au-debut .recit-compteur { opacity: 0; }
 /* fine barre de progression en haut de la scène */
 .recit-on .recit-scene::after {
   content: "";
@@ -787,18 +826,18 @@ kbd {
   .recit-scene { padding-bottom: 8px; }
   .etape { display: block; min-height: 0; overflow: visible; }
   .etape-fond { position: relative; inset: auto; aspect-ratio: 16 / 10; }
-  .etape-fond img { transform: none; }
+  .etape-fond > img { transform: none; }
   .etape-fond::after { background: linear-gradient(to top, var(--nuit) 0%, transparent 35%); }
-  .etape-intro .etape-fond, .etape-fond:not(:has(img)) { aspect-ratio: 16 / 7; }
+  .fond-mc { aspect-ratio: 1 / 1; }
   .etape-texte { padding: 14px 20px 40px; text-shadow: none; }
   .etape-chap { font-size: 0.66rem; letter-spacing: 0.16em; margin-bottom: 12px; }
   .etape h3 { font-size: clamp(1.9rem, 9vw, 2.6rem); }
   .etape-desc { font-size: 0.95rem; }
-  .etape-intro .etape-desc { display: none; }
   .etape + .etape { border-top: 1px solid rgba(52, 211, 153, 0.14); }
   .fond-mot { top: 50%; font-size: clamp(5rem, 26vw, 9rem); }
-  .fond-medaille { left: 75%; top: 50%; width: 110px; }
-  .fond-medaille small { font-size: 0.55rem; }
+  .fond-carte { left: 50%; top: 50%; width: min(56vw, 240px); padding: 18px 22px; }
+  .fond-portrait { right: 50%; top: 50%; height: 86%; padding: 5px; transform: translate(50%, -50%) rotate(2deg); }
+  .fond-mc .fond-medaille { right: calc(50% - 43% * 0.334 - 40px); bottom: 4%; width: 84px; font-size: 1.15rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .etape-actuelle .etape-chap::before { animation: none; }
