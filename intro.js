@@ -79,20 +79,32 @@
   const clavier = el("div", "intro-clavier", monde);
   place(clavier, cw / 2 - clavierL / 2, clavierY, clavierL, clavierH);
 
-  // la chaise de bureau, devant à droite : dossier et assise pivotent doucement
+  // la chaise de bureau, au centre devant le bureau : quelqu'un vient de se lever,
+  // elle recule un peu et tourne sur elle-même, puis ralentit et s'arrête de travers
   const chaise = el("div", "intro-chaise", monde);
   const chL = sw * (portrait ? 0.32 : 0.27), chH = sh * (portrait ? 0.85 : 0.8);
-  place(chaise, cw / 2 + plateauL * 0.17, avant - chH * 0.3, chL, chH);
+  place(chaise, cw / 2 - chL / 2, avant - chH * 0.22, chL, chH);
   const haut = el("div", "intro-chaise-haut", chaise);
   el("div", "intro-dossier", haut);
   el("div", "intro-accoudoir g", haut);
   el("div", "intro-accoudoir d", haut);
-  el("div", "intro-assise", haut);
   el("div", "intro-verin", chaise);
+  el("div", "intro-assise", chaise); // l'assise est ronde : elle ne change pas en tournant
   el("div", "intro-etoile", chaise);
-  plus(haut.animate(
-    [{ transform: "perspective(600px) rotateY(-16deg)" }, { transform: "perspective(600px) rotateY(14deg)" }],
-    { duration: 1700, direction: "alternate", iterations: Infinity, easing: "ease-in-out" }));
+  const tour = (deg) => `perspective(700px) rotateY(${deg}deg)`;
+  plus(haut.animate([
+    { transform: tour(-150), offset: 0, easing: "cubic-bezier(0.2, 0.6, 0.4, 1)" },
+    { transform: tour(38), offset: 0.3, easing: "ease-in-out" },
+    { transform: tour(-16), offset: 0.52, easing: "ease-in-out" },
+    { transform: tour(9), offset: 0.7, easing: "ease-in-out" },
+    { transform: tour(-2), offset: 0.86, easing: "ease-in-out" },
+    { transform: tour(4), offset: 1 },
+  ], { duration: 2600, fill: "both" }));
+  // elle roule un peu en arrière (vers nous) en même temps
+  plus(chaise.animate([
+    { transform: `translate(${px(-chL * 0.12)}, ${px(-chH * 0.1)}) scale(0.94)`, easing: "cubic-bezier(0.15, 0.7, 0.3, 1)" },
+    { transform: "none" },
+  ], { duration: 1400, fill: "both" }));
 
   const moniteur = el("div", "intro-moniteur", monde);
   place(moniteur, sx - b, sy - b, sw + 2 * b, sh + b + menton);
