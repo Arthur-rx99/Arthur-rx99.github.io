@@ -626,197 +626,205 @@ kbd {
 
 /* =========================================================
    4. PARCOURS
-   4.1 Formation : l'historique d'un dépôt git. La branche
-       « restauration » file à plat, la branche « cyber » s'en
-       détache et porte le HEAD (le BTS en cours).
-   4.2 Expériences : un index éditorial, ligne par ligne.
+   Formation : les diplômes, années en grand, sceaux.
+   Expériences : un passeport ouvert, un tampon par maison.
    ========================================================= */
 .pc-bloc { margin-left: var(--marge); }
-.pc-bloc + .pc-bloc { margin-top: 88px; }
+.pc-bloc + .pc-bloc { margin-top: 96px; }
 .pc-tete {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 6px 14px;
   padding-bottom: 14px;
-  margin-bottom: 34px;
+  margin-bottom: 8px;
   border-bottom: 1px solid var(--filet-fort);
   font: 800 clamp(1.6rem, 3vw, 2.1rem)/1 var(--sans);
   font-variation-settings: "wdth" 72;
   letter-spacing: -0.01em;
 }
-.pc-num { font: 500 0.85rem var(--mono); color: var(--signal); letter-spacing: 0; }
-.pc-cmd { margin-left: auto; font: 500 0.78rem var(--mono); color: var(--encre-3); letter-spacing: 0; }
 
-/* --- le graphe --- */
-.graphe {
+/* --- les diplômes --- */
+.diplomes { list-style: none; }
+.diplome {
   position: relative;
-  list-style: none;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.25fr);
-  padding-top: 76px;
-  --vert-rail: var(--vert-fonce);
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr) 96px;
+  gap: 32px;
+  align-items: center;
+  padding: 34px 0;
+  border-bottom: 1px solid var(--filet);
 }
-.graphe-rail { position: absolute; top: 0; left: 0; right: 0; height: 64px; }
-.graphe-rail svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.graphe-rail path { fill: none; vector-effect: non-scaling-stroke; stroke-linecap: round; }
-.rail-resto { stroke: var(--encre-3); stroke-width: 2; stroke-dasharray: none; }
-.rail-cyber { stroke: var(--vert-rail); stroke-width: 3; }
-/* au-delà de la bifurcation, la branche restauration s'efface */
-.graphe-rail::after {
-  content: "";
-  position: absolute;
-  left: 52%; right: 0; top: 40px; height: 14px;
-  background: linear-gradient(90deg, transparent, var(--papier-2) 70%);
+.diplome-an {
+  font: 800 clamp(3.4rem, 7vw, 5.6rem)/0.9 var(--sans);
+  font-variation-settings: "wdth" 62;
+  letter-spacing: -0.02em;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--encre-3);
+  transition: color 500ms var(--ease-out), -webkit-text-stroke-color 500ms var(--ease-out);
 }
-.branche {
-  position: absolute;
-  z-index: 1;
-  padding: 1px 7px;
-  border-radius: 4px;
-  font: 500 0.7rem/1.5 var(--mono);
-  white-space: nowrap;
+.diplome-an small {
+  display: block;
+  margin-top: 10px;
+  font: 600 0.8rem/1 var(--sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--encre-3);
+  -webkit-text-stroke: 0;
 }
-.branche-resto { left: 30px; top: 52px; color: var(--encre-3); }
-.branche-cyber { right: 0; top: -4px; color: var(--signal); border: 1px solid var(--vert-rail); background: var(--papier-2); }
-
-.commit { position: relative; padding-right: 36px; }
-.commit-point {
-  position: absolute;
-  top: -30px; left: -7px;
-  width: 14px; height: 14px;
-  border-radius: 50%;
-  background: var(--papier-2);
-  border: 2px solid var(--encre-3);
-  transform: translateY(-50%);
-}
-.commit-head .commit-point {
-  top: -62px;
-  width: 18px; height: 18px; left: -9px;
-  background: var(--vert-rail);
-  border-color: var(--vert-rail);
-  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2);
-  animation: pouls 2.4s var(--ease-out) infinite;
-}
-/* le BTS part de la branche cyber : sa colonne commence après la courbe */
-.commit-head { padding-left: 14%; padding-right: 0; }
-.commit-head .commit-point { left: calc(14% - 9px); }
-
-.commit-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-bottom: 10px; font: 500 0.8rem/1.5 var(--mono); color: var(--encre-3); }
-.commit-sha { color: var(--signal); }
-.commit-head time { color: var(--signal); font-weight: 600; }
-.head { padding: 0 7px; border-radius: 4px; background: var(--encre); color: var(--vert); font-size: 0.72rem; }
-.commit h4 {
-  font: 800 clamp(1.3rem, 2.1vw, 1.65rem)/1.05 var(--sans);
+.diplome-actuel .diplome-an { color: var(--signal); -webkit-text-stroke: 0; font-size: clamp(2.8rem, 5.6vw, 4.6rem); }
+.diplome h4 {
+  font: 800 clamp(1.3rem, 2.2vw, 1.7rem)/1.08 var(--sans);
   font-variation-settings: "wdth" 76;
-  letter-spacing: -0.005em;
   color: var(--encre);
   margin-bottom: 8px;
 }
-.commit-head h4 { font-size: clamp(1.5rem, 2.6vw, 2.05rem); }
-.commit-head h4 { background: linear-gradient(transparent 62%, var(--surligneur) 62%, var(--surligneur) 92%, transparent 92%); display: inline; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-.commit-head h4 + .commit-lieu { margin-top: 10px; }
-.commit-lieu { color: var(--signal); font-weight: 600; font-size: 0.92rem; margin-bottom: 10px; }
-.commit-texte { color: var(--encre-2); max-width: 30em; }
-.commit-tags { display: flex; flex-wrap: wrap; gap: 6px; }
-.tag-git {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 3px 9px;
-  border: 1px solid var(--filet-fort);
-  border-radius: 6px;
-  font: 500 0.74rem/1.4 var(--mono);
-  color: var(--encre-2);
+.diplome-actuel h4 { font-size: clamp(1.5rem, 2.7vw, 2.1rem); }
+.diplome-lieu { color: var(--signal); font-weight: 600; font-size: 0.95rem; margin-bottom: 8px; }
+.diplome-texte { color: var(--encre-2); max-width: 34em; }
+@media (hover: hover) {
+  .diplome:hover .diplome-an { color: var(--encre); -webkit-text-stroke-color: var(--encre); }
+  .diplome-actuel:hover .diplome-an { color: var(--signal); }
 }
-.medaille { flex: none; width: 11px; height: 11px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #f3c9a0, #b06a35 60%, #7a4420); box-shadow: 0 0 0 1.5px rgba(176, 106, 53, 0.35); }
 
-/* apparition : le rail se trace, puis les commits arrivent */
-.graphe.reveal .graphe-rail svg, .graphe.reveal .branche { clip-path: inset(-20px 100% -20px -20px); transition: clip-path 1400ms var(--ease-in-out); }
-.graphe.reveal.visible .graphe-rail svg, .graphe.reveal.visible .branche { clip-path: inset(-20px -20px -20px -20px); }
-.graphe.reveal.visible .branche-cyber { transition-delay: 900ms; }
-.graphe.reveal .commit { opacity: 0; transform: translateY(12px); transition: opacity 600ms var(--ease-out), transform 600ms var(--ease-out); }
-.graphe.reveal.visible .commit { opacity: 1; transform: none; }
-.graphe.reveal.visible .commit:nth-child(3) { transition-delay: 300ms; }
-.graphe.reveal.visible .commit:nth-child(4) { transition-delay: 900ms; }
-
-/* --- l'index des expériences --- */
-.index-xp { list-style: none; border-top: 1px solid var(--filet); }
-.xp {
-  position: relative;
+/* sceaux : un médaillon frappé */
+.sceau {
+  justify-self: end;
+  width: 92px; height: 92px;
   display: grid;
-  grid-template-columns: 44px 120px minmax(0, 1fr) 130px;
-  gap: 20px;
-  align-items: baseline;
-  padding: 24px 0;
-  border-bottom: 1px solid var(--filet);
+  place-items: center;
+  border-radius: 50%;
+  text-align: center;
+  font: 800 1.05rem/1 var(--sans);
+  font-variation-settings: "wdth" 70;
+  letter-spacing: 0.04em;
 }
-/* au survol, un filet vert se trace sous la ligne */
-.xp::after {
+.sceau small { font: 600 0.62rem/1 var(--sans); letter-spacing: 0.18em; text-transform: uppercase; }
+.sceau-bronze {
+  color: #4a2a12;
+  background:
+    radial-gradient(circle at 50% 50%, transparent 56%, rgba(74, 42, 18, 0.35) 57%, transparent 59%),
+    radial-gradient(circle at 32% 28%, #f6d6b3, #c98a52 45%, #8a5126 80%, #6b3c1a);
+  box-shadow: 0 0 0 4px var(--papier-2), 0 0 0 5px rgba(176, 106, 53, 0.55), 0 10px 22px -10px rgba(107, 60, 26, 0.7);
+}
+.sceau-vert {
+  color: var(--signal);
+  border: 1.5px solid var(--signal);
+  box-shadow: inset 0 0 0 5px var(--papier-2), inset 0 0 0 6px var(--signal);
+  position: relative;
+}
+.sceau-vert::after {
   content: "";
   position: absolute;
-  left: 0; right: 0; bottom: -1px;
-  height: 2px;
+  top: 6px; right: 6px;
+  width: 10px; height: 10px;
+  border-radius: 50%;
   background: var(--vert-fonce);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 500ms var(--ease-out);
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+  animation: pouls 2.4s var(--ease-out) infinite;
 }
-.xp-n { font: 500 0.8rem var(--mono); color: var(--encre-3); }
-.xp-date { font: 500 0.85rem var(--mono); color: var(--encre-3); }
+@keyframes pouls { 50% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); } }
+
+/* --- le passeport --- */
+.passeport {
+  position: relative;
+  margin-top: 28px;
+  padding: 44px 48px;
+  border-radius: 14px;
+  background:
+    linear-gradient(90deg, transparent calc(50% - 1px), var(--filet) calc(50% - 1px), var(--filet) calc(50% + 1px), transparent calc(50% + 1px)),
+    linear-gradient(90deg, transparent 46%, rgba(15, 26, 21, 0.05) 50%, transparent 54%),
+    repeating-radial-gradient(circle at 50% 120%, transparent 0 13px, rgba(15, 26, 21, 0.06) 13px 14px),
+    var(--papier-3);
+  box-shadow: 0 0 0 1px var(--filet), 0 28px 50px -30px rgba(15, 26, 21, 0.45);
+}
+.tampons { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 96px; }
+.xp { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 4px 22px; align-items: start; }
+.xp .tampon { grid-row: 1 / span 2; }
 .xp h4 {
-  font: 800 clamp(1.25rem, 2.2vw, 1.6rem)/1.1 var(--sans);
-  font-variation-settings: "wdth" 76;
+  font: 800 1.3rem/1.1 var(--sans);
+  font-variation-settings: "wdth" 80;
   color: var(--encre);
-  transition: transform 400ms var(--ease-out);
+  padding-top: 6px;
 }
-.xp-maison { display: block; margin-top: 4px; font: 600 0.95rem/1.4 var(--sans); font-variation-settings: normal; color: var(--signal); }
-.etoiles { margin-left: 4px; font-size: 0.7rem; letter-spacing: 1px; color: var(--encre-3); }
-.xp-corps p { margin-top: 8px; max-width: 38em; color: var(--encre-2); }
-.xp-ville { justify-self: end; text-align: right; font: 500 0.8rem var(--mono); color: var(--encre-3); }
-@media (hover: hover) {
-  .xp:hover::after { transform: none; }
-  .xp:hover h4 { transform: translateX(6px); }
-  .xp:hover .xp-n { color: var(--signal); }
-}
+.xp h4 span { display: block; margin-top: 6px; font: 600 0.82rem/1.4 var(--sans); font-variation-settings: normal; color: var(--signal); }
+.xp p { color: var(--encre-2); font-size: 0.95rem; }
 
-/* mobile : le graphe se redresse, comme un vrai git log --graph */
+/* le tampon : encre usée, posé de travers */
+.tampon {
+  --encre-tampon: var(--signal);
+  --angle: -7deg;
+  width: 150px;
+  min-height: 112px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 12px 10px;
+  color: var(--encre-tampon);
+  border: 3px solid currentColor;
+  outline: 1px solid currentColor;
+  outline-offset: 3px;
+  text-align: center;
+  transform: rotate(var(--angle));
+  opacity: 0.9;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3.2 0 0 0 -0.7'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3.2 0 0 0 -0.7'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  transition: transform 450ms var(--ease-out), opacity 450ms var(--ease-out);
+}
+.t-haut, .t-bas { font: 700 0.62rem/1.2 var(--sans); letter-spacing: 0.2em; text-transform: uppercase; }
+.t-maison { font: 800 1.35rem/0.95 var(--sans); font-variation-settings: "wdth" 66; text-transform: uppercase; letter-spacing: 0.01em; }
+.t-etoiles { font-size: 0.55rem; letter-spacing: 2px; }
+.t-bas { padding-top: 5px; border-top: 1.5px solid currentColor; }
+.tampon-rond { width: 140px; min-height: 0; height: 140px; border-radius: 50%; outline-offset: 4px; --angle: 8deg; }
+.tampon-rond .t-maison { font-size: 1.2rem; }
+.tampon-ovale { width: 150px; min-height: 0; height: 120px; border-radius: 50%; --angle: -4deg; }
+.tampon-ovale .t-maison { font-size: 0.98rem; }
+.xp:nth-child(1) .tampon { --angle: -6deg; }
+.xp:nth-child(4) .tampon { --angle: 5deg; }
+/* Dublin : une autre encre, un autre pays */
+.tampon-encre { --encre-tampon: #5b4a8a; }
+html[data-theme="sombre"] .tampon-encre { --encre-tampon: #a99be0; }
+@media (hover: hover) { .xp:hover .tampon { transform: rotate(0deg) scale(1.04); opacity: 1; } }
+
+/* apparition : le coup de tampon */
+.xp.reveal .tampon { opacity: 0; transform: rotate(var(--angle)) scale(1.5); transition: transform 380ms cubic-bezier(0.5, 0, 0.75, 0), opacity 200ms ease; }
+.xp.reveal.visible .tampon { opacity: 0.9; transform: rotate(var(--angle)); }
+.xp.reveal.visible:nth-child(2) .tampon { transition-delay: 120ms; }
+.xp.reveal.visible:nth-child(3) .tampon { transition-delay: 200ms; }
+.xp.reveal.visible:nth-child(4) .tampon { transition-delay: 280ms; }
+
+html[data-theme="sombre"] .passeport {
+  background:
+    linear-gradient(90deg, transparent calc(50% - 1px), var(--filet) calc(50% - 1px), var(--filet) calc(50% + 1px), transparent calc(50% + 1px)),
+    linear-gradient(90deg, transparent 46%, rgba(0, 0, 0, 0.25) 50%, transparent 54%),
+    repeating-radial-gradient(circle at 50% 120%, transparent 0 13px, rgba(52, 211, 153, 0.06) 13px 14px),
+    var(--papier-3);
+  box-shadow: 0 0 0 1px var(--filet), 0 28px 50px -30px rgba(0, 0, 0, 0.9);
+}
+html[data-theme="sombre"] .sceau-bronze { box-shadow: 0 0 0 4px var(--papier-2), 0 0 0 5px rgba(201, 138, 82, 0.5); }
+
+@media (max-width: 1000px) {
+  .tampons { gap: 44px 56px; }
+  .xp { grid-template-columns: minmax(0, 1fr); }
+  .xp .tampon { grid-row: auto; margin-bottom: 14px; }
+}
 @media (max-width: 820px) {
-  .pc-cmd { margin-left: 0; flex-basis: 100%; }
-  .pc-bloc + .pc-bloc { margin-top: 64px; }
-  .graphe { grid-template-columns: minmax(0, 1fr); gap: 34px; padding: 0 0 0 30px; }
-  .graphe-rail { display: none; }
-  .commit, .commit-head { padding: 0; }
-  .commit::before {
-    content: "";
-    position: absolute;
-    left: -24px; top: 10px; bottom: -44px;
-    width: 2px;
-    background: var(--encre-3);
-  }
-  .commit-point, .commit-head .commit-point { top: 10px; left: -30px; }
-  .commit-head .commit-point { left: -32px; }
-  /* la branche cyber : un coude vert qui part du rail */
-  .commit-head::before { display: none; }
-  .commit:nth-child(3)::before { bottom: -34px; }
-  .commit:nth-child(3)::after {
-    content: "";
-    position: absolute;
-    left: -24px; bottom: -36px;
-    width: 14px; height: 30px;
-    border-left: 3px solid var(--vert-fonce);
-    border-bottom: 0;
-  }
-  .xp { grid-template-columns: 30px minmax(0, 1fr); gap: 4px 12px; padding: 20px 0; }
-  .xp-n { grid-row: 1 / span 3; }
-  .xp-date, .xp-corps, .xp-ville { grid-column: 2; }
-  .xp-ville { justify-self: start; text-align: left; order: 2; }
-  .xp-date { display: flex; gap: 10px; }
+  .pc-bloc + .pc-bloc { margin-top: 72px; }
+  .diplome { grid-template-columns: minmax(0, 1fr) 72px; gap: 14px 16px; padding: 28px 0; align-items: start; }
+  .diplome-an { grid-column: 1; }
+  .diplome-corps { grid-column: 1 / -1; grid-row: 2; }
+  .sceau { grid-column: 2; grid-row: 1; width: 72px; height: 72px; font-size: 0.9rem; }
+  .passeport { padding: 32px 22px; background: repeating-radial-gradient(circle at 50% 120%, transparent 0 13px, rgba(15, 26, 21, 0.06) 13px 14px), var(--papier-3); }
+  html[data-theme="sombre"] .passeport { background: repeating-radial-gradient(circle at 50% 120%, transparent 0 13px, rgba(52, 211, 153, 0.06) 13px 14px), var(--papier-3); }
+  .tampons { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .xp { grid-template-columns: 124px minmax(0, 1fr); gap: 4px 18px; }
+  .xp .tampon { grid-row: 1 / span 2; margin: 0; width: 120px; transform-origin: center; zoom: 0.85; }
 }
-
+@media (max-width: 420px) {
+  .xp { grid-template-columns: minmax(0, 1fr); }
+  .xp .tampon { grid-row: auto; margin-bottom: 12px; zoom: 0.85; }
+}
 @media (prefers-reduced-motion: reduce) {
-  .graphe.reveal .graphe-rail svg, .graphe.reveal .branche, .graphe.reveal .commit { clip-path: none; opacity: 1; transform: none; transition: none; }
-  .xp h4, .xp::after { transition: none; }
+  .xp.reveal .tampon, .xp.reveal.visible .tampon { opacity: 0.9; transition: none; }
+  .sceau-vert::after { animation: none; }
 }
 
 /* Bandeau CV : un retour à l'écran */
@@ -1220,7 +1228,7 @@ kbd {
   .title.reveal::before, .reveal .title::before { transform: none; transition: none; }
   .btn, .btn::before, .filter, .atout-tab { transition: none; }
   .btn-cmd:hover .cursor { animation: none; opacity: 1; }
-  .atout-cmd.tape, .atout-out, .blink, .commit-head .commit-point { animation: none; }
+  .atout-cmd.tape, .atout-out, .blink { animation: none; }
 }
 
 /* =========================================================
@@ -1649,7 +1657,6 @@ html[data-theme="sombre"] .btn::before { background: var(--titre); }
 html[data-theme="sombre"] .filter.active { background: var(--vert); color: var(--nuit); box-shadow: 0 0 14px -4px rgba(52, 211, 153, 0.7); }
 html[data-theme="sombre"] .filter:hover { background: rgba(52, 211, 153, 0.08); }
 html[data-theme="sombre"] .veille-ref:hover { background: var(--vert); color: var(--nuit); }
-html[data-theme="sombre"] .head { background: var(--vert); color: var(--nuit); }
 html[data-theme="sombre"] .nav.scrolled { background: rgba(7, 13, 10, 0.86); box-shadow: 0 1px 0 var(--filet); }
 /* cartes blanches → cartes de nuit */
 html[data-theme="sombre"] .form input,
