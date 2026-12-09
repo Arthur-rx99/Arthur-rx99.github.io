@@ -29,12 +29,13 @@ html.intro-on .intro.intro-js { animation: none; }
   position: absolute; left: -250%; right: -250%; bottom: -250%;
   top: var(--bureau-y, 70%);
   background:
-    repeating-linear-gradient(90deg, rgba(52, 211, 153, 0.14) 0 1px, transparent 1px 72px),
-    repeating-linear-gradient(180deg, rgba(52, 211, 153, 0.1) 0 1px, transparent 1px 44px);
-  transform: perspective(520px) rotateX(64deg);
+    repeating-linear-gradient(90deg, rgba(52, 211, 153, 0.13) 0 1px, transparent 1px 44px) 50% 0,
+    repeating-linear-gradient(180deg, rgba(52, 211, 153, 0.1) 0 1px, transparent 1px 28px),
+    #060c09;
+  transform: perspective(520px) rotateX(66deg);
   transform-origin: 50% 0;
-  -webkit-mask-image: radial-gradient(ellipse 30% 60% at 50% 0%, #000 0%, transparent 100%);
-  mask-image: radial-gradient(ellipse 30% 60% at 50% 0%, #000 0%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.35) 0%, #000 3%, #000 30%, transparent 60%);
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.35) 0%, #000 3%, #000 30%, transparent 60%);
 }
 /* halo vert derrière l'écran, et sa lumière sur le bureau */
 .intro-halo {
@@ -75,26 +76,28 @@ html.intro-on .intro.intro-js { animation: none; }
 /* pied incliné et socle en aluminium sombre */
 .intro-pied {
   position: absolute;
-  background: linear-gradient(90deg, #0a0d0b 0%, #26302b 45%, #161c19 60%, #0a0d0b 100%);
-  clip-path: polygon(14% 0, 86% 0, 100% 100%, 0 100%);
+  background: linear-gradient(90deg, #080b09 0%, #1f2924 40%, #2a3630 52%, #141a17 70%, #080b09 100%);
+  clip-path: polygon(24% 0, 76% 0, 100% 100%, 0 100%);
 }
 .intro-socle {
   position: absolute;
-  border-radius: 40% 40% 6px 6px / 100% 100% 6px 6px;
-  background: linear-gradient(180deg, #2c3732 0%, #161c19 55%, #0a0d0b 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  background: linear-gradient(180deg, #2f3a35 0%, #161c19 60%, #0a0d0b 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 6px 14px -4px rgba(0, 0, 0, 0.9);
 }
 .intro-ombre { position: absolute; border-radius: 50%; background: radial-gradient(ellipse, rgba(0, 0, 0, 0.8), transparent 70%); }
 /* clavier plat posé devant */
 .intro-clavier {
   position: absolute;
-  border-radius: 6px;
+  border-radius: 5px;
+  /* touches : grille de petites touches graphite séparées par des sillons */
   background:
-    repeating-linear-gradient(90deg, transparent 0 3px, rgba(255, 255, 255, 0.07) 3px 4px, transparent 4px 7.2%) 3% 10% / 94% 68% no-repeat,
-    repeating-linear-gradient(180deg, transparent 0 22%, rgba(0, 0, 0, 0.55) 22% 25%) 3% 10% / 94% 68% no-repeat,
-    linear-gradient(180deg, #232b27, #121714);
+    repeating-linear-gradient(90deg, transparent 0 calc(6.66% - 2px), #0b0f0d calc(6.66% - 2px) 6.66%) 2.5% 12% / 95% 78% no-repeat,
+    repeating-linear-gradient(180deg, transparent 0 calc(25% - 2px), #0b0f0d calc(25% - 2px) 25%) 2.5% 12% / 95% 78% no-repeat,
+    linear-gradient(180deg, #343f3a, #262f2b) 2.5% 12% / 95% 78% no-repeat,
+    linear-gradient(180deg, #1b2320, #0e1311);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 0 0 1px #000, 0 14px 22px -8px rgba(0, 0, 0, 0.9), 0 -6px 30px -12px rgba(52, 211, 153, 0.35);
-  transform: perspective(600px) rotateX(58deg);
+  transform: perspective(600px) rotateX(52deg);
   transform-origin: 50% 0;
 }
 
@@ -146,6 +149,7 @@ html.intro-on .intro.intro-js { animation: none; }
 .intro-reflet {
   position: absolute; inset: 0; pointer-events: none;
   background:
+    repeating-linear-gradient(180deg, rgba(0, 0, 0, 0.16) 0 1px, transparent 1px 3px),
     linear-gradient(118deg, transparent 0 22%, rgba(255, 255, 255, 0.06) 22% 30%, transparent 30% 34%, rgba(255, 255, 255, 0.03) 34% 37%, transparent 37%),
     linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent 40%);
 }
@@ -175,8 +179,9 @@ html:not([data-theme="sombre"]) .intro-mur {
 }
 html:not([data-theme="sombre"]) .intro-sol {
   background:
-    repeating-linear-gradient(90deg, rgba(15, 26, 21, 0.13) 0 1px, transparent 1px 72px),
-    repeating-linear-gradient(180deg, rgba(15, 26, 21, 0.09) 0 1px, transparent 1px 44px);
+    repeating-linear-gradient(90deg, rgba(8, 112, 74, 0.13) 0 1px, transparent 1px 44px) 50% 0,
+    repeating-linear-gradient(180deg, rgba(8, 112, 74, 0.09) 0 1px, transparent 1px 28px),
+    #e0e6dd;
 }
 html:not([data-theme="sombre"]) .intro-halo { background: radial-gradient(ellipse at center, rgba(8, 112, 74, 0.1) 0%, transparent 65%); }
 html:not([data-theme="sombre"]) .intro-lueur { background: radial-gradient(ellipse 50% 40% at 50% 20%, rgba(8, 112, 74, 0.1), transparent 70%); }
