@@ -425,42 +425,28 @@ document.querySelectorAll(".marquee-track").forEach((track) => {
   track.style.animationDuration = `${track.scrollWidth / 2 / 45}s`;
 });
 
-// ===== Parcours : rail qui se remplit, étapes qui s'allument, année qui défile =====
-document.querySelectorAll(".timeline").forEach((tl) => {
-  const items = [...tl.querySelectorAll(".tl-item")];
-  const colle = document.querySelector(".tl-annee-colle");
-  if (calme) { tl.style.setProperty("--prog", 1); items.forEach((i) => i.classList.add("actif")); return; }
-  document.documentElement.classList.add("js-scroll");
-  let annee = colle ? colle.textContent.trim() : "";
-  const changerAnnee = (a) => {
-    if (!colle || a === annee) return;
-    annee = a;
-    const ancien = colle.firstElementChild;
-    const neuf = document.createElement("span");
-    neuf.textContent = a;
-    neuf.className = "entre";
-    colle.appendChild(neuf);
-    ancien.classList.add("sort");
-    ancien.style.position = "absolute";
-    requestAnimationFrame(() => requestAnimationFrame(() => neuf.classList.remove("entre")));
-    setTimeout(() => ancien.remove(), 560);
+// ===== Parcours : la liste apparaît ligne par ligne, et un badge suit le curseur au survol =====
+document.querySelectorAll(".parcours-liste").forEach((liste) => {
+  new IntersectionObserver(([e], obs) => {
+    if (e.isIntersecting) { liste.classList.add("visible"); obs.disconnect(); }
+  }, { threshold: 0.12 }).observe(liste);
+
+  const curseur = document.querySelector(".px-curseur");
+  if (!curseur || calme || !matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  const texte = curseur.firstElementChild;
+  let x = 0, y = 0, cx = 0, cy = 0, anim = null;
+  const suivre = () => {
+    cx += (x - cx) * 0.18; cy += (y - cy) * 0.18;
+    curseur.style.transform = `translate(${cx}px, ${cy}px)`;
+    anim = Math.abs(x - cx) + Math.abs(y - cy) > 0.3 ? requestAnimationFrame(suivre) : null;
   };
-  let prevu = false;
-  const maj = () => {
-    prevu = false;
-    const ligne = innerHeight * 0.6; // le « curseur » de lecture, aux 3/5 de l'écran
-    const r = tl.getBoundingClientRect();
-    tl.style.setProperty("--prog", Math.min(1, Math.max(0, (ligne - r.top) / r.height)).toFixed(4));
-    let dernier = null;
-    items.forEach((it) => {
-      const atteint = it.getBoundingClientRect().top + 30 < ligne;
-      it.classList.toggle("actif", atteint);
-      if (atteint) dernier = it;
-    });
-    changerAnnee((dernier || items[0]).dataset.an);
-  };
-  const demander = () => { if (!prevu) { prevu = true; requestAnimationFrame(maj); } };
-  addEventListener("scroll", demander, { passive: true });
-  addEventListener("resize", demander);
-  maj();
+  liste.querySelectorAll(".px").forEach((ligne) => {
+    ligne.addEventListener("mouseenter", () => { texte.textContent = ligne.dataset.badge; curseur.classList.add("on"); });
+    ligne.addEventListener("mouseleave", () => curseur.classList.remove("on"));
+  });
+  liste.addEventListener("mousemove", (e) => {
+    x = e.clientX; y = e.clientY;
+    if (!curseur.classList.contains("on")) { cx = x; cy = y; }
+    if (!anim) anim = requestAnimationFrame(suivre);
+  });
 });
