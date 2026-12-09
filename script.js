@@ -75,6 +75,8 @@ function initFond() {
 }
 
 function dessinerFond(t) {
+  // pendant l'intro, le fond est caché : on ne dessine pas (l'intro reste fluide)
+  if (document.documentElement.classList.contains("intro-on")) { requestAnimationFrame(dessinerFond); return; }
   ctx.clearRect(0, 0, largeur, hauteur);
   // le fond suit le thème : vert phosphore sur la nuit, vert encre sur le papier
   const sombre = document.documentElement.getAttribute("data-theme") === "sombre";

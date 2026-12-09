@@ -124,7 +124,7 @@ html.intro-on .intro.intro-js { animation: none; }
   width: 74%;
   border-radius: 0.7em;
   overflow: hidden;
-  background: rgba(6, 13, 10, 0.92);
+  background: #07100c;
   box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.28), 0 1.6em 3em -1em rgba(0, 0, 0, 0.8), 0 0 3em -1em rgba(52, 211, 153, 0.35);
 }
 .intro-barre {
@@ -140,10 +140,13 @@ html.intro-on .intro.intro-js { animation: none; }
 .intro-barre i:nth-child(3) { background: #34d399; }
 .intro-barre span { margin-left: auto; margin-right: auto; transform: translateX(-2.2em); }
 .intro-corps { padding: 1em 1.2em 1.3em; line-height: 1.75; color: #c7d4cd; text-shadow: 0 0 0.6em rgba(52, 211, 153, 0.3); }
-.intro-corps p { min-height: 1.75em; white-space: pre-wrap; overflow-wrap: anywhere; }
+.intro-corps p { min-height: 1.75em; white-space: pre; overflow: hidden; }
+/* frappe : le texte est déjà là, un cache de la couleur de la fenêtre glisse par pas */
+.intro-txt { position: relative; display: inline-block; overflow: hidden; vertical-align: top; }
+.intro-cache { position: absolute; top: 0; bottom: 0; left: 0; right: -2px; background: #07100c; }
 .intro-corps .p, .intro-corps .ok { color: #34d399; font-weight: 600; }
 .intro-corps .c { color: #7dd3fc; }
-.intro-corps .curseur { display: inline-block; width: 0.6em; height: 1.1em; vertical-align: -0.18em; background: #34d399; animation: clignote 1s steps(1) infinite; }
+.intro-corps .curseur { display: inline-block; width: 0.6em; height: 1.1em; margin-top: 0.3em; vertical-align: top; background: #34d399; }
 
 /* reflet de la dalle (s'efface pendant la plongée) */
 .intro-reflet {

@@ -40,11 +40,14 @@
   const place = (n, x, y, w, h) => Object.assign(n.style, { left: px(x), top: px(y), width: px(w), height: px(h) });
 
   el("div", "intro-mur", intro).setAttribute("aria-hidden", "true");
+  // le sol vit sur son propre plan : il suit la caméra mais n'est pas agrandi
+  // jusqu'au bout (sinon le navigateur doit peindre une texture immense)
+  const plan = el("div", "intro-monde", intro);
+  plan.setAttribute("aria-hidden", "true");
+  plan.style.setProperty("--bureau-y", px(horizon));
+  el("div", "intro-sol", plan);
   const monde = el("div", "intro-monde", intro);
   monde.setAttribute("aria-hidden", "true");
-  monde.style.setProperty("--bureau-y", px(horizon));
-
-  el("div", "intro-sol", monde);
   const halo = el("div", "intro-halo", monde);
   place(halo, sx - sw * 0.35, sy - sh * 0.35, sw * 1.7, sh * 1.7);
   const lueur = el("div", "intro-lueur", monde);   // lumière de l'écran sur le bureau
@@ -97,8 +100,14 @@
     ['<span class="ok">✓</span> ', "Connexion établie : bienvenue.", 0],
     ['<span class="p">arthur@portfolio</span>:<span class="c">~</span>$ ', "./ouvrir --plein-ecran", 26],
   ];
-  const ps = lignes.map(() => el("p", "", corps));
-  const curseur = el("span", "curseur");
+  const caches = lignes.map(([prefixe, texte]) => {
+    const ligne = el("p", "", corps);
+    ligne.innerHTML = prefixe;
+    const txt = el("span", "intro-txt", ligne);
+    txt.textContent = texte;
+    return { ligne, cache: el("span", "intro-cache", txt) };
+  });
+  const curseur = el("span", "curseur", corps.lastChild);
 
   const reflet = el("div", "intro-reflet", vitre);
 
@@ -119,18 +128,19 @@
   // part déjà lancé, garde de l'élan au milieu, s'arrête en douceur à l'arrivée
   const zoom = (t) => 0.35 * (1 - (1 - t) * (1 - t)) + 0.65 * t * t * (3 - 2 * t);
   const echelle = (t) => Math.exp(Math.log(S0) + (Math.log(Z) - Math.log(S0)) * zoom(t));
-  const pose = (t) => {
-    const sc = echelle(t);
+  const pose = (t, max = Infinity) => {
+    const sc = Math.min(max, echelle(t));
     const g = 1 - Math.pow(1 - Math.min(1, zoom(t) / 0.72), 2); // orbite terminée avant d'entrer
     const centre = sc <= 1 ? 1 : 1 - lisse((sc - 1) / (Z - 1)); // le moniteur centré, puis la vitre
     const x = cw * 0.3 * k * (1 - g);
     const y = -decalage * Math.min(sc, 1) * centre - H * 0.1 * (1 - g);
     return `translate(${px(x)}, ${px(y)}) rotateY(${(-48 * (1 - g)).toFixed(3)}deg) rotateX(${(14 * (1 - g)).toFixed(3)}deg) rotateZ(${(2.5 * (1 - g)).toFixed(3)}deg) scale(${sc.toFixed(5)})`;
   };
-  const images = [];
+  const images = [], imagesSol = [];
   for (let i = 0; i <= N; i++) {
     const t = i / N;
     images.push({ transform: pose(t), opacity: Math.min(1, 0.25 + t * 6) });
+    imagesSol.push({ transform: pose(t, 1.4), opacity: Math.min(1, 0.25 + t * 6) * (1 - lisse((echelle(t) - 1) / 0.4)) });
   }
   // instant (en ms) où l'échelle atteint une valeur donnée
   const quand = (sc) => { for (let i = 0; i <= 200; i++) if (echelle(i / 200) >= sc) return DUREE * i / 200; return DUREE; };
@@ -140,22 +150,24 @@
   const apres = (ms, f) => minuteurs.push(setTimeout(f, ms));
 
   plus(monde.animate(images, { duration: DUREE, easing: "linear", fill: "forwards" }));
+  plus(plan.animate(imagesSol, { duration: DUREE, easing: "linear", fill: "forwards" }));
 
   // le terminal se tape pendant l'orbite
   const tAccueil = quand(portrait ? 0.95 : 0.8);
+  const glisse = [{ transform: "translateX(0)" }, { transform: "translateX(101%)" }];
   function taper(i, debut) {
-    const [prefixe, texte, vitesse] = lignes[i];
-    const ligne = ps[i];
-    let n = vitesse ? 0 : texte.length;
-    apres(debut, function pas() {
-      ligne.innerHTML = prefixe + texte.slice(0, n);
-      if (vitesse) ligne.appendChild(curseur);
-      if (vitesse && n < texte.length) { n++; apres(vitesse, pas); }
-    });
+    const [, texte, vitesse] = lignes[i];
+    const { ligne, cache } = caches[i];
+    plus(ligne.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 1, delay: debut, fill: "both" }));
+    plus(cache.animate(glisse, vitesse
+      ? { duration: texte.length * vitesse, delay: debut, fill: "both", easing: `steps(${texte.length}, end)` }
+      : { duration: 1, delay: debut, fill: "both" }));
   }
+  const t1 = Math.min(560, tAccueil - 420), t2 = Math.min(680, tAccueil - 300);
   taper(0, 80);
-  taper(1, Math.min(560, tAccueil - 420));
-  taper(2, Math.min(680, tAccueil - 300));
+  taper(1, t1);
+  taper(2, t2);
+  plus(curseur.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 1, delay: t2 + lignes[2][1].length * 26, fill: "both" }));
 
   // l'accueil remplace le terminal en fondu, sans que la caméra ralentisse
   plus(term.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 360, delay: tAccueil, fill: "forwards", easing: "ease-in-out" }));
@@ -166,7 +178,22 @@
   plus(halo.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 500, delay: tVitre, fill: "forwards" }));
 
   // la vraie page prend le relais juste avant l'arrêt (la différence n'est plus visible)
-  apres(DUREE * 0.95, () => sortir(T_FONDU));
+  // on attend les polices (sinon le texte de l'écran change en plein vol, ce qui saccade)
+  // puis deux images pour que tout soit peint avant de lancer la caméra
+  anims.forEach((a) => a.pause());
+  let lance = false;
+  const demarrer = () => {
+    if (lance || fini) return;
+    lance = true;
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (fini) return;
+      anims.forEach((a) => a.play());
+      apres(DUREE * 0.95, () => sortir(T_FONDU));
+    }));
+  };
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(demarrer);
+  else demarrer();
+  setTimeout(demarrer, 900); // pas plus d'attente que ça
 
   /* ----- sortie (fin normale ou « passer ») ----- */
   let fini = false;
