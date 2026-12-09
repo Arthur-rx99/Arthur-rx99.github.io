@@ -1,8 +1,8 @@
 /* =========================================================
-   INTRO : arrivée de loin → approche du grand écran → plongée dedans.
-   La vitre affiche une copie de l'accueil réduite à l'échelle « s » ;
-   en zoomant de 1/s autour du centre de la vitre, elle recouvre
-   exactement la vraie page, qui prend le relais sans raccord visible.
+   INTRO : survol en diagonale → arrivée face au grand écran → plongée dedans.
+   La vitre affiche une copie de l'accueil, réduite à l'échelle ;
+   en fin de plongée la vitre recouvre la page et la copie tombe
+   exactement sur la vraie page, qui prend le relais sans raccord.
    Passer : clic, touche, molette, glisser, ou le bouton « Passer ».
    ========================================================= */
 (() => {
@@ -13,117 +13,142 @@
   intro.classList.add("intro-js");
 
   const cw = intro.clientWidth, H = intro.clientHeight;
-  const portrait = cw < H;
-  const s = portrait ? 0.52 : 0.5;            // taille de la vitre par rapport à la page
-  const sw = cw * s, sh = H * s;
-  const sx = (cw - sw) / 2, sy = (H - sh) / 2; // vitre centrée dans la pièce
-  const b = Math.max(7, sw * 0.022);           // bordure de l'écran
-  const menton = b * 2.4;
-  const piedL = sw * (portrait ? 0.16 : 0.11), piedH = sh * (portrait ? 0.1 : 0.17);
-  const socleL = sw * (portrait ? 0.62 : 0.36), socleH = Math.max(8, sh * 0.035);
-  const bas = sy + sh + b + menton + piedH + socleH; // bas du socle
-  const decalage = ((sy - b) + bas) / 2 - H / 2;     // pour centrer tout le moniteur
+  const portrait = cw / H < 1.15;
 
-  /* ----- construction de la scène ----- */
+  /* ----- géométrie -----
+     Ordinateur : la vitre a les proportions de la fenêtre (copie exacte).
+     Téléphone : vraie dalle 16:10 ; la page du téléphone est la bande centrale
+     de la vitre, que la plongée finit par remplir. */
+  let sw, sh;
+  if (portrait) { sw = Math.min(cw * 0.8, H * 0.5); sh = sw * 0.625; }
+  else { const s0 = 0.5; sw = cw * s0; sh = H * s0; }
+  const Z = Math.max(cw / sw, H / sh);           // zoom final de la plongée
+  const p = 1 / Z;                                // échelle de la page dans la vitre
+  const sx = (cw - sw) / 2, sy = (H - sh) / 2;   // vitre centrée
+  const b = Math.max(4, sw * 0.011);              // bordure très fine
+  const menton = Math.max(10, sw * 0.034);
+  const piedH = sh * 0.2, piedL = sw * 0.075;
+  const socleL = sw * 0.3, socleH = Math.max(6, sh * 0.03);
+  const bas = sy + sh + b + menton + piedH;       // haut du socle = surface du bureau
+  const clavierL = sw * 0.56, clavierH = sh * 0.11;
+  const decalage = ((sy - b) + bas + socleH + clavierH * 0.6) / 2 - H / 2;
+
+  /* ----- construction ----- */
   const px = (v) => Math.round(v * 10) / 10 + "px";
   const el = (tag, cls, parent) => { const n = document.createElement(tag); if (cls) n.className = cls; parent && parent.appendChild(n); return n; };
+  const place = (n, x, y, w, h) => Object.assign(n.style, { left: px(x), top: px(y), width: px(w), height: px(h) });
 
+  el("div", "intro-mur", intro).setAttribute("aria-hidden", "true");
   const monde = el("div", "intro-monde", intro);
   monde.setAttribute("aria-hidden", "true");
   monde.style.setProperty("--bureau-y", px(bas));
-  el("div", "intro-mur", monde);
+
   el("div", "intro-sol", monde);
-  el("div", "intro-bureau", monde);
+  const halo = el("div", "intro-halo", monde);
+  place(halo, sx - sw * 0.35, sy - sh * 0.35, sw * 1.7, sh * 1.7);
+  const lueur = el("div", "intro-lueur", monde);   // lumière de l'écran sur le bureau
+  place(lueur, sx - sw * 0.1, bas - sh * 0.08, sw * 1.2, sh * 0.5);
 
   const pied = el("div", "intro-pied", monde);
-  Object.assign(pied.style, { top: px(sy + sh + b + menton - 2), width: px(piedL), height: px(piedH + 4) });
+  place(pied, cw / 2 - piedL / 2, sy + sh + b + menton - 4, piedL, piedH + 6);
   const socle = el("div", "intro-socle", monde);
-  Object.assign(socle.style, { top: px(bas - socleH), width: px(socleL), height: px(socleH) });
+  place(socle, cw / 2 - socleL / 2, bas, socleL, socleH);
+  const ombre = el("div", "intro-ombre", monde);
+  place(ombre, cw / 2 - socleL * 0.75, bas + socleH * 0.4, socleL * 1.5, socleH * 2.2);
+
+  const clavier = el("div", "intro-clavier", monde);
+  place(clavier, cw / 2 - clavierL / 2, bas + socleH + clavierH * 0.15, clavierL, clavierH);
 
   const moniteur = el("div", "intro-moniteur", monde);
-  Object.assign(moniteur.style, { left: px(sx - b), top: px(sy - b), width: px(sw + 2 * b), height: px(sh + b + menton), borderRadius: px(b * 1.2) });
+  place(moniteur, sx - b, sy - b, sw + 2 * b, sh + b + menton);
+  moniteur.style.borderRadius = px(Math.max(6, b * 1.6));
+  const cam = el("span", "intro-cam", moniteur);
+  cam.style.top = px(b / 2 - 1.5);
   const mentonEl = el("div", "intro-menton", moniteur);
   mentonEl.style.height = px(menton);
-  mentonEl.style.fontSize = px(Math.max(7, menton * 0.36));
+  mentonEl.style.fontSize = px(Math.max(6, menton * 0.34));
   mentonEl.innerHTML = '<span>&lt;AR/&gt;</span><span class="intro-led"></span>';
 
   const vitre = el("div", "intro-vitre", monde);
-  Object.assign(vitre.style, { left: px(sx), top: px(sy), width: px(sw), height: px(sh) });
-  const page = el("div", "intro-page", vitre);
-  Object.assign(page.style, { width: cw + "px", height: H + "px", transform: `scale(${s})` });
+  place(vitre, sx, sy, sw, sh);
 
-  // 1) le terminal de connexion
-  const term = el("div", "intro-term", page);
-  const lignes = [
-    ['<span class="p">visiteur@web:~$</span> ', "ssh arthur-roux.fr"],
-    ["", "Connexion établie. Bienvenue."],
-    ['<span class="p">arthur@portfolio:~$</span> ', "./ouvrir --plein-ecran"],
-  ];
-  const ps = lignes.map(() => el("p", "", term));
-  const curseur = el("span", "curseur");
-
-  // 2) la copie de l'accueil, figée
-  const copie = el("div", "intro-copie", page);
+  // 1) fond de l'accueil sur toute la dalle + copie de l'accueil à l'échelle
+  const copie = el("div", "intro-copie", vitre);
   copie.inert = true;
+  el("div", "hero intro-fond", copie);
+  const page = el("div", "intro-page", copie);
+  Object.assign(page.style, { width: cw + "px", height: H + "px", left: px((sw - cw * p) / 2), top: px((sh - H * p) / 2), transform: `scale(${p})` });
+  ["nav", "theme-switch"].forEach((id) => { const n = document.getElementById(id); if (n) page.appendChild(n.cloneNode(true)); });
   const hero = document.getElementById("accueil");
-  ["nav", "theme-switch"].forEach((id) => { const n = document.getElementById(id); if (n) copie.appendChild(n.cloneNode(true)); });
-  if (hero) {
-    const sec = el("section", "hero", copie);
-    const contenu = hero.querySelector(".hero-content");
-    if (contenu) sec.appendChild(contenu.cloneNode(true));
-  }
+  const contenu = hero && hero.querySelector(".hero-content");
+  if (contenu) el("section", "hero", page).appendChild(contenu.cloneNode(true));
   copie.querySelectorAll("[id]").forEach((n) => n.removeAttribute("id"));
   copie.querySelectorAll("[data-term-ouvrir]").forEach((n) => n.removeAttribute("data-term-ouvrir"));
+
+  // 2) le bureau de l'écran : une fenêtre de terminal qui se connecte
+  const term = el("div", "intro-term", vitre);
+  term.style.fontSize = px(Math.max(6.5, sw * 0.019));
+  const fen = el("div", "intro-fenetre", term);
+  el("div", "intro-barre", fen).innerHTML = "<i></i><i></i><i></i><span>arthur@portfolio: ~</span>";
+  const corps = el("div", "intro-corps", fen);
+  const lignes = [
+    ['<span class="p">visiteur@web</span>:<span class="c">~</span>$ ', "ssh arthur-roux.fr", 26],
+    ['<span class="ok">✓</span> ', "Connexion établie : bienvenue.", 0],
+    ['<span class="p">arthur@portfolio</span>:<span class="c">~</span>$ ', "./ouvrir --plein-ecran", 26],
+  ];
+  const ps = lignes.map(() => el("p", "", corps));
+  const curseur = el("span", "curseur");
+
   const reflet = el("div", "intro-reflet", vitre);
 
-  // bouton « passer »
   const passer = el("button", "intro-passer", intro);
   passer.type = "button";
   passer.innerHTML = "Passer l'intro <kbd>Échap</kbd>";
 
-  /* ----- la chorégraphie ----- */
-  const T_APPROCHE = 1500, T_PAUSE = 250, T_PLONGEE = 950, T_FONDU = 320;
-  const proche = `translate(0px, ${px(-decalage)}) scale(1)`;
-  const loin = `translate(0px, ${px(H * 0.04)}) scale(0.3)`;
-  const dedans = `translate(0px, 0px) scale(${1 / s})`;
+  /* ----- la chorégraphie -----
+     La caméra arrive du haut à gauche, en survol, se redresse face à l'écran
+     (aucune rotation à l'arrivée : la plongée reste exacte), puis plonge. */
+  const T_APPROCHE = 1700, T_PAUSE = 250, T_PLONGEE = 950, T_FONDU = 320;
+  const total = T_APPROCHE + T_PAUSE + T_PLONGEE;
+  const k = portrait ? 0.6 : 1; // survol plus serré sur téléphone
+  const pose = (x, y, ry, rx, rz, sc) => `translate(${px(x)}, ${px(y)}) rotateY(${ry}deg) rotateX(${rx}deg) rotateZ(${rz}deg) scale(${sc})`;
+  const loin = pose(-cw * 0.46 * k, -H * 0.34, 38, 24, -7, 0.3);
+  const survol = pose(-cw * 0.17 * k, -H * 0.1 - decalage * 0.6, 17, 10, -2.5, 0.62);
+  const proche = pose(0, -decalage, 0, 0, 0, 1);
+  const dedans = pose(0, 0, 0, 0, 0, Z);
 
-  const anims = [];
-  const minuteurs = [];
+  const anims = [], minuteurs = [];
   const plus = (a) => { anims.push(a); return a; };
   const apres = (ms, f) => minuteurs.push(setTimeout(f, ms));
 
-  const total = T_APPROCHE + T_PAUSE + T_PLONGEE;
   plus(monde.animate([
-    // l'approche : douce au départ, freinée à l'arrivée
-    { transform: loin, opacity: 0.45, offset: 0, easing: "cubic-bezier(0.45, 0, 0.2, 1)" },
+    { transform: loin, opacity: 0.35, offset: 0, easing: "cubic-bezier(0.3, 0, 0.6, 1)" },
+    { transform: survol, opacity: 1, offset: (T_APPROCHE * 0.55) / total, easing: "cubic-bezier(0.25, 0.6, 0.3, 1)" },
     { transform: proche, opacity: 1, offset: T_APPROCHE / total },
-    // un temps d'arrêt devant l'écran, puis la plongée
     { transform: proche, opacity: 1, offset: (T_APPROCHE + T_PAUSE) / total, easing: "cubic-bezier(0.65, 0, 0.25, 1)" },
     { transform: dedans, opacity: 1, offset: 1 },
   ], { duration: total, fill: "forwards" }));
 
-  // le texte du terminal se tape pendant l'approche
+  // le terminal se tape pendant le survol
   function taper(i, debut) {
-    const [prefixe, texte] = lignes[i];
-    const p = ps[i];
-    let n = 0;
-    const vitesse = i === 1 ? 0 : 26;
+    const [prefixe, texte, vitesse] = lignes[i];
+    const ligne = ps[i];
+    let n = vitesse ? 0 : texte.length;
     apres(debut, function pas() {
-      p.innerHTML = prefixe + texte.slice(0, n).replace(/</g, "&lt;");
-      p.appendChild(curseur);
+      ligne.innerHTML = prefixe + texte.slice(0, n);
+      if (vitesse) ligne.appendChild(curseur);
       if (vitesse && n < texte.length) { n++; apres(vitesse, pas); }
-      else if (!vitesse) p.innerHTML = '<span class="ok">✓</span> ' + texte;
     });
   }
-  taper(0, 120);
-  taper(1, 720);
-  taper(2, 900);
+  taper(0, 150);
+  taper(1, 820);
+  taper(2, 1000);
 
-  // à l'arrivée devant l'écran : la page « s'ouvre » sur la vitre
-  plus(copie.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, delay: T_APPROCHE - 60, fill: "forwards", easing: "ease-out" }));
+  // face à l'écran : la fenêtre se ferme, l'accueil apparaît, on plonge
+  plus(term.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "scale(0.96)" }], { duration: 240, delay: T_APPROCHE - 40, fill: "forwards", easing: "ease-in" }));
   plus(reflet.animate([{ opacity: 1 }, { opacity: 0 }], { duration: T_PLONGEE * 0.8, delay: T_APPROCHE + T_PAUSE, fill: "forwards", easing: "ease-in" }));
 
-  apres(T_APPROCHE + T_PAUSE + T_PLONGEE, () => sortir(T_FONDU));
+  apres(total, () => sortir(T_FONDU));
 
   /* ----- sortie (fin normale ou « passer ») ----- */
   let fini = false;
@@ -132,12 +157,10 @@
     fini = true;
     minuteurs.forEach(clearTimeout);
     retirerEcouteurs();
-    const f = intro.animate([{ opacity: getComputedStyle(intro).opacity }, { opacity: 0 }], { duration: duree, easing: "ease-out", fill: "forwards" });
-    // la vraie page reprend la main dès le début du fondu (les champs se découvrent)
+    intro.classList.add("intro-sortie"); // reste affichée pendant le fondu
     racine.classList.add("intro-faite");
-    racine.classList.remove("intro-on");
-    intro.style.display = "block";
-    intro.style.position = "fixed"; intro.style.inset = "0"; intro.style.zIndex = "2000";
+    racine.classList.remove("intro-on");  // la vraie page reprend la main (les champs se découvrent)
+    const f = intro.animate([{ opacity: 1 }, { opacity: 0 }], { duration: duree, easing: "ease-out", fill: "forwards" });
     f.onfinish = () => { anims.forEach((a) => a.cancel()); intro.remove(); };
   }
   function terminer() {
