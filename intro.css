@@ -95,39 +95,16 @@ html.intro-on .intro.intro-js { animation: none; }
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 4px 6px -2px rgba(0, 0, 0, 0.9);
 }
 .intro-souris::after { content: ""; position: absolute; left: 47%; width: 6%; top: 10%; height: 28%; border-radius: 2px; background: #34d399; box-shadow: 0 0 6px #34d399; }
-/* tasse et vapeur */
-.intro-tasse {
-  position: absolute;
-  border-radius: 6% 6% 22% 22% / 6% 6% 18% 18%;
-  background: linear-gradient(90deg, #cfd8d2, #f2f6f3 40%, #b5c0b9);
-  box-shadow: 0 6px 8px -3px rgba(0, 0, 0, 0.8);
-}
-.intro-tasse::before { content: ""; position: absolute; left: 0; right: 0; top: -9%; height: 18%; border-radius: 50%; background: radial-gradient(ellipse, #2a1a10 55%, #e8eeea 58%); }
-.intro-anse { position: absolute; right: -32%; top: 18%; width: 40%; height: 46%; border: 2px solid #c9d2cc; border-left: 0; border-radius: 0 50% 50% 0; }
-.intro-vapeur {
-  position: absolute; top: -40%; width: 22%; height: 55%;
-  border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(220, 235, 228, 0.4), transparent 70%);
-  opacity: 0;
-}
-/* plante */
-.intro-plante { position: absolute; }
-.intro-pot { position: absolute; left: 14%; right: 14%; bottom: 0; height: 38%; clip-path: polygon(0 0, 100% 0, 86% 100%, 14% 100%); background: linear-gradient(90deg, #1a201d, #3a4440 45%, #121714); }
-.intro-feuille {
-  position: absolute; left: 41%; bottom: 30%; width: 18%; height: 62%;
-  border-radius: 50% 50% 50% 50% / 70% 70% 30% 30%;
-  background: linear-gradient(180deg, #3fae7a, #1d5c3f);
-  transform-origin: 50% 100%;
-}
-/* téléphone posé à plat */
+/* tasse, plante, téléphone : dessins vectoriels */
+.intro-tasse, .intro-plante, .intro-tel { position: absolute; }
+.intro-tasse svg, .intro-plante svg, .intro-tel svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.intro-volute { position: absolute; bottom: 88%; width: 9%; height: 60%; opacity: 0; transform-origin: 50% 100%; }
+/* téléphone couché sur le bureau : vu en perspective, légèrement tourné */
 .intro-tel {
-  position: absolute;
-  border-radius: 14% / 9%;
-  background: #0b0e0c;
-  box-shadow: inset 0 0 0 1.5px #2a332f, 0 4px 6px -2px rgba(0, 0, 0, 0.9);
-  transform: perspective(500px) rotateX(55deg) rotateZ(-14deg);
+  transform: perspective(520px) rotateX(58deg) rotateZ(-16deg);
+  transform-origin: 50% 100%;
+  filter: drop-shadow(0 6px 4px rgba(0, 0, 0, 0.6));
 }
-.intro-tel::after { content: ""; position: absolute; inset: 8% 9%; border-radius: 10% / 6%; background: linear-gradient(160deg, rgba(52, 211, 153, 0.22), rgba(52, 211, 153, 0.04)); }
 
 /* mode clair : chêne clair, piètement blanc, LED discrète */
 html:not([data-theme="sombre"]) .intro-plateau {
