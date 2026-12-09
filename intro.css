@@ -47,65 +47,101 @@ html.intro-on .intro.intro-js { animation: none; }
   background: radial-gradient(ellipse 50% 40% at 50% 20%, rgba(52, 211, 153, 0.18), transparent 70%);
 }
 
-/* ----- le bureau : plateau graphite mat, reflet vert de l'écran, chant et pieds ----- */
+/* ----- le bureau : plateau noyer sombre, chant éclairé, piètement métal ----- */
 .intro-plateau {
   position: absolute;
-  clip-path: polygon(9% 0, 91% 0, 100% 100%, 0 100%);
+  clip-path: polygon(8% 0, 92% 0, 100% 100%, 0 100%);
   background:
-    radial-gradient(ellipse 45% 70% at 50% 0%, rgba(52, 211, 153, 0.16), transparent 70%),
-    linear-gradient(180deg, #121814 0%, #1b2420 100%);
+    radial-gradient(ellipse 45% 70% at 50% 0%, rgba(52, 211, 153, 0.14), transparent 70%),
+    repeating-linear-gradient(92deg, rgba(255, 255, 255, 0.018) 0 2px, transparent 2px 9px, rgba(0, 0, 0, 0.06) 9px 11px, transparent 11px 23px),
+    linear-gradient(180deg, #17110d 0%, #241a14 55%, #2c2019 100%);
 }
 .intro-chant {
   position: absolute;
   border-radius: 0 0 3px 3px;
-  background: linear-gradient(180deg, #2a3530 0%, #0d1210 35%, #070a08 100%);
-  box-shadow: 0 18px 40px -10px rgba(0, 0, 0, 0.9);
+  background: linear-gradient(180deg, #4a382c 0%, #2a1f18 18%, #17110d 70%, #0d0a08 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 220, 180, 0.12);
 }
+/* bande LED sous le plateau */
+.intro-led-bureau {
+  position: absolute; pointer-events: none;
+  background: radial-gradient(ellipse 48% 40% at 50% 0%, rgba(52, 211, 153, 0.32), rgba(52, 211, 153, 0.08) 45%, transparent 75%);
+}
+.intro-led-bureau::before { content: ""; position: absolute; left: 6%; right: 6%; top: 0; height: 2px; background: #34d399; box-shadow: 0 0 10px #34d399, 0 0 22px rgba(52, 211, 153, 0.7); opacity: 0.85; }
 .intro-pied-bureau {
   position: absolute;
-  background: linear-gradient(90deg, #070a08, #1c2420 50%, #070a08);
-  -webkit-mask-image: linear-gradient(180deg, #000 40%, transparent 100%);
-  mask-image: linear-gradient(180deg, #000 40%, transparent 100%);
+  background: linear-gradient(90deg, #0a0d0b, #3a4440 45%, #1a201d 60%, #0a0d0b);
+  -webkit-mask-image: linear-gradient(180deg, #000 45%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 45%, transparent 100%);
 }
+.intro-traverse { position: absolute; background: linear-gradient(180deg, #3a4440, #0a0d0b); opacity: 0.8; }
 
-/* ----- la chaise : dossier maillé, assise, vérin, piètement étoile ----- */
-.intro-chaise { position: absolute; }
-.intro-chaise-haut { position: absolute; inset: 0 0 34% 0; transform-origin: 50% 100%; }
-.intro-dossier {
-  position: absolute; left: 12%; right: 12%; top: 0; height: 64%;
-  border-radius: 38% 38% 22% 22% / 26% 26% 14% 14%;
-  background:
-    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 4px),
-    linear-gradient(180deg, #232d28 0%, #121714 100%);
-  box-shadow: inset 0 1px 0 rgba(52, 211, 153, 0.35), inset 0 0 0 2px #0b0f0d, 0 0 0 1px rgba(52, 211, 153, 0.18), 0 10px 24px -8px rgba(0, 0, 0, 0.9);
+/* tapis de bureau avec liseré vert */
+.intro-tapis {
+  position: absolute;
+  clip-path: polygon(4% 0, 96% 0, 100% 100%, 0 100%);
+  background: rgba(52, 211, 153, 0.5);
 }
-.intro-accoudoir {
-  position: absolute; top: 50%; width: 9%; height: 26%;
-  border-radius: 4px 4px 2px 2px;
-  background: linear-gradient(180deg, #2c3732, #111614);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+.intro-tapis::before {
+  content: ""; position: absolute; inset: 1.5px;
+  clip-path: polygon(4% 0, 96% 0, 100% 100%, 0 100%);
+  background: linear-gradient(180deg, #0a0f0c, #121a16);
 }
-.intro-accoudoir.g { left: 2%; }
-.intro-accoudoir.d { right: 2%; }
-.intro-assise {
-  position: absolute; left: 0; right: 0; bottom: 34%; height: 20%;
-  border-radius: 40% 40% 30% 30% / 60% 60% 40% 40%;
-  background: linear-gradient(180deg, #2f3b35 0%, #161c19 55%, #0b0f0d 100%);
-  box-shadow: inset 0 1px 0 rgba(52, 211, 153, 0.3), 0 0 0 1px rgba(52, 211, 153, 0.12), 0 8px 16px -6px rgba(0, 0, 0, 0.9);
+/* souris */
+.intro-souris {
+  position: absolute;
+  border-radius: 48% 48% 44% 44% / 40% 40% 60% 60%;
+  background: linear-gradient(180deg, #2f3934, #121714);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 4px 6px -2px rgba(0, 0, 0, 0.9);
 }
-.intro-verin { position: absolute; left: 46%; width: 8%; top: 60%; height: 30%; background: linear-gradient(90deg, #0b0f0d, #3a4741 50%, #0b0f0d); }
-.intro-etoile {
-  position: absolute; left: 4%; right: 4%; bottom: 0; height: 12%;
+.intro-souris::after { content: ""; position: absolute; left: 47%; width: 6%; top: 10%; height: 28%; border-radius: 2px; background: #34d399; box-shadow: 0 0 6px #34d399; }
+/* tasse et vapeur */
+.intro-tasse {
+  position: absolute;
+  border-radius: 6% 6% 22% 22% / 6% 6% 18% 18%;
+  background: linear-gradient(90deg, #cfd8d2, #f2f6f3 40%, #b5c0b9);
+  box-shadow: 0 6px 8px -3px rgba(0, 0, 0, 0.8);
+}
+.intro-tasse::before { content: ""; position: absolute; left: 0; right: 0; top: -9%; height: 18%; border-radius: 50%; background: radial-gradient(ellipse, #2a1a10 55%, #e8eeea 58%); }
+.intro-anse { position: absolute; right: -32%; top: 18%; width: 40%; height: 46%; border: 2px solid #c9d2cc; border-left: 0; border-radius: 0 50% 50% 0; }
+.intro-vapeur {
+  position: absolute; top: -40%; width: 22%; height: 55%;
   border-radius: 50%;
-  background:
-    radial-gradient(circle at 6% 80%, #050706 0 7%, transparent 8%),
-    radial-gradient(circle at 94% 80%, #050706 0 7%, transparent 8%),
-    radial-gradient(circle at 30% 100%, #050706 0 7%, transparent 8%),
-    radial-gradient(circle at 70% 100%, #050706 0 7%, transparent 8%),
-    linear-gradient(180deg, transparent 30%, #1c2420 30% 62%, transparent 62%);
+  background: radial-gradient(ellipse at center, rgba(220, 235, 228, 0.4), transparent 70%);
+  opacity: 0;
 }
-html:not([data-theme="sombre"]) .intro-dossier { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 0 0 2px #0b0f0d, 0 10px 24px -8px rgba(15, 26, 21, 0.5); }
-html:not([data-theme="sombre"]) .intro-assise { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 8px 16px -6px rgba(15, 26, 21, 0.5); }
+/* plante */
+.intro-plante { position: absolute; }
+.intro-pot { position: absolute; left: 14%; right: 14%; bottom: 0; height: 38%; clip-path: polygon(0 0, 100% 0, 86% 100%, 14% 100%); background: linear-gradient(90deg, #1a201d, #3a4440 45%, #121714); }
+.intro-feuille {
+  position: absolute; left: 41%; bottom: 30%; width: 18%; height: 62%;
+  border-radius: 50% 50% 50% 50% / 70% 70% 30% 30%;
+  background: linear-gradient(180deg, #3fae7a, #1d5c3f);
+  transform-origin: 50% 100%;
+}
+/* téléphone posé à plat */
+.intro-tel {
+  position: absolute;
+  border-radius: 14% / 9%;
+  background: #0b0e0c;
+  box-shadow: inset 0 0 0 1.5px #2a332f, 0 4px 6px -2px rgba(0, 0, 0, 0.9);
+  transform: perspective(500px) rotateX(55deg) rotateZ(-14deg);
+}
+.intro-tel::after { content: ""; position: absolute; inset: 8% 9%; border-radius: 10% / 6%; background: linear-gradient(160deg, rgba(52, 211, 153, 0.22), rgba(52, 211, 153, 0.04)); }
+
+/* mode clair : chêne clair, piètement blanc, LED discrète */
+html:not([data-theme="sombre"]) .intro-plateau {
+  background:
+    radial-gradient(ellipse 45% 70% at 50% 0%, rgba(8, 112, 74, 0.06), transparent 70%),
+    repeating-linear-gradient(92deg, rgba(120, 80, 40, 0.05) 0 2px, transparent 2px 9px, rgba(120, 80, 40, 0.08) 9px 11px, transparent 11px 23px),
+    linear-gradient(180deg, #cdb79c 0%, #dcc7ab 55%, #e4d1b6 100%);
+}
+html:not([data-theme="sombre"]) .intro-chant { background: linear-gradient(180deg, #f1e3cf 0%, #c9b294 25%, #a9906f 100%); }
+html:not([data-theme="sombre"]) .intro-led-bureau { background: radial-gradient(ellipse 48% 40% at 50% 0%, rgba(8, 112, 74, 0.12), transparent 70%); }
+html:not([data-theme="sombre"]) .intro-led-bureau::before { opacity: 0.5; }
+html:not([data-theme="sombre"]) .intro-pied-bureau,
+html:not([data-theme="sombre"]) .intro-traverse { background: linear-gradient(90deg, #b9c2b6, #f2f5f0 45%, #d5dcd2 60%, #b9c2b6); }
+html:not([data-theme="sombre"]) .intro-tapis::before { background: linear-gradient(180deg, #1a221e, #232c27); }
 
 /* ----- le moniteur : dalle à bordures fines, menton, webcam ----- */
 .intro-moniteur {
@@ -255,16 +291,6 @@ html:not([data-theme="sombre"]) .intro-moniteur {
     0 0 0 1px #000,
     0 50px 80px -30px rgba(15, 26, 21, 0.6);
 }
-html:not([data-theme="sombre"]) .intro-plateau {
-  background:
-    radial-gradient(ellipse 45% 70% at 50% 0%, rgba(8, 112, 74, 0.08), transparent 70%),
-    linear-gradient(180deg, #c9d1c6 0%, #d8dfd5 100%);
-}
-html:not([data-theme="sombre"]) .intro-chant {
-  background: linear-gradient(180deg, #eef2ec 0%, #b7c0b4 35%, #a3ad9f 100%);
-  box-shadow: 0 18px 36px -12px rgba(15, 26, 21, 0.45);
-}
-html:not([data-theme="sombre"]) .intro-pied-bureau { background: linear-gradient(90deg, #8f998b, #c3ccbf 50%, #8f998b); }
 html:not([data-theme="sombre"]) .intro-ombre { background: radial-gradient(ellipse, rgba(15, 26, 21, 0.45), transparent 70%); }
 html:not([data-theme="sombre"]) .intro-clavier { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 0 0 1px #000, 0 14px 22px -8px rgba(15, 26, 21, 0.5); }
 html:not([data-theme="sombre"]) .intro-passer { background: rgba(242, 244, 239, 0.8); color: #0f1a15; border-color: rgba(15, 26, 21, 0.3); }

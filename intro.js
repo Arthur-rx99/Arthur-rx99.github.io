@@ -54,20 +54,29 @@
   monde.setAttribute("aria-hidden", "true");
   const halo = el("div", "intro-halo", monde);
   place(halo, sx - sw * 0.35, sy - sh * 0.35, sw * 1.7, sh * 1.7);
-  // le bureau : plateau vu en perspective (plus large devant), chant et pieds
-  const arriere = bas - sh * 0.07, avant = clavierY + clavierH + sh * 0.1;
-  const plateauL = sw * (portrait ? 1.25 : 1.5), chant = Math.max(5, sh * 0.045);
-  const piedsH = sh * 0.75;
+  // le bureau : plateau épais vu en perspective, chant avec bande LED, piètement métal
+  const arriere = bas - sh * 0.08, avant = clavierY + clavierH + sh * 0.14;
+  const plateauL = sw * (portrait ? 1.3 : 1.55), chant = Math.max(6, sh * 0.055);
+  const piedsH = sh * 0.8, pbL = Math.max(5, sw * 0.028);
   [-1, 1].forEach((cote) => {
     const pb = el("div", "intro-pied-bureau", monde);
-    place(pb, cw / 2 + cote * plateauL * 0.44 - sw * 0.02, avant + chant - 2, sw * 0.04, piedsH);
+    place(pb, cw / 2 + cote * plateauL * 0.43 - pbL / 2, avant + chant - 2, pbL, piedsH);
   });
+  const traverse = el("div", "intro-traverse", monde);
+  place(traverse, cw / 2 - plateauL * 0.43, avant + chant + piedsH * 0.12, plateauL * 0.86, Math.max(3, pbL * 0.5));
+  const led = el("div", "intro-led-bureau", monde);   // bande LED sous le plateau
+  place(led, cw / 2 - plateauL * 0.5, avant + chant - 2, plateauL, sh * 0.35);
   const plateau = el("div", "intro-plateau", monde);
   place(plateau, cw / 2 - plateauL / 2, arriere, plateauL, avant - arriere);
   const chantEl = el("div", "intro-chant", monde);
   place(chantEl, cw / 2 - plateauL / 2, avant, plateauL, chant);
   const lueur = el("div", "intro-lueur", monde);   // lumière de l'écran sur le bureau
   place(lueur, sx - sw * 0.2, horizon - sh * 0.05, sw * 1.4, sh * 0.7);
+
+  // tapis de bureau sous le clavier et la souris
+  const tapisL = clavierL * 1.42, tapisH = clavierH * 1.75, tapisY = clavierY - clavierH * 0.32;
+  const tapis = el("div", "intro-tapis", monde);
+  place(tapis, cw / 2 - tapisL / 2 + sw * 0.03, tapisY, tapisL, tapisH);
 
   const pied = el("div", "intro-pied", monde);
   place(pied, cw / 2 - piedL / 2, sy + sh + b + menton - 2, piedL, piedH + 3);
@@ -76,35 +85,37 @@
   const ombre = el("div", "intro-ombre", monde);
   place(ombre, cw / 2 - socleL * 0.7, bas - socleH, socleL * 1.4, socleH * 4);
 
+  // une tasse fumante à gauche
+  const u = sh / 100;
+  const tasse = el("div", "intro-tasse", monde);
+  place(tasse, cw / 2 - sw * 0.43, bas - 10.5 * u, 8.5 * u, 11.5 * u);
+  el("i", "intro-anse", tasse);
+  [0, 1].forEach((i) => {
+    const v = el("i", "intro-vapeur", tasse);
+    v.style.left = (30 + i * 22) + "%";
+    plus(v.animate([
+      { transform: "translateY(0) scaleX(1)", opacity: 0 },
+      { opacity: 0.55, offset: 0.35 },
+      { transform: `translateY(${px(-9 * u)}) scaleX(1.6)`, opacity: 0 },
+    ], { duration: 1600, delay: i * 700, iterations: Infinity, easing: "ease-out" }));
+  });
+  // une petite plante à droite
+  const plante = el("div", "intro-plante", monde);
+  place(plante, cw / 2 + sw * 0.4, bas - 21 * u, 11 * u, 21 * u);
+  for (let i = 0; i < 6; i++) {
+    const f = el("i", "intro-feuille", plante);
+    f.style.transform = `rotate(${-60 + i * 24}deg)`;
+  }
+  el("i", "intro-pot", plante);
+  // un téléphone posé à plat, devant à gauche
+  const tel = el("div", "intro-tel", monde);
+  place(tel, cw / 2 - sw * 0.5, clavierY + clavierH * 0.15, sw * 0.075, clavierH * 0.75);
+
   const clavier = el("div", "intro-clavier", monde);
   place(clavier, cw / 2 - clavierL / 2, clavierY, clavierL, clavierH);
-
-  // la chaise de bureau, au centre devant le bureau : quelqu'un vient de se lever,
-  // elle recule un peu et tourne sur elle-même, puis ralentit et s'arrête de travers
-  const chaise = el("div", "intro-chaise", monde);
-  const chL = sw * (portrait ? 0.32 : 0.27), chH = sh * (portrait ? 0.85 : 0.8);
-  place(chaise, cw / 2 - chL / 2, avant - chH * 0.22, chL, chH);
-  const haut = el("div", "intro-chaise-haut", chaise);
-  el("div", "intro-dossier", haut);
-  el("div", "intro-accoudoir g", haut);
-  el("div", "intro-accoudoir d", haut);
-  el("div", "intro-verin", chaise);
-  el("div", "intro-assise", chaise); // l'assise est ronde : elle ne change pas en tournant
-  el("div", "intro-etoile", chaise);
-  const tour = (deg) => `perspective(700px) rotateY(${deg}deg)`;
-  plus(haut.animate([
-    { transform: tour(-150), offset: 0, easing: "cubic-bezier(0.2, 0.6, 0.4, 1)" },
-    { transform: tour(38), offset: 0.3, easing: "ease-in-out" },
-    { transform: tour(-16), offset: 0.52, easing: "ease-in-out" },
-    { transform: tour(9), offset: 0.7, easing: "ease-in-out" },
-    { transform: tour(-2), offset: 0.86, easing: "ease-in-out" },
-    { transform: tour(4), offset: 1 },
-  ], { duration: 2600, fill: "both" }));
-  // elle roule un peu en arrière (vers nous) en même temps
-  plus(chaise.animate([
-    { transform: `translate(${px(-chL * 0.12)}, ${px(-chH * 0.1)}) scale(0.94)`, easing: "cubic-bezier(0.15, 0.7, 0.3, 1)" },
-    { transform: "none" },
-  ], { duration: 1400, fill: "both" }));
+  // la souris, sur le tapis à droite du clavier
+  const souris = el("div", "intro-souris", monde);
+  place(souris, cw / 2 + clavierL / 2 + sw * 0.045, clavierY + clavierH * 0.12, sw * 0.032, clavierH * 0.62);
 
   const moniteur = el("div", "intro-moniteur", monde);
   place(moniteur, sx - b, sy - b, sw + 2 * b, sh + b + menton);
