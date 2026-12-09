@@ -424,3 +424,42 @@ document.querySelectorAll(".marquee-track").forEach((track) => {
   // Vitesse constante quel que soit le nombre de logos (~45 px par seconde)
   track.style.animationDuration = `${track.scrollWidth / 2 / 45}s`;
 });
+
+// ===== Parcours : la scène fixe qui se remplit au scroll (esprit « Valet ») =====
+document.querySelectorAll(".recit").forEach((recit) => {
+  if (calme) return; // moins d'animations : les étapes restent empilées
+  const scene = recit.querySelector(".recit-scene");
+  const etapes = [...recit.querySelectorAll(".etape")];
+  const boutons = [...recit.querySelectorAll(".recit-rail button")];
+  const num = recit.querySelector(".recit-num");
+  const n = etapes.length;
+  document.documentElement.classList.add("recit-on");
+  recit.style.setProperty("--n", n);
+  let actuelle = -1, prevu = false;
+  const maj = () => {
+    prevu = false;
+    const r = recit.getBoundingClientRect();
+    const course = r.height - innerHeight;
+    const p = Math.min(1, Math.max(0, -r.top / course));
+    const pos = Math.min(n - 0.001, p * n);
+    const i = Math.floor(pos);
+    scene.style.setProperty("--p", p.toFixed(4));
+    etapes[i].style.setProperty("--t", (pos - i).toFixed(3));
+    if (i !== actuelle) {
+      actuelle = i;
+      etapes.forEach((e, k) => e.classList.toggle("on", k === i));
+      boutons.forEach((b) => b.classList.toggle("on", +b.dataset.etape === i));
+      if (num) num.textContent = String(i).padStart(2, "0");
+      scene.classList.toggle("au-debut", i === 0);
+    }
+  };
+  boutons.forEach((b) => b.addEventListener("click", () => {
+    const r = recit.getBoundingClientRect();
+    const course = r.height - innerHeight;
+    scrollTo({ top: scrollY + r.top + ((+b.dataset.etape + 0.15) / n) * course, behavior: "smooth" });
+  }));
+  const demander = () => { if (!prevu) { prevu = true; requestAnimationFrame(maj); } };
+  addEventListener("scroll", demander, { passive: true });
+  addEventListener("resize", demander);
+  maj();
+});
