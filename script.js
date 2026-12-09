@@ -425,23 +425,6 @@ document.querySelectorAll(".marquee-track").forEach((track) => {
   track.style.animationDuration = `${track.scrollWidth / 2 / 45}s`;
 });
 
-// ===== Parcours : bandes croisées qui défilent et pivotent au scroll =====
-// --p va de 0 (la zone entre par le bas) à 1 (elle sort par le haut) ; le CSS en déduit décalage et angle.
-document.querySelectorAll(".bandes").forEach((zone) => {
-  if (calme) return; // préférence « moins d'animations » : bandes fixes
-  let visible = false, prevu = false;
-  const maj = () => {
-    prevu = false;
-    const r = zone.getBoundingClientRect();
-    const p = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight + r.height)));
-    zone.style.setProperty("--p", p.toFixed(4));
-  };
-  const demander = () => { if (visible && !prevu) { prevu = true; requestAnimationFrame(maj); } };
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; demander(); }, { rootMargin: "100px 0px" }).observe(zone);
-  addEventListener("scroll", demander, { passive: true });
-  addEventListener("resize", demander);
-});
-
 // ===== Parcours : rail qui se remplit, étapes qui s'allument, année qui défile =====
 document.querySelectorAll(".timeline").forEach((tl) => {
   const items = [...tl.querySelectorAll(".tl-item")];
