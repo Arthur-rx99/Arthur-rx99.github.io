@@ -1557,18 +1557,16 @@ html:not([data-theme="sombre"]) .nav:has(.menu.open) .theme-switch { color: var(
 @media (min-width: 821px) {
   .menu { display: contents; }
   .menu-groupe { display: flex; align-items: center; gap: 28px; grid-row: 1; }
-  /* les deux groupes sont calés à gauche : celui de gauche au bord de l'écran,
-     celui de droite juste après le logo */
+  /* les deux groupes sont calés aux bords de l'écran, le logo reste au centre */
   .nav { padding-left: 32px; padding-right: 32px; }
   .menu-gauche { grid-column: 1; justify-self: start; }
-  .menu-droite { grid-column: 3; justify-self: start; margin-left: 48px; }
+  .menu-droite { grid-column: 3; justify-self: end; }
 }
 @media (min-width: 821px) and (max-width: 1000px) {
   .menu-groupe { gap: 18px; }
   .menu a { font-size: 0.9rem; }
   .nav-term kbd { display: none; }
   .nav { gap: 16px; padding-left: 20px; padding-right: 20px; }
-  .menu-droite { margin-left: 16px; }
 }
 @media (max-width: 820px) {
   /* téléphone : logo au centre, burger à droite */
