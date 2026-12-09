@@ -687,38 +687,21 @@ kbd {
 }
 .fond-bac .fond-mot { -webkit-text-stroke-color: rgba(160, 214, 230, 0.16); }
 .fond-mc { background: radial-gradient(circle at 72% 42%, rgba(201, 138, 82, 0.38), transparent 42%), linear-gradient(160deg, #20160e, #0c0a07 75%); }
-.fond-medaille {
-  position: absolute;
-  left: 72%; top: 42%;
-  width: clamp(160px, 22vw, 300px); aspect-ratio: 1;
-  transform: translate(-50%, -50%) rotate(calc(-12deg + var(--t, 0) * 12deg));
-  display: grid; place-items: center;
-  border-radius: 50%;
-  background:
-    radial-gradient(circle, transparent 60%, rgba(74, 42, 18, 0.45) 61%, transparent 63%),
-    radial-gradient(circle at 32% 28%, #f6d6b3, #c98a52 45%, #8a5126 80%, #5e3416);
-  box-shadow: 0 30px 80px -20px rgba(201, 138, 82, 0.55), inset 0 0 0 6px rgba(255, 230, 200, 0.18);
-  color: #3d220d;
-  text-align: center;
-  font: 800 clamp(2rem, 3.4vw, 3.2rem)/0.9 var(--sans);
-  font-variation-settings: "wdth" 66;
-}
-.fond-medaille small { display: block; margin-top: 8px; font: 700 0.75rem/1 var(--sans); letter-spacing: 0.3em; text-transform: uppercase; }
 /* cartes (logos) et portrait posés sur les fonds dessinés */
 .fond-carte {
   position: absolute;
-  left: 70%; top: 42%;
+  right: calc(var(--bord) + 130px); top: 40%;
   z-index: 1;
-  width: clamp(220px, 25vw, 340px);
+  width: clamp(320px, 34vw, 560px);
   margin: 0;
-  padding: clamp(22px, 2.6vw, 36px) clamp(26px, 3vw, 42px);
+  padding: clamp(28px, 3.4vw, 52px) clamp(32px, 3.8vw, 58px);
   background: #fbfaf6;
   border-radius: 6px;
   box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.4);
-  transform: translate(-50%, -50%) rotate(calc(-4deg + var(--t, 0) * 4deg));
+  transform: translateY(-50%) rotate(calc(-4deg + var(--t, 0) * 4deg));
 }
 .fond-carte img { display: block; width: 100%; height: auto; }
-.carte-mds { transform: translate(-50%, -50%) rotate(calc(3deg - var(--t, 0) * 3deg)); box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.5), 0 0 60px -10px rgba(52, 211, 153, 0.55), 0 30px 60px -20px rgba(0, 0, 0, 0.7); }
+.carte-mds { background: #fff; transform: translateY(-50%) rotate(calc(3deg - var(--t, 0) * 3deg)); box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.5), 0 0 60px -10px rgba(52, 211, 153, 0.55), 0 30px 60px -20px rgba(0, 0, 0, 0.7); }
 .fond-portrait {
   position: absolute;
   right: calc(var(--bord) + 110px); top: 47%;
@@ -732,14 +715,17 @@ kbd {
   transform: translateY(-50%) rotate(calc(3deg - var(--t, 0) * 2deg));
 }
 .fond-portrait img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.fond-mc .fond-medaille {
-  left: auto; right: calc(var(--bord) + 50px); top: auto; bottom: calc(53% - min(30vh, 270px) - 30px);
-  width: clamp(96px, 10vw, 140px);
+.fond-mc .medaille-maf {
+  position: absolute;
   z-index: 2;
-  transform: rotate(calc(-12deg + var(--t, 0) * 12deg));
-  font-size: clamp(1.3rem, 2vw, 1.9rem);
+  right: calc(var(--bord) + 110px + min(60vh, 540px) * 0.668 - 90px);
+  top: calc(47% - min(30vh, 270px) - 4vh);
+  width: auto;
+  height: min(46vh, 400px);
+  filter: drop-shadow(0 24px 30px rgba(0, 0, 0, 0.55));
+  transform: rotate(calc(-6deg + var(--t, 0) * 6deg));
+  transform-origin: 50% 0;
 }
-.fond-mc .fond-medaille small { font-size: 0.6rem; margin-top: 4px; }
 .fond-bts {
   background:
     linear-gradient(rgba(52, 211, 153, 0.07) 1px, transparent 1px) 0 0 / 48px 48px,
@@ -835,9 +821,10 @@ kbd {
   .etape-desc { font-size: 0.95rem; }
   .etape + .etape { border-top: 1px solid rgba(52, 211, 153, 0.14); }
   .fond-mot { top: 50%; font-size: clamp(5rem, 26vw, 9rem); }
-  .fond-carte { left: 50%; top: 50%; width: min(56vw, 240px); padding: 18px 22px; }
+  .fond-carte { right: auto; left: 50%; top: 50%; width: min(74vw, 360px); padding: 22px 26px; transform: translate(-50%, -50%) rotate(-3deg); }
+  .carte-mds { transform: translate(-50%, -50%) rotate(2deg); }
   .fond-portrait { right: 50%; top: 50%; height: 86%; padding: 5px; transform: translate(50%, -50%) rotate(2deg); }
-  .fond-mc .fond-medaille { right: calc(50% - 43% * 0.334 - 40px); bottom: 4%; width: 84px; font-size: 1.15rem; }
+  .fond-mc .medaille-maf { right: auto; left: 3%; top: auto; bottom: 3%; height: 46%; transform: rotate(-8deg); transform-origin: 50% 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .etape-actuelle .etape-chap::before { animation: none; }
