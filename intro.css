@@ -47,6 +47,79 @@ html.intro-on .intro.intro-js { animation: none; }
   background: radial-gradient(ellipse 50% 40% at 50% 20%, rgba(52, 211, 153, 0.18), transparent 70%);
 }
 
+/* ----- le bureau : plateau noyer sombre, chant éclairé, piètement métal ----- */
+.intro-plateau {
+  position: absolute;
+  clip-path: polygon(8% 0, 92% 0, 100% 100%, 0 100%);
+  background:
+    radial-gradient(ellipse 45% 70% at 50% 0%, rgba(52, 211, 153, 0.14), transparent 70%),
+    repeating-linear-gradient(92deg, rgba(255, 255, 255, 0.018) 0 2px, transparent 2px 9px, rgba(0, 0, 0, 0.06) 9px 11px, transparent 11px 23px),
+    linear-gradient(180deg, #17110d 0%, #241a14 55%, #2c2019 100%);
+}
+.intro-chant {
+  position: absolute;
+  border-radius: 0 0 3px 3px;
+  background: linear-gradient(180deg, #4a382c 0%, #2a1f18 18%, #17110d 70%, #0d0a08 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 220, 180, 0.12);
+}
+/* bande LED sous le plateau */
+.intro-led-bureau {
+  position: absolute; pointer-events: none;
+  background: radial-gradient(ellipse 48% 40% at 50% 0%, rgba(52, 211, 153, 0.32), rgba(52, 211, 153, 0.08) 45%, transparent 75%);
+}
+.intro-led-bureau::before { content: ""; position: absolute; left: 6%; right: 6%; top: 0; height: 2px; background: #34d399; box-shadow: 0 0 10px #34d399, 0 0 22px rgba(52, 211, 153, 0.7); opacity: 0.85; }
+.intro-pied-bureau {
+  position: absolute;
+  background: linear-gradient(90deg, #0a0d0b, #3a4440 45%, #1a201d 60%, #0a0d0b);
+  -webkit-mask-image: linear-gradient(180deg, #000 45%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 45%, transparent 100%);
+}
+.intro-traverse { position: absolute; background: linear-gradient(180deg, #3a4440, #0a0d0b); opacity: 0.8; }
+
+/* tapis de bureau avec liseré vert */
+.intro-tapis {
+  position: absolute;
+  clip-path: polygon(4% 0, 96% 0, 100% 100%, 0 100%);
+  background: rgba(52, 211, 153, 0.5);
+}
+.intro-tapis::before {
+  content: ""; position: absolute; inset: 1.5px;
+  clip-path: polygon(4% 0, 96% 0, 100% 100%, 0 100%);
+  background: linear-gradient(180deg, #0a0f0c, #121a16);
+}
+/* souris */
+.intro-souris {
+  position: absolute;
+  border-radius: 48% 48% 44% 44% / 40% 40% 60% 60%;
+  background: linear-gradient(180deg, #2f3934, #121714);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 4px 6px -2px rgba(0, 0, 0, 0.9);
+}
+.intro-souris::after { content: ""; position: absolute; left: 47%; width: 6%; top: 10%; height: 28%; border-radius: 2px; background: #34d399; box-shadow: 0 0 6px #34d399; }
+/* tasse, plante, téléphone : dessins vectoriels */
+.intro-tasse, .intro-plante, .intro-tel { position: absolute; }
+.intro-tasse svg, .intro-plante svg, .intro-tel svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.intro-volute { position: absolute; bottom: 88%; width: 9%; height: 60%; opacity: 0; transform-origin: 50% 100%; }
+/* téléphone couché sur le bureau : vu en perspective, légèrement tourné */
+.intro-tel {
+  transform: perspective(520px) rotateX(58deg) rotateZ(-16deg);
+  transform-origin: 50% 100%;
+  filter: drop-shadow(0 6px 4px rgba(0, 0, 0, 0.6));
+}
+
+/* mode clair : chêne clair, piètement blanc, LED discrète */
+html:not([data-theme="sombre"]) .intro-plateau {
+  background:
+    radial-gradient(ellipse 45% 70% at 50% 0%, rgba(8, 112, 74, 0.06), transparent 70%),
+    repeating-linear-gradient(92deg, rgba(120, 80, 40, 0.05) 0 2px, transparent 2px 9px, rgba(120, 80, 40, 0.08) 9px 11px, transparent 11px 23px),
+    linear-gradient(180deg, #cdb79c 0%, #dcc7ab 55%, #e4d1b6 100%);
+}
+html:not([data-theme="sombre"]) .intro-chant { background: linear-gradient(180deg, #f1e3cf 0%, #c9b294 25%, #a9906f 100%); }
+html:not([data-theme="sombre"]) .intro-led-bureau { background: radial-gradient(ellipse 48% 40% at 50% 0%, rgba(8, 112, 74, 0.12), transparent 70%); }
+html:not([data-theme="sombre"]) .intro-led-bureau::before { opacity: 0.5; }
+html:not([data-theme="sombre"]) .intro-pied-bureau,
+html:not([data-theme="sombre"]) .intro-traverse { background: linear-gradient(90deg, #b9c2b6, #f2f5f0 45%, #d5dcd2 60%, #b9c2b6); }
+html:not([data-theme="sombre"]) .intro-tapis::before { background: linear-gradient(180deg, #1a221e, #232c27); }
+
 /* ----- le moniteur : dalle à bordures fines, menton, webcam ----- */
 .intro-moniteur {
   position: absolute;
