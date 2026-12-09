@@ -1,0 +1,166 @@
+/* =========================================================
+   INTRO : la caméra arrive de loin, s'approche d'un grand écran
+   puis plonge dedans. L'écran affiche une copie de l'accueil, à l'échelle :
+   en fin de plongée, la vitre recouvre exactement la page réelle.
+   ========================================================= */
+.intro { display: none; }
+html.intro-on .intro {
+  display: block;
+  position: fixed; inset: 0; z-index: 2000;
+  overflow: hidden;
+  cursor: pointer;
+  background: #050a07;
+  /* filet de sécurité : si le script ne tourne pas, l'intro s'efface seule */
+  animation: intro-secours 0.4s 7s forwards;
+}
+@keyframes intro-secours { to { opacity: 0; visibility: hidden; } }
+html.intro-on .intro.intro-js { animation: none; }
+
+/* la pièce : mur sombre, lueur de l'écran, sol quadrillé en perspective */
+.intro-monde { position: absolute; inset: 0; transform-origin: 50% 50%; will-change: transform; }
+.intro-mur {
+  position: absolute; inset: -150%;
+  background:
+    radial-gradient(ellipse 22% 18% at 50% 48%, rgba(52, 211, 153, 0.16), transparent 70%),
+    radial-gradient(ellipse at 50% 50%, #0d1712 0%, #070d0a 45%, #030604 100%);
+}
+.intro-sol {
+  position: absolute; left: -150%; right: -150%; bottom: -150%;
+  top: calc(var(--bureau-y, 70%) + 0px);
+  background:
+    linear-gradient(180deg, rgba(52, 211, 153, 0.05), transparent 30%),
+    repeating-linear-gradient(90deg, rgba(52, 211, 153, 0.13) 0 1px, transparent 1px 64px),
+    repeating-linear-gradient(180deg, rgba(52, 211, 153, 0.1) 0 1px, transparent 1px 40px);
+  transform: perspective(500px) rotateX(62deg);
+  transform-origin: 50% 0;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 40%);
+  mask-image: linear-gradient(180deg, #000 0%, transparent 40%);
+}
+/* le bord du bureau */
+.intro-bureau {
+  position: absolute; left: -150%; right: -150%;
+  top: var(--bureau-y, 70%); height: 2px;
+  background: linear-gradient(90deg, transparent 30%, rgba(52, 211, 153, 0.35) 50%, transparent 70%);
+  box-shadow: 0 0 18px rgba(52, 211, 153, 0.25);
+}
+
+/* le moniteur */
+.intro-moniteur {
+  position: absolute;
+  border-radius: 14px;
+  background: linear-gradient(170deg, #1d2420 0%, #0c100e 60%, #121714 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.03),
+    0 0 0 1px #000,
+    0 40px 80px -20px rgba(0, 0, 0, 0.9),
+    0 0 120px -30px rgba(52, 211, 153, 0.35);
+}
+.intro-menton {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  font: 600 11px/1 "JetBrains Mono", ui-monospace, monospace;
+  letter-spacing: 3px; color: #56635c;
+}
+.intro-led { width: 6px; height: 6px; border-radius: 50%; background: #34d399; box-shadow: 0 0 8px #34d399; }
+.intro-pied {
+  position: absolute; left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, #0b0f0d, #1e2521 50%, #0b0f0d);
+}
+.intro-socle {
+  position: absolute; left: 50%;
+  transform: translateX(-50%);
+  border-radius: 6px 6px 2px 2px;
+  background: linear-gradient(180deg, #232b26, #0c100e);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.8);
+}
+
+/* la vitre : contient une « page » à taille réelle, réduite */
+.intro-vitre {
+  position: absolute; overflow: hidden;
+  border-radius: 3px;
+  background: #050a07;
+}
+.intro-page {
+  position: absolute; top: 0; left: 0;
+  transform-origin: 0 0;
+}
+/* terminal de connexion affiché pendant l'approche */
+.intro-term {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 0 8%;
+  font: 400 clamp(15px, 2.4vw, 34px)/1.7 "JetBrains Mono", ui-monospace, monospace;
+  color: #c7d4cd;
+  background: radial-gradient(ellipse at 50% 45%, #0d1f17 0%, #06100b 70%);
+  text-shadow: 0 0 10px rgba(52, 211, 153, 0.35);
+}
+.intro-term p { white-space: pre-wrap; overflow-wrap: anywhere; min-height: 1.7em; }
+.intro-term .p { color: #34d399; }
+.intro-term .ok { color: #34d399; font-weight: 600; }
+.intro-term .curseur { display: inline-block; width: 0.6em; height: 1.1em; vertical-align: -0.15em; background: #34d399; animation: clignote 1s steps(1) infinite; }
+/* copie de l'accueil : figée dans son état final */
+.intro-copie { position: absolute; inset: 0; opacity: 0; }
+.intro-copie, .intro-copie * { animation: none !important; transition: none !important; }
+.intro-copie .hero { min-height: 100%; height: 100%; }
+.intro-copie .nav, .intro-copie .theme-switch { position: absolute; }
+/* reflet et lignes de balayage sur la vitre (s'effacent pendant la plongée) */
+.intro-reflet {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(115deg, transparent 0 18%, rgba(255, 255, 255, 0.05) 18% 26%, transparent 26%),
+    repeating-linear-gradient(180deg, rgba(0, 0, 0, 0.18) 0 1px, transparent 1px 3px);
+}
+
+/* bouton « passer » */
+.intro-passer {
+  position: absolute; right: 22px; bottom: 22px; z-index: 2;
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 9px 14px;
+  border: 1px solid rgba(52, 211, 153, 0.35); border-radius: 6px;
+  background: rgba(5, 10, 7, 0.6);
+  color: #c7d4cd;
+  font: 500 0.82rem "JetBrains Mono", ui-monospace, monospace;
+  cursor: pointer;
+  opacity: 0;
+  animation: intro-apparait 0.4s 0.5s forwards;
+  transition: background 0.2s, color 0.2s;
+}
+.intro-passer:hover, .intro-passer:focus-visible { background: #34d399; color: #06120c; outline: none; }
+.intro-passer kbd { font-family: inherit; font-size: 0.7rem; opacity: 0.7; }
+@keyframes intro-apparait { to { opacity: 1; } }
+
+/* ----- mode clair : pièce claire, même moniteur graphite ----- */
+html:not([data-theme="sombre"]).intro-on .intro { background: #e7ebe4; }
+html:not([data-theme="sombre"]) .intro-mur {
+  background:
+    radial-gradient(ellipse 22% 18% at 50% 48%, rgba(8, 112, 74, 0.1), transparent 70%),
+    radial-gradient(ellipse at 50% 50%, #f2f4ef 0%, #e2e7df 50%, #cfd6cc 100%);
+}
+html:not([data-theme="sombre"]) .intro-sol {
+  background:
+    repeating-linear-gradient(90deg, rgba(15, 26, 21, 0.12) 0 1px, transparent 1px 64px),
+    repeating-linear-gradient(180deg, rgba(15, 26, 21, 0.09) 0 1px, transparent 1px 40px);
+}
+html:not([data-theme="sombre"]) .intro-bureau {
+  background: linear-gradient(90deg, transparent 25%, rgba(15, 26, 21, 0.35) 50%, transparent 75%);
+  box-shadow: none;
+}
+html:not([data-theme="sombre"]) .intro-moniteur {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 0 0 1px #000,
+    0 40px 70px -24px rgba(15, 26, 21, 0.55);
+}
+html:not([data-theme="sombre"]) .intro-socle { box-shadow: 0 10px 22px rgba(15, 26, 21, 0.35); }
+html:not([data-theme="sombre"]) .intro-passer { background: rgba(242, 244, 239, 0.8); color: #0f1a15; border-color: rgba(15, 26, 21, 0.3); }
+html:not([data-theme="sombre"]) .intro-passer:hover,
+html:not([data-theme="sombre"]) .intro-passer:focus-visible { background: #0f1a15; color: #f2f4ef; }
+
+/* ----- l'accueil réel pendant / après l'intro -----
+   Pendant l'intro, l'entrée animée de l'accueil est remplacée par la plongée :
+   le titre est déjà en place, seuls les champs caviardés se découvrent à l'arrivée. */
+html.intro-on .hero :is(h1, .hero-sub, .fiche, .hero-btns, .hero-astuce),
+html.intro-faite .hero :is(h1, .hero-sub, .fiche, .hero-btns, .hero-astuce) { animation: none; }
+html.intro-on .hero .caviar::after { animation-play-state: paused; }

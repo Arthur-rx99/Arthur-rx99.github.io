@@ -23,10 +23,14 @@
     rel="stylesheet">
   <link rel="preload" href="fonts/share-tech-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="intro.css">
   <script src="theme-init.js"></script>
+  <script src="intro-init.js"></script>
 </head>
 
 <body>
+  <!--INTRO : on arrive de loin et on plonge dans l'écran (voir intro.js)-->
+  <div class="intro" id="intro"></div>
   <!--
     Tiens, un curieux qui lit le code source 👀
     Bon réflexe : c'est souvent là qu'on trouve des infos oubliées.
@@ -602,6 +606,7 @@ PORT   STATE SERVICE
 
   <!-- hCaptcha via Web3Forms : vérifié côté serveur, bloque les envois automatiques -->
   <script src="https://web3forms.com/client/script.js" async defer></script>
+  <script src="intro.js"></script>
   <script src="script.js"></script>
   <script src="terminal.js"></script>
   <script src="theme.js"></script>
