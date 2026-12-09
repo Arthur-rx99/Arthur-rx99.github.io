@@ -433,11 +433,19 @@ document.querySelectorAll(".recit").forEach((recit) => {
   const boutons = [...recit.querySelectorAll(".recit-rail button")];
   const num = recit.querySelector(".recit-num");
   const n = etapes.length;
-  document.documentElement.classList.add("recit-on");
+  // la scène fixe seulement sur grand écran ; sur téléphone, défilement classique
+  const grand = matchMedia("(min-width: 821px)");
   recit.style.setProperty("--n", n);
   let actuelle = -1, prevu = false;
+  const appliquer = () => {
+    document.documentElement.classList.toggle("recit-on", grand.matches);
+    actuelle = -1;
+    if (!grand.matches) etapes.forEach((e) => { e.classList.remove("on"); e.style.removeProperty("--t"); });
+    demander();
+  };
   const maj = () => {
     prevu = false;
+    if (!grand.matches) return;
     const r = recit.getBoundingClientRect();
     const course = r.height - innerHeight;
     const p = Math.min(1, Math.max(0, -r.top / course));
@@ -461,5 +469,6 @@ document.querySelectorAll(".recit").forEach((recit) => {
   const demander = () => { if (!prevu) { prevu = true; requestAnimationFrame(maj); } };
   addEventListener("scroll", demander, { passive: true });
   addEventListener("resize", demander);
-  maj();
+  grand.addEventListener("change", appliquer);
+  appliquer();
 });

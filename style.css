@@ -783,14 +783,22 @@ kbd {
 .recit + .cv-banner { margin-top: 72px; }
 
 @media (max-width: 820px) {
-  .etape-texte { padding-bottom: 9vh; }
-  .etape-chap { font-size: 0.66rem; letter-spacing: 0.16em; }
-  .etape h3 { font-size: clamp(2rem, 10vw, 3rem); }
+  /* téléphone : pas de scène fixe, chaque étape = la photo entière, puis le texte */
+  .recit-scene { padding-bottom: 8px; }
+  .etape { display: block; min-height: 0; overflow: visible; }
+  .etape-fond { position: relative; inset: auto; aspect-ratio: 16 / 10; }
+  .etape-fond img { transform: none; }
+  .etape-fond::after { background: linear-gradient(to top, var(--nuit) 0%, transparent 35%); }
+  .etape-intro .etape-fond, .etape-fond:not(:has(img)) { aspect-ratio: 16 / 7; }
+  .etape-texte { padding: 14px 20px 40px; text-shadow: none; }
+  .etape-chap { font-size: 0.66rem; letter-spacing: 0.16em; margin-bottom: 12px; }
+  .etape h3 { font-size: clamp(1.9rem, 9vw, 2.6rem); }
   .etape-desc { font-size: 0.95rem; }
-  .recit-on .recit-rail { display: none; }
-  .recit-on .recit-compteur { top: 84px; bottom: auto; }
-  .fond-mot { top: 34%; }
-  .fond-medaille { left: 68%; top: 30%; }
+  .etape-intro .etape-desc { display: none; }
+  .etape + .etape { border-top: 1px solid rgba(52, 211, 153, 0.14); }
+  .fond-mot { top: 50%; font-size: clamp(5rem, 26vw, 9rem); }
+  .fond-medaille { left: 75%; top: 50%; width: 110px; }
+  .fond-medaille small { font-size: 0.55rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .etape-actuelle .etape-chap::before { animation: none; }
