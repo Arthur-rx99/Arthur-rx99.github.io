@@ -13,11 +13,11 @@
   if (!zone) return;
   const $ = (id) => document.getElementById(id);
   const etat = $("fil-etat");
-  const ui = { num: $("cible-num"), total: $("cible-total"), tags: $("cible-tags"), meta: $("cible-meta"), titre: $("cible-titre"), lien: $("cible-lien"), prec: $("cible-prec"), suiv: $("cible-suiv") };
+  const ui = { num: $("cible-num"), total: $("cible-total"), meta: $("cible-meta"), titre: $("cible-titre"), lien: $("cible-lien"), prec: $("cible-prec"), suiv: $("cible-suiv") };
 
   const PAR_LANGUE = 3;
   const PHISHING_RECENT_JOURS = 30;
-  const AUTO_MS = 6500;
+  const AUTO_MS = 8000;
   const reduit = window.matchMedia("(prefers-reduced-motion: reduce)");
   const jour = new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long" });
 
@@ -56,11 +56,11 @@
   }
 
   // FR à gauche, EN à droite, trois secteurs chacun
-  const ANGLES = { fr: [145, 180, 215], en: [35, 0, -35] };
+  const ANGLES = { fr: [140, 180, 220], en: [40, 0, -40] };
 
   function placer(a, i, langue) {
     const r = rayon(a.date) * 50;
-    const angle = (ANGLES[langue][i] + (i % 2 ? 6 : -6)) * (Math.PI / 180);
+    const angle = ANGLES[langue][i] * (Math.PI / 180);
     return { x: 50 + r * Math.cos(angle), y: 50 - r * Math.sin(angle) };
   }
 
@@ -76,7 +76,7 @@
     ui.titre.append(lecteur, visuel);
     if (reduit.matches) { visuel.textContent = texte; return; }
     const debut = performance.now();
-    const duree = Math.min(900, 300 + texte.length * 8);
+    const duree = Math.min(500, 200 + texte.length * 4);
     const pas = (t) => {
       const p = Math.min(1, (t - debut) / duree);
       const n = Math.floor(texte.length * p);
@@ -96,17 +96,12 @@
       c.bouton.tabIndex = j === actif ? 0 : -1;
     });
     if (depuisClavier) bouton.focus();
-    ui.num.textContent = String(actif + 1).padStart(2, "0");
-    ui.tags.replaceChildren(
-      el("span", "cible-tag", a.langue === "fr" ? "FR" : "EN"),
-      el("span", a.axe === "Actu cyber" ? "cible-tag" : "cible-tag cible-tag-phishing", a.axe)
-    );
-    ui.meta.textContent = a.date ? `${a.source} · ${jour.format(new Date(a.date))}` : a.source;
+    ui.num.textContent = String(actif + 1);
+    const type = el("span", a.axe === "Actu cyber" ? "cible-type" : "cible-type cible-type-phishing", a.axe === "Actu cyber" ? "Actu cyber" : `Phishing · ${a.axe}`.replace("Phishing · Phishing", "Phishing"));
+    ui.meta.replaceChildren(type, document.createTextNode(` ${a.langue === "fr" ? "en français" : "en anglais"} · ${a.source}${a.date ? ` · ${jour.format(new Date(a.date))}` : ""}`));
     ecrireTitre(a.titre);
     ui.lien.href = a.lien;
     ui.lien.hreflang = a.langue || "";
-    zone.closest(".radar").style.setProperty("--cible-x", `${cibles[actif].pos.x}%`);
-    zone.closest(".radar").style.setProperty("--cible-y", `${cibles[actif].pos.y}%`);
   }
 
   function relancer() {
@@ -135,16 +130,16 @@
       bouton.type = "button";
       bouton.setAttribute("role", "tab");
       bouton.setAttribute("aria-controls", "cible");
-      bouton.setAttribute("aria-label", `${String(i + 1).padStart(2, "0")} · ${a.source} · ${a.titre}`);
+      bouton.setAttribute("aria-label", `Article ${i + 1} · ${a.source} · ${a.titre}`);
       bouton.style.left = `${pos.x}%`;
       bouton.style.top = `${pos.y}%`;
       bouton.style.setProperty("--delai", `${i * 140}ms`);
-      bouton.append(el("span", "blip-num", String(i + 1).padStart(2, "0")));
+      bouton.append(el("span", "blip-num", String(i + 1)));
       bouton.addEventListener("click", () => choisirManuel(i));
       zone.append(bouton);
       return { a, pos, bouton };
     });
-    ui.total.textContent = String(cibles.length).padStart(2, "0");
+    ui.total.textContent = String(cibles.length);
     montrer(0);
     relancer();
   }
@@ -167,7 +162,7 @@
     .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
     .then((d) => {
       const articles = (d.articles || []).filter((a) => a && a.titre && /^https:\/\//.test(a.lien));
-      if (d.miseAJour) etat.textContent = `Dernier scan : ${jour.format(new Date(d.miseAJour))}`;
+      if (d.miseAJour) etat.textContent = `Dernier scan le ${jour.format(new Date(d.miseAJour))}`;
       construire(articles);
     })
     .catch(() => { ui.meta.textContent = "Le radar n'a pas pu charger les articles pour le moment."; });

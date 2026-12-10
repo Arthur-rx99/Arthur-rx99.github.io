@@ -507,26 +507,25 @@ PORT   STATE SERVICE
         <div class="fil reveal" id="fil">
           <div class="fil-ecran">
             <div class="fil-tete">
-              <h3 class="fil-titre">Radar<span>Phishing &amp; actu cyber, détectés chaque matin</span></h3>
-              <div class="fil-infos">
-                <p class="fil-direct"><span class="fil-pouls" aria-hidden="true"></span><span id="fil-etat">Scan quotidien</span></p>
-                <p class="fil-cles"><span class="cle-phishing">Phishing</span><span>Actu cyber</span><span class="cle-centre">Centre = plus récent</span></p>
-              </div>
+              <h3 class="fil-titre">Radar</h3>
+              <p class="fil-explication">Chaque matin, un robot scanne 9 sources de cybersécurité. Chaque point est un article&nbsp;: <strong>plus il est proche du centre, plus il est récent.</strong></p>
             </div>
             <div class="fil-scene">
-              <div class="radar" id="radar">
-                <div class="radar-cadran" aria-hidden="true">
-                  <span class="radar-anneau a1"></span><span class="radar-anneau a2"></span><span class="radar-anneau a3"></span>
-                  <span class="radar-axe radar-axe-h"></span><span class="radar-axe radar-axe-v"></span>
-                  <span class="radar-balayage"></span>
-                  <span class="radar-legende l1">24 h</span><span class="radar-legende l2">3 j</span><span class="radar-legende l3">7 j +</span>
+              <div class="radar-bloc">
+                <div class="radar" id="radar">
+                  <div class="radar-cadran" aria-hidden="true">
+                    <span class="radar-anneau a1"></span><span class="radar-anneau a2"></span><span class="radar-anneau a3"></span>
+                    <span class="radar-separation"></span>
+                    <span class="radar-balayage"></span>
+                    <span class="radar-legende l1">Aujourd'hui</span><span class="radar-legende l2">3 jours</span><span class="radar-legende l3">7 jours</span>
+                  </div>
+                  <div class="radar-cibles" id="radar-cibles" role="tablist" aria-label="Articles détectés"></div>
                 </div>
-                <span class="radar-cote radar-cote-fr" aria-hidden="true">FR</span><span class="radar-cote radar-cote-en" aria-hidden="true">EN</span>
-                <div class="radar-cibles" id="radar-cibles" role="tablist" aria-label="Articles détectés"></div>
+                <p class="radar-langues" aria-hidden="true"><span>← Articles en français</span><span>Articles en anglais →</span></p>
+                <p class="fil-cles"><span class="cle-phishing">Phishing</span><span>Actu cyber</span></p>
               </div>
               <div class="cible" id="cible" role="tabpanel" aria-live="polite">
-                <p class="cible-compteur"><span id="cible-num">--</span> / <span id="cible-total">06</span></p>
-                <p class="cible-tags" id="cible-tags"></p>
+                <p class="cible-compteur">Article <span id="cible-num">-</span> sur <span id="cible-total">6</span></p>
                 <p class="cible-meta" id="cible-meta">Scan en cours…</p>
                 <p class="cible-titre" id="cible-titre"></p>
                 <div class="cible-actions">
@@ -536,6 +535,7 @@ PORT   STATE SERVICE
                     <button type="button" class="cible-btn" id="cible-suiv" aria-label="Article suivant"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button>
                   </div>
                 </div>
+                <p class="cible-maj" id="fil-etat"></p>
               </div>
             </div>
             <noscript><p class="fil-vide">Le radar s'affiche avec JavaScript activé.</p></noscript>
