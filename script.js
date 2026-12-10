@@ -457,8 +457,7 @@ document.querySelectorAll(".recit").forEach((recit) => {
       actuelle = i;
       etapes.forEach((e, k) => e.classList.toggle("on", k === i));
       boutons.forEach((b) => b.classList.toggle("on", +b.dataset.etape === i));
-      if (num) num.textContent = String(i).padStart(2, "0");
-      scene.classList.toggle("au-debut", i === 0);
+      if (num) num.textContent = String(i + 1).padStart(2, "0");
     }
   };
   boutons.forEach((b) => b.addEventListener("click", () => {
