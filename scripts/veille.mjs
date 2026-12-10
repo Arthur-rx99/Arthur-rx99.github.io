@@ -9,17 +9,17 @@
 import { readFile, writeFile } from "node:fs/promises";
 
 const FICHIER = new URL("../data/veille.json", import.meta.url);
-const MAX_ARTICLES = 40;      // taille de l'historique gardé
+const MAX_PAR_LANGUE = 30;    // taille de l'historique gardé, par langue
 const MAX_AGE_JOURS = 120;    // on oublie ce qui est plus vieux
 
 export const SOURCES = [
-  { nom: "CERT-FR", url: "https://cert.cyber.gouv.fr/cti/feed/", langue: "fr" },
-  { nom: "CERT-FR", url: "https://cert.cyber.gouv.fr/actualite/feed/", langue: "fr" },
+  { nom: "CERT-FR", url: "https://cert.cyber.gouv.fr/cti/feed/", langue: "fr", cyber: true },
+  { nom: "CERT-FR", url: "https://cert.cyber.gouv.fr/actualite/feed/", langue: "fr", cyber: true },
   { nom: "Cybermalveillance.gouv.fr", url: "https://www.cybermalveillance.gouv.fr/feed/atom-flux-actualites", langue: "fr" },
-  { nom: "ZATAZ", url: "https://www.zataz.com/feed/", langue: "fr" },
+  { nom: "ZATAZ", url: "https://www.zataz.com/feed/", langue: "fr", cyber: true },
   { nom: "Le Monde Informatique", url: "https://www.lemondeinformatique.fr/flux-rss/thematique/securite/rss.xml", langue: "fr" },
-  { nom: "BleepingComputer", url: "https://www.bleepingcomputer.com/feed/", langue: "en" },
-  { nom: "The Hacker News", url: "https://feeds.feedburner.com/TheHackersNews", langue: "en" },
+  { nom: "BleepingComputer", url: "https://www.bleepingcomputer.com/feed/", langue: "en", cyber: true },
+  { nom: "The Hacker News", url: "https://feeds.feedburner.com/TheHackersNews", langue: "en", cyber: true },
   { nom: "Malwarebytes", url: "https://www.malwarebytes.com/blog/feed/index.xml", langue: "en" },
   { nom: "KnowBe4", url: "https://blog.knowbe4.com/rss.xml", langue: "en" },
 ];
@@ -34,6 +34,9 @@ export const AXES = [
   { axe: "IA", mots: ["ai-generated phishing", "ai phishing", "phishing genere par ia", "phishing par ia", "llm phishing", "ai-powered phishing"] },
   { axe: "Phishing", mots: ["phishing", "hameconnage", "spear-phishing", "phishing kit", "phishing-as-a-service", "phaas", "credential harvesting", "faux site", "page de connexion frauduleuse", "business email compromise", "fraude au president"] },
 ];
+
+// actu cyber générale : pour les flux qui ne parlent pas que de sécurité, il faut un de ces mots
+export const MOTS_CYBER = ["cyber", "ransomware", "rancongiciel", "vulnerab", "faille", "piratage", "pirate", "hacker", "fuite de donnees", "data breach", "breach", "malware", "logiciel malveillant", "cve-", "zero-day", "0-day", "exploit", "backdoor", "porte derobee", "ddos", "espionnage", "spyware", "logiciel espion", "infostealer", "botnet", "patch", "correctif", "attaque"];
 
 const sansAccents = (t) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
@@ -85,7 +88,7 @@ export function lireDate(t) {
   return Number.isNaN(d.getTime()) ? null : d.toISOString();
 }
 
-export function classer(article) {
+export function classer(article, source = {}) {
   const texte = sansAccents(`${article.titre} ${article.resume}`);
   const titre = sansAccents(article.titre);
   // le mot doit apparaître dans le titre, ou au moins deux fois dans le texte, pour éviter les hors-sujet
@@ -98,6 +101,7 @@ export function classer(article) {
     const n = mots.reduce((s, mot) => s + texte.split(mot).length - 1, 0);
     if (n >= 2) return axe;
   }
+  if (source.cyber || MOTS_CYBER.some((m) => titre.includes(m))) return "Actu cyber";
   return null;
 }
 
@@ -121,9 +125,16 @@ export function fusionner(anciens, nouveaux, maintenant = new Date()) {
     if (a.date && new Date(a.date).getTime() < limite) continue;
     parLien.set(a.lien, a);
   }
-  return [...parLien.values()]
-    .sort((a, b) => (b.date ?? "").localeCompare(a.date ?? ""))
-    .slice(0, MAX_ARTICLES);
+  const tries = [...parLien.values()].sort((a, b) => (b.date ?? "").localeCompare(a.date ?? ""));
+  // on garde un historique par langue, en gardant de la place pour le phishing
+  const garder = [];
+  for (const langue of ["fr", "en"]) {
+    const l = tries.filter((a) => a.langue === langue);
+    const phishing = l.filter((a) => a.axe !== "Actu cyber").slice(0, MAX_PAR_LANGUE / 2);
+    const actu = l.filter((a) => a.axe === "Actu cyber").slice(0, MAX_PAR_LANGUE - phishing.length);
+    garder.push(...phishing, ...actu);
+  }
+  return garder.sort((a, b) => (b.date ?? "").localeCompare(a.date ?? ""));
 }
 
 async function main() {
@@ -138,7 +149,7 @@ async function main() {
       let gardes = 0;
       for (const a of articles) {
         if (!a.titre || !/^https:\/\//.test(a.lien)) continue;
-        const axe = classer(a);
+        const axe = classer(a, source);
         if (!axe) continue;
         gardes++;
         nouveaux.push({ titre: a.titre, lien: a.lien, source: source.nom, langue: source.langue, date: a.date, axe, extrait: a.resume.length >= 60 ? couper(a.resume, 220) : "" });
