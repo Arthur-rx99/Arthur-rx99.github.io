@@ -1,5 +1,5 @@
 {
-  "miseAJour": "2026-12-10T00:49:33.966Z",
+  "miseAJour": "2026-12-10T20:41:51.696Z",
   "sources": [
     "CERT-FR",
     "Cybermalveillance.gouv.fr",
@@ -65,7 +65,7 @@
       "url": "https://www.malwarebytes.com/blog/feed/index.xml",
       "ok": true,
       "lus": 20,
-      "gardes": 4
+      "gardes": 5
     },
     {
       "source": "KnowBe4",
@@ -77,31 +77,256 @@
   ],
   "articles": [
     {
-      "titre": "HashiCorp confirms Terraform cloud breach, suspends services",
-      "lien": "https://www.bleepingcomputer.com/news/security/hashicorp-confirms-terraform-cloud-breach-suspends-services/",
+      "titre": "Microsoft releases emergency patch for new IIS zero-day exploited in attacks",
+      "lien": "https://www.bleepingcomputer.com/news/security/microsoft-releases-emergency-patch-for-new-iis-zero-day-exploited-in-attacks/",
       "source": "BleepingComputer",
       "langue": "en",
-      "date": "2026-12-09T23:05:10.000Z",
+      "date": "2026-12-10T20:18:19.000Z",
       "axe": "Actu cyber",
-      "extrait": "IBM subsidiary HashiCorp has suspended its HCP Terraform cloud services after discovering that attackers gained unauthorized access to the environment, as the company continues to investigate a security breach disclosed…"
+      "extrait": "Microsoft has released emergency out-of-band security updates to patch a new critical Internet Information Services (IIS) vulnerability that attackers exploited in zero-day attacks. [...]"
     },
     {
-      "titre": "Bare metal host Latitude.sh breach led to customer server hacks",
-      "lien": "https://www.bleepingcomputer.com/news/security/bare-metal-host-latitudesh-breach-led-to-customer-server-hacks/",
+      "titre": "ShinyHunters FBI breach exposed sensitive data of at least 100,000 people",
+      "lien": "https://www.bleepingcomputer.com/news/security/shinyhunters-fbi-breach-exposed-sensitive-data-of-at-least-100-000-people/",
       "source": "BleepingComputer",
       "langue": "en",
-      "date": "2026-12-09T20:57:15.000Z",
+      "date": "2026-12-10T19:39:59.000Z",
       "axe": "Actu cyber",
-      "extrait": "Cloud infrastructure provider Latitude.sh was hit by a cyberattack that caused service disruption to the management platform and virtual machines. [...]"
+      "extrait": "The FBI informed Congress that the personal information of at least 100,000 people was compromised in a September cyberattack by the ShinyHunters extortion gang, warning that the total number of affected individuals will…"
     },
     {
-      "titre": "ClickFix attacks install OpenCode AI agent to steal victim’s data",
-      "lien": "https://www.bleepingcomputer.com/news/security/clickfix-attacks-install-opencode-ai-agent-to-steal-victims-data/",
+      "titre": "Cyberattacks hit unemployment systems in at least 17 US states",
+      "lien": "https://www.malwarebytes.com/blog/news/2026/12/cyberattacks-hit-unemployment-systems-in-at-least-17-us-states",
+      "source": "Malwarebytes",
+      "langue": "en",
+      "date": "2026-12-10T19:17:17.000Z",
+      "axe": "Actu cyber",
+      "extrait": "States reported a spike in claims filed in the names of people who had died, along with unusual changes to claimants’ bank details."
+    },
+    {
+      "titre": "Critical Fortinet Flaw Allowing Unauthenticated Code Execution Under Active Exploitation",
+      "lien": "https://thehackernews.com/2026/12/critical-fortinet-flaw-allowing.html",
+      "source": "The Hacker News",
+      "langue": "en",
+      "date": "2026-12-10T18:44:25.000Z",
+      "axe": "Actu cyber",
+      "extrait": "A critical vulnerability impacting Fortinet FortiManager and FortiAnalyzer has come under active exploitation in the wild, the company has disclosed. Tracked as CVE-2026-147577 (CVSS score: 9.6), the flaw refers to a…"
+    },
+    {
+      "titre": "Palo Alto Networks Warns of Exploited PAN-OS SAML Flaw That Can Disrupt Firewalls",
+      "lien": "https://thehackernews.com/2026/12/palo-alto-networks-warns-of-exploited.html",
+      "source": "The Hacker News",
+      "langue": "en",
+      "date": "2026-12-10T18:18:28.000Z",
+      "axe": "Actu cyber",
+      "extrait": "Palo Alto Networks has disclosed details of a critical security flaw in PAN-OS software that has come under active exploitation in the wild. The vulnerability, tracked as CVE-2026-0342 (CVSS score: 8.3), has been…"
+    },
+    {
+      "titre": "ThreatsDay: NVIDIA Zero-Click RCE, Linux Backdoor Returns, Antivirus-Killing Driver + 18 More Stories",
+      "lien": "https://thehackernews.com/2026/12/threatsday-nvidia-zero-click-rce-linux.html",
+      "source": "The Hacker News",
+      "langue": "en",
+      "date": "2026-12-10T18:07:02.000Z",
+      "axe": "Actu cyber",
+      "extrait": "How much of a cyber attack can happen without anything looking out of place? Quite a bit, judging by this week's stories. Even a genuine website, a routine software update, or a tool meant to stop malware can end up…"
+    },
+    {
+      "titre": "Python Library With 238 Million Monthly Downloads Has Unpatched Code Execution Flaws",
+      "lien": "https://thehackernews.com/2026/12/python-library-with-238-million-monthly.html",
+      "source": "The Hacker News",
+      "langue": "en",
+      "date": "2026-12-10T17:43:18.000Z",
+      "axe": "Actu cyber",
+      "extrait": "Unpatched flaws in orjson, a widely used JSON library for Python, can let attackers run their own code and change what applications read from the JSON they parse, the security firm Trail of Bits and OpenAI said today…"
+    },
+    {
+      "titre": "Threat hunting with Wazuh: Finding threats that evade detection",
+      "lien": "https://www.bleepingcomputer.com/news/security/threat-hunting-with-wazuh-finding-threats-that-evade-detection/",
       "source": "BleepingComputer",
       "langue": "en",
-      "date": "2026-12-09T20:11:08.000Z",
+      "date": "2026-12-10T17:28:06.000Z",
       "axe": "Actu cyber",
-      "extrait": "A ClickFix campaign targeting cryptocurrency users abuses the legitimate OpenCode app to deliver malicious instructions to AI agents through scripts installed on compromised Windows systems. [...]"
+      "extrait": "Attackers increasingly use stolen credentials, legitimate system tools, and cloud services to evade automated security detection. Wazuh explains how proactive threat hunting can uncover compromised AWS access keys…"
+    },
+    {
+      "titre": "Fortinet warns of critical FortiManager flaw exploited in attacks",
+      "lien": "https://www.bleepingcomputer.com/news/security/fortinet-warns-of-critical-fortimanager-flaw-exploited-in-attacks/",
+      "source": "BleepingComputer",
+      "langue": "en",
+      "date": "2026-12-10T17:14:11.000Z",
+      "axe": "Actu cyber",
+      "extrait": "Fortinet is warning customers that hackers are exploiting a critical authentication bypass vulnerability (CVE-2026-147577) in FortiManager and FortiAnalyzer. [...]"
+    },
+    {
+      "titre": "Two New Linux TCP/IP Bugs Give a Low-Privilege Account Root Without a User Namespace",
+      "lien": "https://thehackernews.com/2026/12/two-new-linux-tcpip-bugs-give-low.html",
+      "source": "The Hacker News",
+      "langue": "en",
+      "date": "2026-12-10T16:23:21.000Z",
+      "axe": "Actu cyber",
+      "extrait": "Two flaws in the Linux kernel's TCP/IP code can let an ordinary local user gain root on an unpatched machine, security researcher Hyunwoo Kim reported yesterday. His exploits did not need a user namespace, a kernel…"
+    },
+    {
+      "titre": "Cyberattaques contre le fisc : la CNIL dénonce les faiblesses de Bercy",
+      "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/cyberattaques-contre-le-fisc-la-cnil-denonce-les-faiblesses-de-bercy",
+      "source": "Le Monde Informatique",
+      "langue": "fr",
+      "date": "2026-12-10T15:18:32.000Z",
+      "axe": "Actu cyber",
+      "extrait": "L’autorité de protection des données met en demeure le ministère de l’Action et des Comptes publics après deux cyberattaques ayant exposé les informations de plus d'un million de personnes."
+    },
+    {
+      "titre": "Nestlé confirms cyberattack impacting customer, partner data",
+      "lien": "https://www.bleepingcomputer.com/news/security/nestl-confirms-cyberattack-impacting-customer-partner-data/",
+      "source": "BleepingComputer",
+      "langue": "en",
+      "date": "2026-12-10T14:04:41.000Z",
+      "axe": "Actu cyber",
+      "extrait": "Nestlé has confirmed that attackers breached its systems and accessed information belonging to employees, consumers, and business partners. [...]"
+    },
+    {
+      "titre": "Critical ASP.NET NemesIIS Flaw Under Mass Exploitation, Impacting Over 2,200 Hosts",
+      "lien": "https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-under.html",
+      "source": "The Hacker News",
+      "langue": "en",
+      "date": "2026-12-10T14:00:57.000Z",
+      "axe": "Actu cyber",
+      "extrait": "A newly patched critical ASP.NET vulnerability codenamed NemesIIS is proving to be quite the cyber nemesis as it comes under widespread exploitation following public disclosure. The vulnerability, tracked as…"
+    },
+    {
+      "titre": "Malwarebytes earns PCMag Editors’ Choice, five Readers’ Choice wins, and a perfect AV-TEST score",
+      "lien": "https://www.malwarebytes.com/blog/product/2026/12/malwarebytes-earns-pcmag-editors-choice-five-readers-choice-wins-and-a-perfect-av-test-score",
+      "source": "Malwarebytes",
+      "langue": "en",
+      "date": "2026-12-10T14:00:00.000Z",
+      "axe": "Actu cyber",
+      "extrait": "PCMag readers picked Malwarebytes as their favorite PC security suite for the second year running. See what else stood out in the latest reviews and tests."
+    },
+    {
+      "titre": "New Mac malware hides your browser from you while hackers use it",
+      "lien": "https://www.malwarebytes.com/blog/threat-intel/2026/12/new-mac-malware-hides-your-browser-from-you-while-hackers-use-it",
+      "source": "Malwarebytes",
+      "langue": "en",
+      "date": "2026-12-10T13:00:54.000Z",
+      "axe": "Actu cyber",
+      "extrait": "Disguised as a TradingView installer, LawfulRAT can hijack signed-in accounts and redirect crypto payments."
+    },
+    {
+      "titre": "ChatGPT web and Codex are experiencing outages, OpenAI is rolling out a fix",
+      "lien": "https://www.bleepingcomputer.com/news/artificial-intelligence/chatgpt-web-and-codex-are-experiencing-outages-openai-is-rolling-out-a-fix/",
+      "source": "BleepingComputer",
+      "langue": "en",
+      "date": "2026-12-10T12:15:11.000Z",
+      "axe": "Actu cyber",
+      "extrait": "ChatGPT is experiencing elevated errors on the web, with users reporting difficulties loading conversations, accessing Projects, GPTs, and other features. OpenAI has also confirmed problems affecting Codex Web. [...]"
+    },
+    {
+      "titre": "The Hacker's Toolkit Is Already on Your Endpoints — This Webinar Shows How to Spot It",
+      "lien": "https://thehackernews.com/2026/12/the-hackers-toolkit-is-already-on-your.html",
+      "source": "The Hacker News",
+      "langue": "en",
+      "date": "2026-12-10T11:19:29.000Z",
+      "axe": "Actu cyber",
+      "extrait": "Your security team sees PowerShell running on an endpoint. It's a legitimate Windows utility, used every day by IT administrators. But this time, it could be an attacker. How would your team tell the difference? In…"
+    },
+    {
+      "titre": "Microsoft fixes printing issues triggered by security updates",
+      "lien": "https://www.bleepingcomputer.com/news/microsoft/microsoft-fixes-printing-issues-caused-by-november-windows-security-updates/",
+      "source": "BleepingComputer",
+      "langue": "en",
+      "date": "2026-12-10T10:52:26.000Z",
+      "axe": "Actu cyber",
+      "extrait": "Microsoft has fixed a known issue that breaks printing for documents with complex formatting after installing the November 2026 Windows security updates. [...]"
+    },
+    {
+      "titre": "Hackers Turn OpenCode AI Coding Agent Into an Attack Tool Using Fake CAPTCHAs",
+      "lien": "https://thehackernews.com/2026/12/hackers-turn-opencode-ai-coding-agent.html",
+      "source": "The Hacker News",
+      "langue": "en",
+      "date": "2026-12-10T10:45:54.000Z",
+      "axe": "Actu cyber",
+      "extrait": "Microsoft haș disclosed details of a ClickFix campaign targeting cryptocurrency users to install a malicious browser extension and abuse a legitimate artificial intelligence (AI) coding agent. \"The campaign uses a fake…"
+    },
+    {
+      "titre": "Cisco warns of new Secure Email Gateway zero-day exploited in attacks",
+      "lien": "https://www.bleepingcomputer.com/news/security/cisco-warns-of-new-secure-email-gateway-zero-day-exploited-in-attacks/",
+      "source": "BleepingComputer",
+      "langue": "en",
+      "date": "2026-12-10T09:44:22.000Z",
+      "axe": "Actu cyber",
+      "extrait": "Cisco warned customers to patch an actively exploited AsyncOS zero-day flaw that lets attackers gain root-level command execution on Secure Email Gateways. [...]"
+    },
+    {
+      "titre": "Microsoft confirms Bluetooth issues after December Windows updates",
+      "lien": "https://www.bleepingcomputer.com/news/microsoft/microsoft-confirms-bluetooth-calling-issues-after-december-updates/",
+      "source": "BleepingComputer",
+      "langue": "en",
+      "date": "2026-12-10T08:40:20.000Z",
+      "axe": "Actu cyber",
+      "extrait": "Microsoft has confirmed that this month's Windows 11 KB5135566 security update is causing Bluetooth issues that prevent users from making calls using hands-free devices. [...]"
+    },
+    {
+      "titre": "Texas, Maryland confirm cyber incidents as unemployment sites go dark",
+      "lien": "https://www.bleepingcomputer.com/news/security/texas-maryland-confirm-cyber-incidents-as-unemployment-sites-go-dark/",
+      "source": "BleepingComputer",
+      "langue": "en",
+      "date": "2026-12-10T08:01:11.000Z",
+      "axe": "Actu cyber",
+      "extrait": "The Texas Workforce Commission (TWC) has confirmed a cyber incident behind its days-long unemployment portal outage, following reports of hijacked claimant accounts. The U.S. Labor Department has opened a criminal probe…"
+    },
+    {
+      "titre": "Critical NemesIIS Microsoft flaw now widely exploited in attacks",
+      "lien": "https://www.bleepingcomputer.com/news/security/critical-nemesiis-microsoft-flaw-now-widely-exploited-in-attacks/",
+      "source": "BleepingComputer",
+      "langue": "en",
+      "date": "2026-12-10T07:35:31.000Z",
+      "axe": "Actu cyber",
+      "extrait": "Threat actors have begun exploiting a critical ASP.NET vulnerability (dubbed NemesIIS) in widespread attacks hours after Microsoft released security patches on Tuesday. [...]"
+    },
+    {
+      "titre": "Apache Patches Critical HTTP/2 Flaw That Could Allow RCE on Servers Using Reverse DNS Lookups",
+      "lien": "https://thehackernews.com/2026/12/apache-patches-critical-http2-flaw-that.html",
+      "source": "The Hacker News",
+      "langue": "en",
+      "date": "2026-12-10T07:27:01.000Z",
+      "axe": "Actu cyber",
+      "extrait": "A critical flaw in Apache HTTP Server's HTTP/2 module allows a remote attacker to corrupt the server's memory, crash one of its child processes, and potentially lead to remote code execution. Only servers that have…"
+    },
+    {
+      "titre": "Cyberattaques : le modèle ouvert Kimi K3.1 Pro rivalise avec Claude Mythos 5",
+      "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/cyberattaques-le-modele-ouvert-kimi-k3-1-pro-rivalise-avec-claude-mythos-5",
+      "source": "Le Monde Informatique",
+      "langue": "fr",
+      "date": "2026-12-10T06:42:44.000Z",
+      "axe": "Actu cyber",
+      "extrait": "Le modèle d'intelligence artificielle Kimi K3.1 Pro, développé par le chinois Moonshot AI, affiche des capacités offensives comparables à celles de Claude Mythos 5 d'Anthropic dans plusieurs simulations de cyberattaques…"
+    },
+    {
+      "titre": "Attackers Target Ivanti ITSM Just One Day After Patch Released for CVSS 10.0 RCE Flaw",
+      "lien": "https://thehackernews.com/2026/12/attackers-target-ivanti-itsm-just-one.html",
+      "source": "The Hacker News",
+      "langue": "en",
+      "date": "2026-12-10T06:41:22.000Z",
+      "axe": "Actu cyber",
+      "extrait": "Threat actors have been observed attempting to break into Ivanti IT Service Management (ITSM) and execute arbitrary code, according to telemetry data from Previdian. The threat intelligence firm said it observed an…"
+    },
+    {
+      "titre": "F5 Warns of Two Actively Exploited Flaws, Including Critical BIG-IP RCE Vulnerability",
+      "lien": "https://thehackernews.com/2026/12/f5-warns-of-two-actively-exploited.html",
+      "source": "The Hacker News",
+      "langue": "en",
+      "date": "2026-12-10T06:25:53.000Z",
+      "axe": "Actu cyber",
+      "extrait": "Two security vulnerabilities impacting F5 BIG-IP Access Policy Manager (APM), AI Guardrails, and AI Red Team have come under active exploitation, F5 said Wednesday. The first of the two flaws is CVE-2026-144435 (CVSS v3…"
+    },
+    {
+      "titre": "Hackers Exploit Cisco Secure Email Gateway Flaw That Can Grant Full Root Access",
+      "lien": "https://thehackernews.com/2026/12/hackers-exploit-cisco-secure-email.html",
+      "source": "The Hacker News",
+      "langue": "en",
+      "date": "2026-12-10T06:20:08.000Z",
+      "axe": "Actu cyber",
+      "extrait": "Cisco has released security updates for a Critical-severity security flaw impacting Secure Email Gateway that has come under active exploitation in the wild. The vulnerability, tracked as CVE-2026-131530 (CVSS score…"
     },
     {
       "titre": "Microsoft .NET : l'Anssi alerte sur une faille critique déjà exploitée",
@@ -111,213 +336,6 @@
       "date": "2026-12-09T17:38:45.000Z",
       "axe": "Actu cyber",
       "extrait": "Baptisée NemesIIS, une vulnérabilité critique dans Microsoft .NET Framework permet l'exécution de code à distance sans authentification sur les serveurs Windows exécutant ASP.NET. L'Anssi indique avoir constaté des…"
-    },
-    {
-      "titre": "Russia-Linked Caspian Raven Hackers Target 36 Entities in Cyber Espionage Campaign",
-      "lien": "https://thehackernews.com/2026/12/russia-linked-caspian-raven-hackers.html",
-      "source": "The Hacker News",
-      "langue": "en",
-      "date": "2026-12-09T17:28:54.000Z",
-      "axe": "Actu cyber",
-      "extrait": "Cybersecurity researchers have disclosed details of a cyber espionage campaign targeting energy, defense, government, and aviation organizations across Central Asia and the Caucasus. The activity, tracked by Check Point…"
-    },
-    {
-      "titre": "Chrome update fixes six critical vulnerabilities",
-      "lien": "https://www.malwarebytes.com/blog/bugs/2026/12/chrome-update-fixes-six-critical-vulnerabilities",
-      "source": "Malwarebytes",
-      "langue": "en",
-      "date": "2026-12-09T16:33:04.000Z",
-      "axe": "Actu cyber",
-      "extrait": "Google’s December 8 Chrome update includes 273 security fixes. Google rates six of the flaws critical."
-    },
-    {
-      "titre": "Windows IIS2Bleed flaw lets hackers steal ASP.NET keys, gain RCE",
-      "lien": "https://www.bleepingcomputer.com/news/security/windows-iis2bleed-flaw-lets-hackers-steal-aspnet-keys-gain-rce/",
-      "source": "BleepingComputer",
-      "langue": "en",
-      "date": "2026-12-09T15:52:58.000Z",
-      "axe": "Actu cyber",
-      "extrait": "A new vulnerability dubbed IIS2Bleed (CVE-2026-145705) in Microsoft Windows allows unauthenticated remote attackers to read server memory and steal sensitive data, potentially leading to remote code execution (RCE) under…"
-    },
-    {
-      "titre": "What Social Engineering Attacks in 2026 Taught Us About Identity Security",
-      "lien": "https://www.bleepingcomputer.com/news/security/what-social-engineering-attacks-in-2026-taught-us-about-identity-security/",
-      "source": "BleepingComputer",
-      "langue": "en",
-      "date": "2026-12-09T15:01:11.000Z",
-      "axe": "Actu cyber",
-      "extrait": "Social engineering attacks in 2026 exposed weaknesses in employee identity verification, from IT support impersonation to fraudulent recruitment. Specops Software examines lessons from these attacks and how organizations…"
-    },
-    {
-      "titre": "26-Year-Old glibc Flaw Could Let Local Attackers Escalate Privileges on Ubuntu and Debian",
-      "lien": "https://thehackernews.com/2026/12/26-year-old-glibc-flaw-could-let-local.html",
-      "source": "The Hacker News",
-      "langue": "en",
-      "date": "2026-12-09T14:54:01.000Z",
-      "axe": "Actu cyber",
-      "extrait": "A flaw in the GNU C Library (glibc) that has existed since November 2000 could allow a local attacker to gain elevated privileges through setuid programs, the library's maintainers disclosed yesterday. glibc ships with…"
-    },
-    {
-      "titre": "New TURNTAG Malware Alters Alarm and Safety Settings on Internet-Exposed Rockwell PLCs",
-      "lien": "https://thehackernews.com/2026/12/new-turntag-malware-alters-alarm-and.html",
-      "source": "The Hacker News",
-      "langue": "en",
-      "date": "2026-12-09T14:27:04.000Z",
-      "axe": "Actu cyber",
-      "extrait": "Cybersecurity researchers have disclosed details of the tenth Industrial Control Systems (ICS)-focused malware that has been used to target internet-exposed Rockwell Automation programmable logic controllers (PLCs) at…"
-    },
-    {
-      "titre": "Researchers Chain Four gVisor Flaws to Escape Container Sandbox and Gain Host Root",
-      "lien": "https://thehackernews.com/2026/12/researchers-chain-four-gvisor-flaws-to.html",
-      "source": "The Hacker News",
-      "langue": "en",
-      "date": "2026-12-09T12:40:00.000Z",
-      "axe": "Actu cyber",
-      "extrait": "Four vulnerabilities in gVisor, the open-source sandbox created by Google to run untrusted code, let a malicious container image break out and run code as root on the host machine, researchers at the vulnerability…"
-    },
-    {
-      "titre": "Microsoft resolves SQL Server issues caused by Windows updates",
-      "lien": "https://www.bleepingcomputer.com/news/microsoft/microsoft-resolves-sql-server-issues-caused-by-windows-updates/",
-      "source": "BleepingComputer",
-      "langue": "en",
-      "date": "2026-12-09T11:56:28.000Z",
-      "axe": "Actu cyber",
-      "extrait": "Microsoft has fixed a known issue that triggers SQL Server performance and stability problems after installing Windows updates released since the October 2026 Patch Tuesday. [...]"
-    },
-    {
-      "titre": "The Top 5 Predictions for AI Penetration Testing in 2027",
-      "lien": "https://thehackernews.com/2026/12/the-top-5-predictions-for-ai.html",
-      "source": "The Hacker News",
-      "langue": "en",
-      "date": "2026-12-09T11:30:00.000Z",
-      "axe": "Actu cyber",
-      "extrait": "For most of the past decade, enterprises could treat penetration testing as an annual checkpoint because their infrastructure changed slowly enough for a once-a-year snapshot to stay roughly accurate. That is no longer…"
-    },
-    {
-      "titre": "Critical ASP.NET NemesIIS Flaw Draws Exploitation Attempts Just Hours After Disclosure",
-      "lien": "https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-draws.html",
-      "source": "The Hacker News",
-      "langue": "en",
-      "date": "2026-12-09T11:26:24.000Z",
-      "axe": "Actu cyber",
-      "extrait": "A newly patched critical security flaw impacting classic ASP.NET is already witnessing active exploitation efforts in the wild, less than 24 hours of public disclosure. The vulnerability in question is CVE-2026-142748…"
-    },
-    {
-      "titre": "Hackers Poison WordPress Plugin Notification Feeds to Plant Hidden Admin Accounts",
-      "lien": "https://thehackernews.com/2026/12/hackers-poison-wordpress-plugin.html",
-      "source": "The Hacker News",
-      "langue": "en",
-      "date": "2026-12-09T11:07:42.000Z",
-      "axe": "Actu cyber",
-      "extrait": "Cybersecurity researchers have disclosed details of a software supply chain attack targeting the ExtendThemes ecosystem by poisoning the notification feeds associated with eight WordPress plugins to run malicious…"
-    },
-    {
-      "titre": "Emperador ransomware uses new SystemKiller tool to disable security",
-      "lien": "https://www.bleepingcomputer.com/news/security/emperador-ransomware-uses-new-systemkiller-tool-to-disable-security/",
-      "source": "BleepingComputer",
-      "langue": "en",
-      "date": "2026-12-09T11:00:00.000Z",
-      "axe": "Actu cyber",
-      "extrait": "A relatively new ransomware group called Emperador is using a Microsoft-signed, custom tool called SystemKiller that can disable security products from 30 vendors before encrypting files. [...]"
-    },
-    {
-      "titre": "Ivanti warns of max-severity ITSM remote code execution flaw",
-      "lien": "https://www.bleepingcomputer.com/news/security/ivanti-warns-of-max-severity-itsm-remote-code-execution-flaw/",
-      "source": "BleepingComputer",
-      "langue": "en",
-      "date": "2026-12-09T10:50:25.000Z",
-      "axe": "Actu cyber",
-      "extrait": "​Ivanti has patched a maximum-severity flaw in its IT Service Management (ITSM) platforms that can be exploited to gain remote code execution on unpatched systems. [...]"
-    },
-    {
-      "titre": "Microsoft fixes boot issues caused by recent Windows updates",
-      "lien": "https://www.bleepingcomputer.com/news/microsoft/microsoft-fixes-boot-issues-caused-by-recent-windows-updates/",
-      "source": "BleepingComputer",
-      "langue": "en",
-      "date": "2026-12-09T09:44:22.000Z",
-      "axe": "Actu cyber",
-      "extrait": "Microsoft has resolved a known issue that caused boot problems on systems with outdated PxHlpa64.sys drivers after installing Windows 11 updates released since October 2026. [...]"
-    },
-    {
-      "titre": "NemesIIS flaw exposes Microsoft IIS servers to zero-click attacks",
-      "lien": "https://www.bleepingcomputer.com/news/security/nemesiis-flaw-exposes-microsoft-iis-servers-to-zero-click-attacks/",
-      "source": "BleepingComputer",
-      "langue": "en",
-      "date": "2026-12-09T09:00:37.000Z",
-      "axe": "Actu cyber",
-      "extrait": "A critical vulnerability dubbed NemesIIS (CVE-2026-142748) in Microsoft's Internet Information Services (IIS) web server and ASP.NET can be exploited with a single unauthenticated HTTP request to breach corporate…"
-    },
-    {
-      "titre": "SAP patches max severity flaws in Commerce Cloud, API Gateway",
-      "lien": "https://www.bleepingcomputer.com/news/security/sap-patches-max-severity-flaws-in-commerce-cloud-api-gateway/",
-      "source": "BleepingComputer",
-      "langue": "en",
-      "date": "2026-12-09T08:25:38.000Z",
-      "axe": "Actu cyber",
-      "extrait": "SAP released its December security updates with patches for 24 vulnerabilities, including two maximum-severity issues affecting its Commerce Cloud software and Kyma API Gateway. [...]"
-    },
-    {
-      "titre": "IIS2Bleed: Researchers Turn 7.5-Rated Windows Flaw Into Unauthenticated RCE on IIS Servers",
-      "lien": "https://thehackernews.com/2026/12/iis2bleed-researchers-turn-75-rated.html",
-      "source": "The Hacker News",
-      "langue": "en",
-      "date": "2026-12-09T07:04:21.000Z",
-      "axe": "Actu cyber",
-      "extrait": "A flaw in HTTP.sys, the Windows driver that answers web requests for IIS, can leak a server's memory to anyone who can reach it over the network. Researchers at the security companies HWG Sababa and Equixly demonstrated…"
-    },
-    {
-      "titre": "Microsoft Patches Critical ASP.NET Flaw (9.8) Enabling Unauthenticated RCE via One HTTP Request",
-      "lien": "https://thehackernews.com/2026/12/critical-microsoft-aspnet-flaw-enables.html",
-      "source": "The Hacker News",
-      "langue": "en",
-      "date": "2026-12-09T06:42:54.000Z",
-      "axe": "Actu cyber",
-      "extrait": "A critical vulnerability in classic ASP.NET, the web framework that runs on the .NET Framework, allows attackers to run code without logging in on unpatched Internet Information Services (IIS) servers that have ASP.NET…"
-    },
-    {
-      "titre": "Microsoft Patches Record 1,329 Security Flaws as Hackers Actively Exploit Two of Them",
-      "lien": "https://thehackernews.com/2026/12/microsoft-patches-record-1329-security.html",
-      "source": "The Hacker News",
-      "langue": "en",
-      "date": "2026-12-09T06:22:36.000Z",
-      "axe": "Actu cyber",
-      "extrait": "Microsoft closed out 2026 with fixes for a record 1,329 security flaws in its products, including two vulnerabilities that have been flagged as publicly known at the time of the release. Of these vulnerabilities, 811…"
-    },
-    {
-      "titre": "Ivanti, SAP, and WatchGuard Patch Critical Flaws, Including Three CVSS 10.0 Bugs Requiring No Login",
-      "lien": "https://thehackernews.com/2026/12/ivanti-sap-and-watchguard-patch.html",
-      "source": "The Hacker News",
-      "langue": "en",
-      "date": "2026-12-09T06:22:09.000Z",
-      "axe": "Actu cyber",
-      "extrait": "Ivanti, SAP, and WatchGuard released patches yesterday for critical flaws in their enterprise software and firewalls, including three rated a maximum 10.0 on the CVSS scale that need no login to exploit. The most severe…"
-    },
-    {
-      "titre": "Anthropic Bans Use of Claude AI to Develop New Attacks on Widely Used Cryptography",
-      "lien": "https://thehackernews.com/2026/12/anthropic-bans-use-of-claude-ai-to.html",
-      "source": "The Hacker News",
-      "langue": "en",
-      "date": "2026-12-09T04:52:38.000Z",
-      "axe": "Actu cyber",
-      "extrait": "Anthropic on Tuesday announced new safeguards and updated its usage policy to bar its Claude artificial intelligence (AI) models from being used to develop new methods that could be used to break cryptography. \"Starting…"
-    },
-    {
-      "titre": "Anthropic blocks AI-assisted cryptanalysis amid fears of ECC weakness",
-      "lien": "https://www.bleepingcomputer.com/news/security/anthropic-blocks-ai-assisted-cryptanalysis-amid-fears-of-ecc-weakness/",
-      "source": "BleepingComputer",
-      "langue": "en",
-      "date": "2026-12-08T22:56:57.000Z",
-      "axe": "Actu cyber",
-      "extrait": "Anthropic has introduced new safeguards and updated its usage policy to prevent its Claude AI models from developing new methods to break widely used cryptography, amid growing concerns over a reported weakness in…"
-    },
-    {
-      "titre": "AI-assisted hackers stole auth secrets in Apereo CAS attacks",
-      "lien": "https://www.bleepingcomputer.com/news/security/ai-assisted-hackers-stole-auth-secrets-in-apereo-cas-attacks/",
-      "source": "BleepingComputer",
-      "langue": "en",
-      "date": "2026-12-08T22:26:09.000Z",
-      "axe": "Actu cyber",
-      "extrait": "A threat actor using an LLM-assisted attack framework compromised three organizations running Apereo Central Authentication Service (CAS), an open-source single sign-on (SSO) solution. [...]"
     },
     {
       "titre": "Cybercriminals Weaponize NVIDIA Headlines for Phishing Campaign",
@@ -588,24 +606,6 @@
       "date": "2026-11-30T08:00:00.000Z",
       "axe": "Actu cyber",
       "extrait": "Les États membres de l’Union européenne auraient renoncé à désigner des pays tiers présentant un risque pour la cybersécurité dans le cadre de la révision du Cybersecurity Act. Les équipementiers chinois, dont Huawei…"
-    },
-    {
-      "titre": "Artex : 8 choses à savoir sur l'IA agentique qui accélère les cyberattaques",
-      "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/artex-8-choses-a-savoir-sur-l-ia-agentique-qui-accelere-les-cyberattaques",
-      "source": "Le Monde Informatique",
-      "langue": "fr",
-      "date": "2026-11-30T07:30:00.000Z",
-      "axe": "Actu cyber",
-      "extrait": "Moins de trois heures pour obtenir des privilèges élevés, jusqu'à 1 500 dollars de frais d'IA pour certaines campagnes : le framework open source Artex accélère les opérations offensives. Initialement conçu pour les…"
-    },
-    {
-      "titre": "Bulletin d'actualité CERTFR-2026-ACT-050 (30 novembre 2026)",
-      "lien": "https://www.cert.cyber.gouv.fr/actualite/CERTFR-2026-ACT-050/",
-      "source": "CERT-FR",
-      "langue": "fr",
-      "date": "2026-11-30T00:00:00.000Z",
-      "axe": "Actu cyber",
-      "extrait": "Ce bulletin d'actualité du CERT-FR revient sur les vulnérabilités significatives de la semaine passée pour souligner leurs criticités. Il ne remplace pas l'analyse de l'ensemble des avis et alertes publiés par le CERT-FR…"
     },
     {
       "titre": "Hameçonnage aux faux votes pour des concours sur WhatsApp",
