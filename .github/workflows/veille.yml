@@ -1,0 +1,56 @@
+# Veille automatique sur le phishing : chaque matin, lit les flux RSS,
+# met à jour data/veille.json et relance la publication du site si besoin.
+name: Veille phishing
+
+on:
+  schedule:
+    - cron: "0 5 * * *"   # tous les jours à 6 h (heure de Paris en hiver)
+  workflow_dispatch:       # bouton « Run workflow » pour lancer à la main
+  push:                    # TEMPORAIRE : premier lancement sur la branche de test
+    branches: [claude/project-thread-jbjefz]
+    paths: [scripts/veille.mjs, .github/workflows/veille.yml]
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: veille
+  cancel-in-progress: false
+
+jobs:
+  veille:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Lire les flux et mettre à jour data/veille.json
+        run: node scripts/veille.mjs
+
+      - name: Enregistrer s'il y a du nouveau
+        id: commit
+        run: |
+          if git diff --quiet -- data/veille.json; then
+            echo "Aucun nouvel article."
+            echo "change=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "veille-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/veille.json
+          git commit -m "Veille : nouveaux articles sur le phishing"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+          echo "change=true" >> "$GITHUB_OUTPUT"
+
+      # un push fait avec GITHUB_TOKEN peut ne pas relancer GitHub Pages : on le demande
+      - name: Relancer la publication du site
+        if: steps.commit.outputs.change == 'true' && github.ref_name == 'main'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds"
