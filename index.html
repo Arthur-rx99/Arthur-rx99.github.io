@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Content-Security-Policy"
-    content="default-src 'self'; script-src 'self' https://web3forms.com https://hcaptcha.com https://*.hcaptcha.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://hcaptcha.com https://*.hcaptcha.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src https://api.web3forms.com https://hcaptcha.com https://*.hcaptcha.com; frame-src https://hcaptcha.com https://*.hcaptcha.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+    content="default-src 'self'; script-src 'self' https://web3forms.com https://hcaptcha.com https://*.hcaptcha.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://hcaptcha.com https://*.hcaptcha.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.web3forms.com https://hcaptcha.com https://*.hcaptcha.com; frame-src https://hcaptcha.com https://*.hcaptcha.com; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Arthur Roux - Portfolio</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -502,6 +502,46 @@ PORT   STATE SERVICE
           </article>
         </div>
 
+        <!-- le fil automatique : data/veille.json, mis à jour chaque matin par une GitHub Action.
+             Présenté comme un radar : chaque article est une cible. Plus elle est proche du centre, plus elle est récente. -->
+        <div class="fil reveal" id="fil">
+          <div class="fil-ecran">
+            <div class="fil-tete">
+              <h3 class="fil-titre">Radar</h3>
+              <p class="fil-explication">Chaque matin, un robot scanne 9 sources de cybersécurité. Chaque point est un article&nbsp;: <strong>plus il est proche du centre, plus il est récent.</strong></p>
+            </div>
+            <div class="fil-scene">
+              <div class="radar-bloc">
+                <div class="radar" id="radar">
+                  <div class="radar-cadran" aria-hidden="true">
+                    <span class="radar-anneau a1"></span><span class="radar-anneau a2"></span><span class="radar-anneau a3"></span>
+                    <span class="radar-separation"></span>
+                    <span class="radar-balayage"></span>
+                    <span class="radar-legende l1">Aujourd'hui</span><span class="radar-legende l2">3 jours</span><span class="radar-legende l3">7 jours</span>
+                  </div>
+                  <div class="radar-cibles" id="radar-cibles" role="tablist" aria-label="Articles détectés"></div>
+                </div>
+                <p class="radar-langues" aria-hidden="true"><span>← Articles en français</span><span>Articles en anglais →</span></p>
+                <p class="fil-cles"><span class="cle-phishing">Phishing</span><span>Actu cyber</span></p>
+              </div>
+              <div class="cible" id="cible" role="tabpanel" aria-live="polite">
+                <p class="cible-compteur">Article <span id="cible-num">-</span> sur <span id="cible-total">6</span></p>
+                <p class="cible-meta" id="cible-meta">Scan en cours…</p>
+                <p class="cible-titre" id="cible-titre"></p>
+                <div class="cible-actions">
+                  <a class="cible-lien" id="cible-lien" href="#fil" target="_blank" rel="noopener noreferrer">Lire l'article<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6"/></svg></a>
+                  <div class="cible-nav">
+                    <button type="button" class="cible-btn" id="cible-prec" aria-label="Article précédent"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg></button>
+                    <button type="button" class="cible-btn" id="cible-suiv" aria-label="Article suivant"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button>
+                  </div>
+                </div>
+                <p class="cible-maj" id="fil-etat"></p>
+              </div>
+            </div>
+            <noscript><p class="fil-vide">Le radar s'affiche avec JavaScript activé.</p></noscript>
+          </div>
+        </div>
+
         <!-- contre-mesures -->
         <div class="veille-defenses reveal">
           <h3>Ce qui protège vraiment</h3>
@@ -612,6 +652,7 @@ PORT   STATE SERVICE
   <script src="script.js"></script>
   <script src="terminal.js"></script>
   <script src="theme.js"></script>
+  <script src="veille.js"></script>
 </body>
 
 </html>
