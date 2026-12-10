@@ -363,7 +363,7 @@ kbd {
 /* =========================================================
    LE RAPPORT : sections sur papier
    ========================================================= */
-.section { position: relative; padding: 136px 0; }
+.section { position: relative; padding: 72px 0; }
 .section-alt { background: var(--papier-2); }
 
 /* Titre de chapitre : numéro dans la marge, filet d'encre au-dessus */
@@ -399,7 +399,7 @@ kbd {
 }
 .chap-num::before { content: "§ "; color: var(--encre-3); }
 .subtitle {
-  margin: 0 0 72px var(--marge);
+  margin: 0 0 48px var(--marge);
   font-size: 1.12rem;
   color: var(--encre-3);
   line-height: 1.65;
@@ -1219,7 +1219,7 @@ kbd {
   .burger.open span:nth-child(2) { opacity: 0; }
   .burger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
-  .section { padding: 80px 0; }
+  .section { padding: 48px 0; }
   .hero h1 { font-size: clamp(3.6rem, 17vw, 6rem); }
   .about > .reveal { grid-template-columns: minmax(0, 1fr); }
   .about .avatar { grid-column: 1; grid-row: 2; width: min(260px, 70%); margin-bottom: 28px; }
