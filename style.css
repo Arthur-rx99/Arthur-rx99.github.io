@@ -826,6 +826,11 @@ kbd {
   .fond-portrait { right: 50%; top: 50%; height: 86%; padding: 5px; transform: translate(50%, -50%) rotate(2deg); }
   .fond-mc .medaille-maf { right: auto; left: 3%; top: auto; bottom: 3%; height: 46%; transform: rotate(-8deg); transform-origin: 50% 0; }
 }
+/* écrans moyens : le texte ne passe pas sous le portrait ni les cartes */
+@media (min-width: 821px) and (max-width: 1240px) {
+  .etape-texte { max-width: calc(var(--bord) + 52vw); }
+  .fond-carte { right: calc(var(--bord) + 150px); width: clamp(260px, 32vw, 400px); }
+}
 @media (prefers-reduced-motion: reduce) {
   .etape-actuelle .etape-chap::before { animation: none; }
 }
