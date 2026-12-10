@@ -13,7 +13,21 @@
   if (!zone) return;
   const $ = (id) => document.getElementById(id);
   const etat = $("fil-etat");
-  const ui = { num: $("cible-num"), total: $("cible-total"), meta: $("cible-meta"), titre: $("cible-titre"), lien: $("cible-lien"), prec: $("cible-prec"), suiv: $("cible-suiv") };
+  const ui = { meta: $("cible-meta"), titre: $("cible-titre"), lien: $("cible-lien"), prec: $("cible-prec"), suiv: $("cible-suiv") };
+
+  // le cas « à la une » : épinglé sur le radar, il ouvre le mail reconstitué
+  const UNE = {
+    titre: "Madison Square Garden\u00a0: une bague de champion gratuite… qui était un piège",
+    lien: "https://www.nbcnewyork.com/news/local/knicks-employees-championship-rings-phishing-test-email/6562553/",
+    source: "NBC New York",
+    langue: "en",
+    date: "2026-10-23T12:00:00Z",
+    axe: "Phishing",
+    une: true,
+  };
+  const dialogue = document.getElementById("mail-msg");
+  const boutonMail = document.getElementById("cible-mail");
+  const compteur = document.querySelector(".cible-compteur");
 
   const PAR_LANGUE = 3;
   const PHISHING_RECENT_JOURS = 30;
@@ -96,7 +110,8 @@
       c.bouton.tabIndex = j === actif ? 0 : -1;
     });
     if (depuisClavier) bouton.focus();
-    ui.num.textContent = String(actif + 1);
+    compteur.textContent = a.une ? "★ À la une" : `Article ${cibles.filter((c) => !c.a.une).indexOf(cibles[actif]) + 1} sur ${cibles.filter((c) => !c.a.une).length}`;
+    boutonMail.hidden = !a.une;
     const type = el("span", a.axe === "Actu cyber" ? "cible-type" : "cible-type cible-type-phishing", a.axe === "Actu cyber" ? "Actu cyber" : `Phishing · ${a.axe}`.replace("Phishing · Phishing", "Phishing"));
     ui.meta.replaceChildren(type, document.createTextNode(` ${a.langue === "fr" ? "en français" : "en anglais"} · ${a.source}${a.date ? ` · ${jour.format(new Date(a.date))}` : ""}`));
     ecrireTitre(a.titre);
@@ -121,25 +136,26 @@
     for (const langue of ["fr", "en"]) {
       choisir(articles, langue).forEach((a, i) => liste.push({ a, pos: placer(a, i, langue) }));
     }
+    if (liste.length) liste.unshift({ a: UNE, pos: { x: 50 + 46 * Math.cos(1.15), y: 50 - 46 * Math.sin(1.15) } });
     if (!liste.length) {
       ui.meta.textContent = "Aucune cible détectée pour l'instant.";
       return;
     }
     cibles = liste.map(({ a, pos }, i) => {
-      const bouton = el("button", a.axe === "Actu cyber" ? "blip" : "blip blip-phishing");
+      const bouton = el("button", a.une ? "blip blip-une" : a.axe === "Actu cyber" ? "blip" : "blip blip-phishing");
       bouton.type = "button";
       bouton.setAttribute("role", "tab");
       bouton.setAttribute("aria-controls", "cible");
-      bouton.setAttribute("aria-label", `Article ${i + 1} · ${a.source} · ${a.titre}`);
+      const numero = a.une ? "★" : String(i);
+      bouton.setAttribute("aria-label", `${a.une ? "À la une" : `Article ${i}`} · ${a.source} · ${a.titre}`);
       bouton.style.left = `${pos.x}%`;
       bouton.style.top = `${pos.y}%`;
       bouton.style.setProperty("--delai", `${i * 140}ms`);
-      bouton.append(el("span", "blip-num", String(i + 1)));
+      bouton.append(el("span", "blip-num", numero));
       bouton.addEventListener("click", () => choisirManuel(i));
       zone.append(bouton);
       return { a, pos, bouton };
     });
-    ui.total.textContent = String(cibles.length);
     montrer(0);
     relancer();
   }
@@ -150,6 +166,12 @@
     if (e.key === "Home") { e.preventDefault(); choisirManuel(0, true); }
     if (e.key === "End") { e.preventDefault(); choisirManuel(cibles.length - 1, true); }
   });
+  if (dialogue && boutonMail) {
+    boutonMail.addEventListener("click", () => { manuel = true; clearTimeout(minuteur); dialogue.showModal(); });
+    document.getElementById("mail-fermer").addEventListener("click", () => dialogue.close());
+    dialogue.addEventListener("click", (e) => { if (e.target === dialogue) dialogue.close(); });
+    dialogue.addEventListener("close", () => boutonMail.focus());
+  }
   ui.prec.addEventListener("click", () => choisirManuel(actif - 1));
   ui.suiv.addEventListener("click", () => choisirManuel(actif + 1));
 
