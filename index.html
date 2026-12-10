@@ -502,24 +502,43 @@ PORT   STATE SERVICE
           </article>
         </div>
 
-        <!-- le fil automatique : data/veille.json, mis à jour chaque matin par une GitHub Action -->
+        <!-- le fil automatique : data/veille.json, mis à jour chaque matin par une GitHub Action.
+             Présenté comme un radar : chaque article est une cible. Plus elle est proche du centre, plus elle est récente. -->
         <div class="fil reveal" id="fil">
           <div class="fil-ecran">
             <div class="fil-tete">
-              <h3 class="fil-titre">Le fil<span>Phishing &amp; actu cyber</span></h3>
-              <p class="fil-direct"><span class="fil-pouls" aria-hidden="true"></span><span id="fil-etat">Mis à jour chaque matin</span></p>
+              <h3 class="fil-titre">Radar<span>Phishing &amp; actu cyber, détectés chaque matin</span></h3>
+              <div class="fil-infos">
+                <p class="fil-direct"><span class="fil-pouls" aria-hidden="true"></span><span id="fil-etat">Scan quotidien</span></p>
+                <p class="fil-cles"><span class="cle-phishing">Phishing</span><span>Actu cyber</span><span class="cle-centre">Centre = plus récent</span></p>
+              </div>
             </div>
-            <div class="fil-colonnes">
-              <section class="fil-col" aria-labelledby="fil-fr">
-                <h4 class="fil-col-titre" id="fil-fr">Français <em aria-hidden="true">FR</em></h4>
-                <ol class="fil-liste" data-langue="fr" aria-live="polite"></ol>
-              </section>
-              <section class="fil-col" aria-labelledby="fil-en">
-                <h4 class="fil-col-titre" id="fil-en">English <em aria-hidden="true">EN</em></h4>
-                <ol class="fil-liste" data-langue="en" aria-live="polite"></ol>
-              </section>
+            <div class="fil-scene">
+              <div class="radar" id="radar">
+                <div class="radar-cadran" aria-hidden="true">
+                  <span class="radar-anneau a1"></span><span class="radar-anneau a2"></span><span class="radar-anneau a3"></span>
+                  <span class="radar-axe radar-axe-h"></span><span class="radar-axe radar-axe-v"></span>
+                  <span class="radar-balayage"></span>
+                  <span class="radar-legende l1">24 h</span><span class="radar-legende l2">3 j</span><span class="radar-legende l3">7 j +</span>
+                </div>
+                <span class="radar-cote radar-cote-fr" aria-hidden="true">FR</span><span class="radar-cote radar-cote-en" aria-hidden="true">EN</span>
+                <div class="radar-cibles" id="radar-cibles" role="tablist" aria-label="Articles détectés"></div>
+              </div>
+              <div class="cible" id="cible" role="tabpanel" aria-live="polite">
+                <p class="cible-compteur"><span id="cible-num">--</span> / <span id="cible-total">06</span></p>
+                <p class="cible-tags" id="cible-tags"></p>
+                <p class="cible-meta" id="cible-meta">Scan en cours…</p>
+                <p class="cible-titre" id="cible-titre"></p>
+                <div class="cible-actions">
+                  <a class="cible-lien" id="cible-lien" href="#fil" target="_blank" rel="noopener noreferrer">Lire l'article<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6"/></svg></a>
+                  <div class="cible-nav">
+                    <button type="button" class="cible-btn" id="cible-prec" aria-label="Article précédent"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg></button>
+                    <button type="button" class="cible-btn" id="cible-suiv" aria-label="Article suivant"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button>
+                  </div>
+                </div>
+              </div>
             </div>
-            <noscript><p class="fil-vide">Le fil s'affiche avec JavaScript activé.</p></noscript>
+            <noscript><p class="fil-vide">Le radar s'affiche avec JavaScript activé.</p></noscript>
           </div>
         </div>
 
