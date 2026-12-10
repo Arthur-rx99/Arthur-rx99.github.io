@@ -363,7 +363,7 @@ kbd {
 /* =========================================================
    LE RAPPORT : sections sur papier
    ========================================================= */
-.section { position: relative; padding: 112px 0; }
+.section { position: relative; padding: 136px 0; }
 .section-alt { background: var(--papier-2); }
 
 /* Titre de chapitre : numéro dans la marge, filet d'encre au-dessus */
@@ -372,8 +372,8 @@ kbd {
   display: flex;
   align-items: baseline;
   gap: 0;
-  padding-top: 22px;
-  margin-bottom: 14px;
+  padding-top: 44px;
+  margin-bottom: 24px;
   font-family: var(--sans);
   font-weight: 800;
   font-variation-settings: "wdth" 72;
@@ -399,9 +399,10 @@ kbd {
 }
 .chap-num::before { content: "§ "; color: var(--encre-3); }
 .subtitle {
-  margin: 0 0 56px var(--marge);
+  margin: 0 0 72px var(--marge);
   font-size: 1.12rem;
   color: var(--encre-3);
+  line-height: 1.65;
   max-width: 40em;
 }
 /* le filet se trace quand le chapitre arrive à l'écran */
@@ -418,7 +419,7 @@ kbd {
   gap: 0;
 }
 .about > .reveal { display: grid; grid-template-columns: var(--marge) minmax(0, 1fr) 300px; column-gap: 0; }
-.about .title { grid-column: 1 / -1; margin-bottom: 40px; }
+.about .title { grid-column: 1 / -1; margin-bottom: 48px; }
 .about > .reveal > p, .about > .reveal > .infos { grid-column: 2; max-width: 38em; margin-right: 48px; }
 .about p { margin-bottom: 16px; }
 .about strong { color: var(--encre); font-weight: 600; background: linear-gradient(transparent 62%, var(--surligneur) 62%, var(--surligneur) 92%, transparent 92%); }
@@ -459,7 +460,7 @@ kbd {
 /* =========================================================
    2. COMPÉTENCES : le terminal à onglets (garde son écran sombre)
    ========================================================= */
-#competences .title, #projets .title, #parcours .title, #loisirs .title { margin-bottom: 14px; }
+#competences .title, #projets .title, #parcours .title, #loisirs .title { margin-bottom: 24px; }
 .atouts {
   margin-left: var(--marge);
   background: var(--nuit);
@@ -924,7 +925,7 @@ kbd {
 /* Contact : sur papier comme le reste du rapport, en bas de la dernière page */
 #contact { background: var(--papier-2); padding-top: 96px; }
 .contact { display: grid; grid-template-columns: var(--marge) minmax(0, 1fr) minmax(0, 1.1fr); gap: 0; }
-.contact > .title { grid-column: 1 / -1; margin-bottom: 36px; }
+.contact > .title { grid-column: 1 / -1; margin-bottom: 48px; }
 .contact > div { grid-column: 2; margin-right: 56px; }
 .contact > div > p { color: var(--encre-2); margin-bottom: 28px; font-size: 1.1rem; max-width: 26em; }
 .contact .form { grid-column: 3; }
@@ -980,7 +981,7 @@ kbd {
    matin par une GitHub Action). L'étoile « à la une » est le cas du
    Madison Square Garden : elle ouvre le mail reconstitué et annoté.
    ========================================================= */
-#veille .title { margin-bottom: 14px; }
+#veille .title { margin-bottom: 24px; }
 .veille { --orange: #c2410c; margin-left: var(--marge); }
 
 /* le radar de la veille (veille.js lit data/veille.json)
@@ -1218,7 +1219,7 @@ kbd {
   .burger.open span:nth-child(2) { opacity: 0; }
   .burger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
-  .section { padding: 64px 0; }
+  .section { padding: 80px 0; }
   .hero h1 { font-size: clamp(3.6rem, 17vw, 6rem); }
   .about > .reveal { grid-template-columns: minmax(0, 1fr); }
   .about .avatar { grid-column: 1; grid-row: 2; width: min(260px, 70%); margin-bottom: 28px; }
