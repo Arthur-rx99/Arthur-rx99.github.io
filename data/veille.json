@@ -1,12 +1,14 @@
 {
-  "miseAJour": "2026-12-10T00:38:36.653Z",
+  "miseAJour": "2026-12-10T00:40:24.823Z",
   "sources": [
     "CERT-FR",
     "Cybermalveillance.gouv.fr",
     "ZATAZ",
     "Le Monde Informatique",
     "BleepingComputer",
-    "The Hacker News"
+    "The Hacker News",
+    "Malwarebytes",
+    "KnowBe4"
   ],
   "etat": [
     {
@@ -57,9 +59,32 @@
       "ok": true,
       "lus": 50,
       "gardes": 2
+    },
+    {
+      "source": "Malwarebytes",
+      "url": "https://www.malwarebytes.com/blog/feed/index.xml",
+      "ok": true,
+      "lus": 20,
+      "gardes": 0
+    },
+    {
+      "source": "KnowBe4",
+      "url": "https://blog.knowbe4.com/rss.xml",
+      "ok": true,
+      "lus": 10,
+      "gardes": 2
     }
   ],
   "articles": [
+    {
+      "titre": "Cybercriminals Weaponize NVIDIA Headlines for Phishing Campaign",
+      "lien": "https://blog.knowbe4.com/weaponize-nvidia-headlines-phishing-campaign",
+      "source": "KnowBe4",
+      "langue": "en",
+      "date": "2026-12-08T13:00:04.000Z",
+      "axe": "Phishing",
+      "extrait": "Cybercriminals never miss an opportunity to capitalize on a multiday developing story that dominates the news. When high-profile companies and leaders are in the spotlight, threat actors quickly pivot to take advantage…"
+    },
     {
       "titre": "Patchwork Hackers Target 123 Organizations in Espionage Campaigns Using BADNEWS Backdoor",
       "lien": "https://thehackernews.com/2026/12/patchwork-hackers-target-123.html",
@@ -77,6 +102,15 @@
       "date": "2026-12-07T07:30:00.000Z",
       "axe": "Phishing",
       "extrait": "Une campagne de phishing ciblant Microsoft 365 a conduit à 468 enregistrements frauduleux d'appareils dans Microsoft Entra ID en novembre 2026. Selon les chercheurs de Huntress, 326 identités ont été compromises au sein…"
+    },
+    {
+      "titre": "Targeted by Design: 1Password Users Hit by Impersonation Phishing Right Before the Breach Went Public",
+      "lien": "https://blog.knowbe4.com/1password-impersonation-phishing-breach-disclosure",
+      "source": "KnowBe4",
+      "langue": "en",
+      "date": "2026-12-04T13:00:00.000Z",
+      "axe": "Phishing",
+      "extrait": "Lead Analyst : Cameron Sweeney"
     },
     {
       "titre": "How Hackers Exploit MFA: Webinar Reveals Lessons From 6,000 Real-World Attacks",
