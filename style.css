@@ -1117,28 +1117,84 @@ kbd {
 .v-vol { justify-self: center; font: 500 0.7rem var(--mono); color: #fdba74; }
 .v-vol::before { content: "↓ "; }
 
-/* le fil automatique (veille.js lit data/veille.json) */
-.fil-tete { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; margin-bottom: 18px; }
-.fil-tete h3 { font-size: clamp(1.5rem, 2.6vw, 2rem); line-height: 1.08; }
-.fil-etat { display: flex; align-items: center; gap: 10px; font-size: 0.9rem; color: var(--encre-3); }
-.fil-pouls { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--vert-fonce); box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2); animation: pouls 2.4s var(--ease-out) infinite; }
-.fil-liste { list-style: none; border-top: 2px solid var(--encre); }
-.fil-item { display: grid; grid-template-columns: 170px minmax(0, 1fr) auto; gap: 6px 28px; align-items: start; padding: 20px 0; border-bottom: 1px solid var(--filet); }
-.fil-meta { display: grid; gap: 2px; }
-.fil-meta .date { font-variant-numeric: tabular-nums; }
-.fil-source { overflow-wrap: anywhere; font-weight: 700; font-size: 0.9rem; color: var(--encre); }
-.fil-lien { font-size: 1.08rem; line-height: 1.35; font-weight: 700; color: var(--encre); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; text-decoration-thickness: 2px; transition: text-decoration-color 200ms ease; }
-@media (hover: hover) { .fil-lien:hover { text-decoration-color: var(--vert-fonce); } }
-.fil-lien:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; border-radius: 2px; }
-.fil-langue { display: inline-block; padding: 0 5px; border: 1px solid var(--filet-fort); border-radius: 4px; font: 600 0.66rem/1.5 var(--mono); color: var(--encre-3); vertical-align: 0.2em; }
-.fil-extrait { margin-top: 6px; color: var(--encre-2); font-size: 0.94rem; max-width: 70ch; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.fil-axe { justify-self: end; padding: 3px 10px; border-radius: 999px; background: var(--vert-doux); color: var(--signal); font-size: 0.78rem; font-weight: 600; white-space: nowrap; }
-.fil-vide { padding: 22px 0; color: var(--encre-3); }
-.btn-plus { margin-top: 18px; padding: 9px 16px; border: 1px solid var(--filet-fort); border-radius: var(--rayon); background: transparent; color: var(--encre); font: 600 0.92rem var(--sans); cursor: pointer; transition: background-color 160ms ease, color 160ms ease, transform 120ms var(--ease-out); }
-.btn-plus:hover { background: var(--encre); color: var(--papier-3); }
-.btn-plus:active { transform: scale(0.97); }
-.btn-plus:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
-.fil-note { margin-top: 16px; font-size: 0.8rem; color: var(--encre-3); max-width: 80ch; }
+/* le fil automatique (veille.js lit data/veille.json)
+   Inspiré des listes d'Awwwards : grande typo, lignes numérotées,
+   le vert remplit la ligne au survol et la flèche se redresse. */
+.fil-ecran {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(28px, 4vw, 52px);
+  border-radius: 14px;
+  background: var(--nuit);
+  color: var(--texte);
+  box-shadow: 0 2px 0 rgba(15, 26, 21, 0.2), 0 40px 80px -40px rgba(15, 26, 21, 0.7);
+}
+.fil-tete { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 32px; padding-bottom: clamp(24px, 3vw, 40px); }
+.veille .fil-titre {
+  display: grid;
+  gap: 10px;
+  font-size: clamp(3.2rem, 8vw, 6.4rem);
+  line-height: 0.86;
+  font-weight: 800;
+  font-variation-settings: "wdth" 68;
+  letter-spacing: -0.03em;
+  color: var(--titre);
+}
+.fil-titre span { font-size: 0.95rem; line-height: 1.2; font-weight: 600; font-variation-settings: "wdth" 100; letter-spacing: 0.02em; color: var(--vert); text-transform: uppercase; }
+.fil-direct { display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px; border: 1px solid var(--bordure); border-radius: 999px; font-size: 0.86rem; color: var(--texte); }
+.fil-pouls { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--vert); box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.25); animation: pouls 2.4s var(--ease-out) infinite; }
+
+.fil-colonnes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 4vw, 56px); }
+.fil-col-titre { display: flex; align-items: baseline; justify-content: space-between; padding-bottom: 12px; border-bottom: 1px solid rgba(240, 247, 243, 0.35); font-size: 0.86rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--gris); }
+.fil-col-titre em { font: normal 700 0.75rem var(--mono); color: var(--vert); }
+.fil-liste { list-style: none; }
+.fil-liste li { border-bottom: 1px solid rgba(240, 247, 243, 0.14); }
+
+.fil-ligne {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) 40px;
+  grid-template-areas: "num txt fleche" ". tag fleche";
+  align-items: start;
+  gap: 10px 14px;
+  padding: 22px 12px;
+  margin: 0 -12px;
+  color: var(--titre);
+  transition: color 300ms var(--ease-out);
+}
+/* le remplissage vert, qui monte du bas au survol */
+.fil-ligne::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 8px;
+  background: var(--vert);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 420ms var(--ease-out);
+}
+.fil-num { grid-area: num; padding-top: 4px; font: 500 0.78rem var(--mono); color: var(--gris); transition: color 300ms var(--ease-out); }
+.fil-txt { grid-area: txt; display: grid; gap: 6px; }
+.fil-meta { font-size: 0.8rem; font-weight: 600; color: var(--gris); transition: color 300ms var(--ease-out); }
+.fil-point { margin: 0 6px; }
+.fil-titre-art { font-size: clamp(1.1rem, 1.6vw, 1.32rem); line-height: 1.22; font-weight: 700; font-variation-settings: "wdth" 88; letter-spacing: -0.01em; text-wrap: pretty; }
+.fil-tag { grid-area: tag; justify-self: start; padding: 3px 10px; border: 1px solid rgba(240, 247, 243, 0.3); border-radius: 999px; font-size: 0.74rem; font-weight: 600; color: var(--texte); transition: color 300ms var(--ease-out), border-color 300ms var(--ease-out); }
+.fil-tag-phishing { border-color: var(--vert); color: var(--vert); }
+.fil-fleche { grid-area: fleche; justify-self: end; display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid rgba(240, 247, 243, 0.3); border-radius: 50%; transition: background-color 300ms var(--ease-out), border-color 300ms var(--ease-out); }
+.fil-fleche svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transform: rotate(45deg); transition: transform 420ms var(--ease-out); }
+
+@media (hover: hover) {
+  .fil-ligne:hover { color: var(--nuit); }
+  .fil-ligne:hover::before { transform: scaleY(1); }
+  .fil-ligne:hover .fil-num, .fil-ligne:hover .fil-meta, .fil-ligne:hover .fil-tag { color: var(--nuit); }
+  .fil-ligne:hover .fil-tag { border-color: rgba(15, 26, 21, 0.45); }
+  .fil-ligne:hover .fil-fleche { background: var(--nuit); border-color: var(--nuit); color: var(--vert); }
+  .fil-ligne:hover .fil-fleche svg { transform: none; }
+}
+.fil-ligne:focus-visible { outline: 2px solid var(--vert); outline-offset: 2px; border-radius: 8px; }
+.fil-vide { padding: 22px 0; color: var(--gris); }
 
 /* les contre-mesures */
 .veille-defenses h3 { font-size: clamp(1.5rem, 2.6vw, 2rem); line-height: 1.08; margin-bottom: 24px; }
@@ -1161,15 +1217,15 @@ kbd {
   .boite-cadre { grid-template-columns: minmax(0, 1fr); }
   .boite-dossiers { display: none; }
   .veille-defenses ul { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-  .fil-item { grid-template-columns: minmax(0, 1fr) auto; }
-  .fil-meta { display: flex; gap: 10px; align-items: baseline; }
-  .fil-corps { grid-column: 1 / -1; grid-row: 2; }
-  .fil-axe { grid-row: 1; grid-column: 2; }
+  .fil-colonnes { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .fil-ligne { grid-template-columns: 28px minmax(0, 1fr) 34px; padding: 18px 8px; margin: 0 -8px; }
+  .fil-fleche { width: 34px; height: 34px; }
   .veille { gap: 64px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .article, .article-une.reveal .pin { transition: none !important; }
   .fil-pouls { animation: none; }
+  .fil-ligne, .fil-ligne::before, .fil-fleche svg { transition: none; }
 }
 
 @media (max-width: 1000px) {

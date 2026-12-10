@@ -1,22 +1,21 @@
 /* =========================================================
    LE FIL AUTOMATIQUE DE LA VEILLE
    Lit data/veille.json (écrit chaque matin par la GitHub Action
-   .github/workflows/veille.yml) et affiche les derniers articles.
+   .github/workflows/veille.yml) et affiche 3 articles en français
+   et 3 en anglais : le phishing récent d'abord, puis l'actu cyber.
    Tout passe par textContent : rien de ce qui vient des flux n'est
    interprété comme du HTML.
    ========================================================= */
 (() => {
-  const liste = document.getElementById("fil-liste");
+  const listes = document.querySelectorAll(".fil-liste[data-langue]");
   const etat = document.getElementById("fil-etat");
-  const plus = document.getElementById("fil-plus");
-  if (!liste) return;
+  if (!listes.length) return;
 
-  const PAS = 6;
-  let affiches = PAS;
-  let articles = [];
-
-  const jour = new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "short", year: "numeric" });
+  const PAR_LANGUE = 3;
+  const PHISHING_RECENT_JOURS = 30;
+  const jour = new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long" });
   const jourCourt = new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "short" });
+  const SVG = "http://www.w3.org/2000/svg";
 
   function el(tag, classe, texte) {
     const n = document.createElement(tag);
@@ -25,62 +24,61 @@
     return n;
   }
 
-  function ligne(a) {
-    const li = el("li", "fil-item");
-    const date = a.date ? new Date(a.date) : null;
+  function fleche() {
+    const rond = el("span", "fil-fleche");
+    rond.setAttribute("aria-hidden", "true");
+    const svg = document.createElementNS(SVG, "svg");
+    svg.setAttribute("viewBox", "0 0 16 16");
+    const path = document.createElementNS(SVG, "path");
+    path.setAttribute("d", "M4 12L12 4M6 4h6v6");
+    svg.append(path);
+    rond.append(svg);
+    return rond;
+  }
 
-    const meta = el("div", "fil-meta");
-    if (date) {
-      const t = el("time", "date", jourCourt.format(date));
-      t.dateTime = a.date;
-      meta.append(t);
+  // le phishing des 30 derniers jours passe d'abord, on complète avec l'actu cyber
+  function choisir(articles, langue) {
+    const limite = Date.now() - PHISHING_RECENT_JOURS * 864e5;
+    const l = articles.filter((a) => a.langue === langue);
+    const phishing = l.filter((a) => a.axe !== "Actu cyber" && a.date && new Date(a.date).getTime() >= limite);
+    const choisis = phishing.slice(0, PAR_LANGUE);
+    for (const a of l) {
+      if (choisis.length >= PAR_LANGUE) break;
+      if (!choisis.includes(a)) choisis.push(a);
     }
-    meta.append(el("span", "fil-source", a.source));
+    return choisis.sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+  }
 
-    const corps = el("div", "fil-corps");
-    const lien = el("a", "fil-lien", a.titre);
+  function ligne(a, i) {
+    const li = el("li");
+    const lien = el("a", "fil-ligne");
     lien.href = a.lien;
     lien.target = "_blank";
     lien.rel = "noopener noreferrer";
-    if (a.langue && a.langue !== "fr") {
-      lien.hreflang = a.langue;
-      const langue = el("span", "fil-langue", a.langue.toUpperCase());
-      langue.title = "Article en anglais";
-      lien.append(" ", langue);
-    }
-    corps.append(lien);
-    if (a.extrait) corps.append(el("p", "fil-extrait", a.extrait));
+    if (a.langue) lien.hreflang = a.langue;
 
-    li.append(meta, corps, el("span", "fil-axe", a.axe));
+    const txt = el("span", "fil-txt");
+    const meta = el("span", "fil-meta", a.source);
+    if (a.date) meta.append(el("span", "fil-point", "·"), document.createTextNode(jourCourt.format(new Date(a.date))));
+    txt.append(meta, el("span", "fil-titre-art", a.titre));
+
+    const tag = el("span", a.axe === "Actu cyber" ? "fil-tag" : "fil-tag fil-tag-phishing", a.axe === "Actu cyber" ? "Actu cyber" : a.axe);
+    lien.append(el("span", "fil-num", String(i + 1).padStart(2, "0")), txt, tag, fleche());
+    li.append(lien);
     return li;
   }
-
-  function afficher() {
-    liste.replaceChildren(...articles.slice(0, affiches).map(ligne));
-    plus.hidden = affiches >= articles.length;
-  }
-
-  plus.addEventListener("click", () => {
-    affiches += PAS;
-    afficher();
-  });
 
   fetch("data/veille.json", { cache: "no-cache" })
     .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
     .then((d) => {
-      // on ne garde que des liens https bien formés
-      articles = (d.articles || []).filter((a) => a && a.titre && /^https:\/\//.test(a.lien));
-      if (!articles.length) {
-        liste.replaceChildren(el("li", "fil-vide", "Aucun article pour l'instant : le fil se remplit au prochain passage du robot."));
-        return;
-      }
-      const sources = (d.etat || []).filter((s) => s.ok).length;
-      if (d.miseAJour) {
-        etat.textContent = `Mis à jour automatiquement le ${jour.format(new Date(d.miseAJour))}${sources ? ` · ${sources} flux lus` : ""}`;
-      }
-      afficher();
+      const articles = (d.articles || []).filter((a) => a && a.titre && /^https:\/\//.test(a.lien));
+      listes.forEach((liste) => {
+        const choix = choisir(articles, liste.dataset.langue);
+        liste.replaceChildren(...(choix.length ? choix.map(ligne) : [el("li", "fil-vide", "Rien de neuf pour l'instant.")]));
+      });
+      if (d.miseAJour) etat.textContent = `Mis à jour le ${jour.format(new Date(d.miseAJour))}`;
     })
     .catch(() => {
-      liste.replaceChildren(el("li", "fil-vide", "Le fil n'a pas pu être chargé pour le moment."));
+      listes.forEach((liste) => liste.replaceChildren(el("li", "fil-vide", "Le fil n'a pas pu être chargé pour le moment.")));
     });
 })();

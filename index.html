@@ -503,15 +503,24 @@ PORT   STATE SERVICE
         </div>
 
         <!-- le fil automatique : data/veille.json, mis à jour chaque matin par une GitHub Action -->
-        <div class="fil reveal" id="fil" aria-labelledby="fil-titre">
-          <div class="fil-tete">
-            <h3 id="fil-titre">Le fil automatique</h3>
-            <p class="fil-etat"><span class="fil-pouls" aria-hidden="true"></span><span id="fil-etat">Mis à jour chaque matin à partir des flux RSS de sources fiables.</span></p>
+        <div class="fil reveal" id="fil">
+          <div class="fil-ecran">
+            <div class="fil-tete">
+              <h3 class="fil-titre">Le fil<span>Phishing &amp; actu cyber</span></h3>
+              <p class="fil-direct"><span class="fil-pouls" aria-hidden="true"></span><span id="fil-etat">Mis à jour chaque matin</span></p>
+            </div>
+            <div class="fil-colonnes">
+              <section class="fil-col" aria-labelledby="fil-fr">
+                <h4 class="fil-col-titre" id="fil-fr">Français <em aria-hidden="true">FR</em></h4>
+                <ol class="fil-liste" data-langue="fr" aria-live="polite"></ol>
+              </section>
+              <section class="fil-col" aria-labelledby="fil-en">
+                <h4 class="fil-col-titre" id="fil-en">English <em aria-hidden="true">EN</em></h4>
+                <ol class="fil-liste" data-langue="en" aria-live="polite"></ol>
+              </section>
+            </div>
+            <noscript><p class="fil-vide">Le fil s'affiche avec JavaScript activé.</p></noscript>
           </div>
-          <ol class="fil-liste" id="fil-liste" aria-live="polite"></ol>
-          <button class="btn-plus" id="fil-plus" type="button" hidden>Afficher plus d'articles</button>
-          <noscript><p class="fil-vide">Le fil s'affiche avec JavaScript. Les articles sont aussi lisibles dans <a href="data/veille.json">data/veille.json</a>.</p></noscript>
-          <p class="fil-note">Sélection automatique par mots-clés (phishing, hameçonnage, quishing, smishing, vishing, Evilginx…) dans les flux de CERT-FR, Cybermalveillance.gouv.fr, ZATAZ, Le Monde Informatique, BleepingComputer, The Hacker News, Malwarebytes et KnowBe4. Chaque titre mène à l'article d'origine.</p>
         </div>
 
         <!-- contre-mesures -->
