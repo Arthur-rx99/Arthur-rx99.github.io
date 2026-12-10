@@ -1123,10 +1123,10 @@ kbd {
 .fil-etat { display: flex; align-items: center; gap: 10px; font-size: 0.9rem; color: var(--encre-3); }
 .fil-pouls { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--vert-fonce); box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2); animation: pouls 2.4s var(--ease-out) infinite; }
 .fil-liste { list-style: none; border-top: 2px solid var(--encre); }
-.fil-item { display: grid; grid-template-columns: 150px minmax(0, 1fr) auto; gap: 6px 28px; align-items: start; padding: 20px 0; border-bottom: 1px solid var(--filet); }
+.fil-item { display: grid; grid-template-columns: 170px minmax(0, 1fr) auto; gap: 6px 28px; align-items: start; padding: 20px 0; border-bottom: 1px solid var(--filet); }
 .fil-meta { display: grid; gap: 2px; }
 .fil-meta .date { font-variant-numeric: tabular-nums; }
-.fil-source { font-weight: 700; font-size: 0.9rem; color: var(--encre); }
+.fil-source { overflow-wrap: anywhere; font-weight: 700; font-size: 0.9rem; color: var(--encre); }
 .fil-lien { font-size: 1.08rem; line-height: 1.35; font-weight: 700; color: var(--encre); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; text-decoration-thickness: 2px; transition: text-decoration-color 200ms ease; }
 @media (hover: hover) { .fil-lien:hover { text-decoration-color: var(--vert-fonce); } }
 .fil-lien:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; border-radius: 2px; }

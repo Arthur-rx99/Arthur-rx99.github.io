@@ -141,7 +141,7 @@ async function main() {
         const axe = classer(a);
         if (!axe) continue;
         gardes++;
-        nouveaux.push({ titre: a.titre, lien: a.lien, source: source.nom, langue: source.langue, date: a.date, axe, extrait: couper(a.resume, 220) });
+        nouveaux.push({ titre: a.titre, lien: a.lien, source: source.nom, langue: source.langue, date: a.date, axe, extrait: a.resume.length >= 60 ? couper(a.resume, 220) : "" });
       }
       etat.push({ source: source.nom, url: source.url, ok: true, lus: articles.length, gardes });
       console.log(`✓ ${source.nom} (${source.url}) : ${articles.length} lus, ${gardes} gardés`);

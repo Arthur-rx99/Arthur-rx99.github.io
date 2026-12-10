@@ -6,9 +6,6 @@ on:
   schedule:
     - cron: "0 5 * * *"   # tous les jours à 6 h (heure de Paris en hiver)
   workflow_dispatch:       # bouton « Run workflow » pour lancer à la main
-  push:                    # TEMPORAIRE : premier lancement sur la branche de test
-    branches: [claude/project-thread-jbjefz]
-    paths: [scripts/veille.mjs, .github/workflows/veille.yml]
 
 permissions:
   contents: write
