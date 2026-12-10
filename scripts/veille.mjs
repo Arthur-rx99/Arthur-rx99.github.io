@@ -20,6 +20,8 @@ export const SOURCES = [
   { nom: "Le Monde Informatique", url: "https://www.lemondeinformatique.fr/flux-rss/thematique/securite/rss.xml", langue: "fr" },
   { nom: "BleepingComputer", url: "https://www.bleepingcomputer.com/feed/", langue: "en" },
   { nom: "The Hacker News", url: "https://feeds.feedburner.com/TheHackersNews", langue: "en" },
+  { nom: "Malwarebytes", url: "https://www.malwarebytes.com/blog/feed/index.xml", langue: "en" },
+  { nom: "KnowBe4", url: "https://blog.knowbe4.com/rss.xml", langue: "en" },
 ];
 
 // mots-clés (sans accents, en minuscules) et l'axe de veille qu'ils signalent
