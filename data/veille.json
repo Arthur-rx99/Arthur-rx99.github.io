@@ -1,1 +1,100 @@
-{ "miseAJour": null, "sources": [], "etat": [], "articles": [] }
+{
+  "miseAJour": "2026-12-10T00:38:36.653Z",
+  "sources": [
+    "CERT-FR",
+    "Cybermalveillance.gouv.fr",
+    "ZATAZ",
+    "Le Monde Informatique",
+    "BleepingComputer",
+    "The Hacker News"
+  ],
+  "etat": [
+    {
+      "source": "CERT-FR",
+      "url": "https://cert.cyber.gouv.fr/cti/feed/",
+      "ok": true,
+      "lus": 40,
+      "gardes": 0
+    },
+    {
+      "source": "CERT-FR",
+      "url": "https://cert.cyber.gouv.fr/actualite/feed/",
+      "ok": true,
+      "lus": 40,
+      "gardes": 0
+    },
+    {
+      "source": "Cybermalveillance.gouv.fr",
+      "url": "https://www.cybermalveillance.gouv.fr/feed/atom-flux-actualites",
+      "ok": true,
+      "lus": 20,
+      "gardes": 2
+    },
+    {
+      "source": "ZATAZ",
+      "url": "https://www.zataz.com/feed/",
+      "ok": true,
+      "lus": 10,
+      "gardes": 0
+    },
+    {
+      "source": "Le Monde Informatique",
+      "url": "https://www.lemondeinformatique.fr/flux-rss/thematique/securite/rss.xml",
+      "ok": true,
+      "lus": 50,
+      "gardes": 1
+    },
+    {
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/feed/",
+      "ok": true,
+      "lus": 15,
+      "gardes": 0
+    },
+    {
+      "source": "The Hacker News",
+      "url": "https://feeds.feedburner.com/TheHackersNews",
+      "ok": true,
+      "lus": 50,
+      "gardes": 2
+    }
+  ],
+  "articles": [
+    {
+      "titre": "Patchwork Hackers Target 123 Organizations in Espionage Campaigns Using BADNEWS Backdoor",
+      "lien": "https://thehackernews.com/2026/12/patchwork-hackers-target-123.html",
+      "source": "The Hacker News",
+      "langue": "en",
+      "date": "2026-12-07T08:28:10.000Z",
+      "axe": "Phishing",
+      "extrait": "Cybersecurity researchers have disclosed multiple cyber espionage campaigns orchestrated by an India-nexus threat actor dubbed Patchwork (aka Chinastrats, Dropping Elephant, Louse, Operation Hangover, Quilted Tiger, and…"
+    },
+    {
+      "titre": "Microsoft 365 : une campagne de phishing compromet 305 organisations",
+      "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/microsoft-365-une-campagne-de-phishing-compromet-305-organisations",
+      "source": "Le Monde Informatique",
+      "langue": "fr",
+      "date": "2026-12-07T07:30:00.000Z",
+      "axe": "Phishing",
+      "extrait": "Une campagne de phishing ciblant Microsoft 365 a conduit à 468 enregistrements frauduleux d'appareils dans Microsoft Entra ID en novembre 2026. Selon les chercheurs de Huntress, 326 identités ont été compromises au sein…"
+    },
+    {
+      "titre": "How Hackers Exploit MFA: Webinar Reveals Lessons From 6,000 Real-World Attacks",
+      "lien": "https://thehackernews.com/2026/12/how-hackers-exploit-mfa-webinar-reveals.html",
+      "source": "The Hacker News",
+      "langue": "en",
+      "date": "2026-12-03T12:34:55.000Z",
+      "axe": "Phishing",
+      "extrait": "Having multi-factor authentication (MFA) in place doesn't mean your organization is safe from account takeover. Attackers are using AI to create phishing kits, carry out voice phishing attacks, and trick users into…"
+    },
+    {
+      "titre": "Hameçonnage aux faux votes pour des concours sur WhatsApp",
+      "lien": "https://www.cybermalveillance.gouv.fr/tous-nos-contenus/actualites/vigilance-faux-vote-whatsapp",
+      "source": "Cybermalveillance.gouv.fr",
+      "langue": "fr",
+      "date": "2026-10-27T16:11:57.000Z",
+      "axe": "Phishing",
+      "extrait": "Vous avez reçu un message WhatsApp d’une connaissances vous incitant à voter pour un concours ? Il peut s’agir d’une arnaque. De quoi s’agit-il ? Nos conseils."
+    }
+  ]
+}
