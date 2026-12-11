@@ -1,5 +1,5 @@
 {
-  "miseAJour": "2026-12-10T20:41:51.696Z",
+  "miseAJour": "2026-12-11T21:48:52.145Z",
   "sources": [
     "CERT-FR",
     "Cybermalveillance.gouv.fr",
@@ -44,7 +44,7 @@
       "url": "https://www.lemondeinformatique.fr/flux-rss/thematique/securite/rss.xml",
       "ok": true,
       "lus": 50,
-      "gardes": 29
+      "gardes": 26
     },
     {
       "source": "BleepingComputer",
@@ -65,106 +65,304 @@
       "url": "https://www.malwarebytes.com/blog/feed/index.xml",
       "ok": true,
       "lus": 20,
-      "gardes": 5
+      "gardes": 7
     },
     {
       "source": "KnowBe4",
       "url": "https://blog.knowbe4.com/rss.xml",
       "ok": true,
       "lus": 10,
-      "gardes": 5
+      "gardes": 8
     }
   ],
   "articles": [
     {
-      "titre": "Microsoft releases emergency patch for new IIS zero-day exploited in attacks",
-      "lien": "https://www.bleepingcomputer.com/news/security/microsoft-releases-emergency-patch-for-new-iis-zero-day-exploited-in-attacks/",
+      "titre": "Ryanair data breach at payment provider impacts 500,000 passengers",
+      "lien": "https://www.bleepingcomputer.com/news/security/ryanair-data-breach-at-payment-provider-impacts-500-000-passengers/",
       "source": "BleepingComputer",
       "langue": "en",
-      "date": "2026-12-10T20:18:19.000Z",
+      "date": "2026-12-11T20:16:48.000Z",
       "axe": "Actu cyber",
-      "extrait": "Microsoft has released emergency out-of-band security updates to patch a new critical Internet Information Services (IIS) vulnerability that attackers exploited in zero-day attacks. [...]"
+      "extrait": "Irish airline Ryanair has disclosed that a data breach at its third-party payment service provider, APEXX, exposed the personal information of approximately 500,000 passengers. [...]"
     },
     {
-      "titre": "ShinyHunters FBI breach exposed sensitive data of at least 100,000 people",
-      "lien": "https://www.bleepingcomputer.com/news/security/shinyhunters-fbi-breach-exposed-sensitive-data-of-at-least-100-000-people/",
+      "titre": "Logitech Harmony cloud outage leaves TV remotes unusable for days",
+      "lien": "https://www.bleepingcomputer.com/news/technology/logitech-harmony-cloud-outage-leaves-tv-remotes-unusable-for-days/",
       "source": "BleepingComputer",
       "langue": "en",
-      "date": "2026-12-10T19:39:59.000Z",
+      "date": "2026-12-11T19:28:28.000Z",
       "axe": "Actu cyber",
-      "extrait": "The FBI informed Congress that the personal information of at least 100,000 people was compromised in a September cyberattack by the ShinyHunters extortion gang, warning that the total number of affected individuals will…"
+      "extrait": "Logitech Harmony users have been experiencing a widespread cloud service outage since December 9, leaving many unable to use their universal remotes to control TVs, home theater systems, and other devices. [...]"
     },
     {
-      "titre": "Cyberattacks hit unemployment systems in at least 17 US states",
-      "lien": "https://www.malwarebytes.com/blog/news/2026/12/cyberattacks-hit-unemployment-systems-in-at-least-17-us-states",
+      "titre": "Alert: Phishing Pages Target Spanish Speakers With Android Malware",
+      "lien": "https://blog.knowbe4.com/alert-phishing-pages-target-spanish-speakers-with-android-malware",
+      "source": "KnowBe4",
+      "langue": "en",
+      "date": "2026-12-11T19:00:00.000Z",
+      "axe": "Phishing",
+      "extrait": "Researchers at DomainTools warn that malicious websites are posing as Google Chrome update pages to trick users into installing malware. The phishing pages are in Spanish and appear to be targeting users in Latin…"
+    },
+    {
+      "titre": "Czech government shuts down IT systems to contain cyberattack",
+      "lien": "https://www.bleepingcomputer.com/news/security/czech-government-shuts-down-it-systems-to-contain-cyberattack/",
+      "source": "BleepingComputer",
+      "langue": "en",
+      "date": "2026-12-11T18:20:25.000Z",
+      "axe": "Actu cyber",
+      "extrait": "The Ministry of the Interior in Czechia has taken its IT systems offline as a precaution after a cyberattack described as \"very serious and powerful.\" [...]"
+    },
+    {
+      "titre": "Unpatched critical orjson Python library flaws allow code execution",
+      "lien": "https://www.bleepingcomputer.com/news/security/unpatched-critical-orjson-python-library-flaws-allow-code-execution/",
+      "source": "BleepingComputer",
+      "langue": "en",
+      "date": "2026-12-11T17:48:35.000Z",
+      "axe": "Actu cyber",
+      "extrait": "Multiple critical vulnerabilities in orjson, a popular Python library for processing JSON data, remain unpatched, and attackers could exploit them to escalate privileges, access sensitive information, and execute…"
+    },
+    {
+      "titre": "FL Studio tells users 'please update' to fix code execution flaw",
+      "lien": "https://www.bleepingcomputer.com/news/security/fl-studio-tells-users-please-update-to-fix-code-execution-flaw/",
+      "source": "BleepingComputer",
+      "langue": "en",
+      "date": "2026-12-11T17:30:58.000Z",
+      "axe": "Actu cyber",
+      "extrait": "Image-Line is emailing FL Studio users to install an 'important' security update fixing a code execution flaw in every version from FruityLoops 2.7 through 2026.1. Opening a crafted .flp project file can run code on a…"
+    },
+    {
+      "titre": "Police seize Chaos ransomware sites, confirm link to BlackSuit",
+      "lien": "https://www.bleepingcomputer.com/news/security/police-seize-chaos-ransomware-sites-confirm-link-to-blacksuit/",
+      "source": "BleepingComputer",
+      "langue": "en",
+      "date": "2026-12-11T17:09:20.000Z",
+      "axe": "Actu cyber",
+      "extrait": "In a joint press release on December 8, the Oldenburg Public Prosecutor's Office and the Lower Saxony State Criminal Police Office (LKA) said investigators had continued monitoring the ransomware gang after the July 2025…"
+    },
+    {
+      "titre": "Hackers Exploit Critical Vite Flaw to Deploy Havoc via Shellcode Hidden in Battery Chemistry Data",
+      "lien": "https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html",
+      "source": "The Hacker News",
+      "langue": "en",
+      "date": "2026-12-11T16:41:37.000Z",
+      "axe": "Actu cyber",
+      "extrait": "Threat actors have been observed exploiting a critical security flaw in Vite, a frontend build tool and development server, to deliver a Rust-based shellcode loader designed to deploy the Havoc command-and-control (C2)…"
+    },
+    {
+      "titre": "Printemps et Le Five : des données personnelles en vente, par un pirate informatique ?",
+      "lien": "https://www.zataz.com/printemps-et-le-five-des-donnees-personnelles-en-vente-par-un-pirate-informatique/",
+      "source": "ZATAZ",
+      "langue": "fr",
+      "date": "2026-12-11T16:24:22.000Z",
+      "axe": "Actu cyber",
+      "extrait": "Printemps.com et LeFive.fr : un pirate informatique revendique la vente de centaines de milliers de données personnelles en France. Cet article Printemps et Le Five : des données personnelles en vente, par un pirate…"
+    },
+    {
+      "titre": "Nestlé confirms hackers accessed employee, consumer, and partner data",
+      "lien": "https://www.malwarebytes.com/blog/data-breaches/2026/12/nestle-confirms-hackers-access-employee-consumer-and-partner-data",
       "source": "Malwarebytes",
       "langue": "en",
-      "date": "2026-12-10T19:17:17.000Z",
+      "date": "2026-12-11T16:07:06.000Z",
       "axe": "Actu cyber",
-      "extrait": "States reported a spike in claims filed in the names of people who had died, along with unusual changes to claimants’ bank details."
+      "extrait": "Two hacking groups claim they stole Nestlé data, and one is demanding $80 million. Here’s what we know."
     },
     {
-      "titre": "Critical Fortinet Flaw Allowing Unauthenticated Code Execution Under Active Exploitation",
-      "lien": "https://thehackernews.com/2026/12/critical-fortinet-flaw-allowing.html",
-      "source": "The Hacker News",
-      "langue": "en",
-      "date": "2026-12-10T18:44:25.000Z",
+      "titre": "RuView détecte les mouvements par Wi-Fi, sans caméra",
+      "lien": "https://www.zataz.com/ruview-detecte-les-mouvements-par-wi-fi-sans-camera/",
+      "source": "ZATAZ",
+      "langue": "fr",
+      "date": "2026-12-11T15:43:34.000Z",
       "axe": "Actu cyber",
-      "extrait": "A critical vulnerability impacting Fortinet FortiManager and FortiAnalyzer has come under active exploitation in the wild, the company has disclosed. Tracked as CVE-2026-147577 (CVSS score: 9.6), the flaw refers to a…"
+      "extrait": "RuView détecte des mouvements par Wi-Fi sans caméra. Ce que montrent ses tests et ce que la domotique peut révéler. Cet article RuView détecte les mouvements par Wi-Fi, sans caméra est apparu en premier sur ZATAZ.COM ."
     },
     {
-      "titre": "Palo Alto Networks Warns of Exploited PAN-OS SAML Flaw That Can Disrupt Firewalls",
-      "lien": "https://thehackernews.com/2026/12/palo-alto-networks-warns-of-exploited.html",
-      "source": "The Hacker News",
-      "langue": "en",
-      "date": "2026-12-10T18:18:28.000Z",
+      "titre": "Cyberattaques assistées par l’IA : la piste Artex",
+      "lien": "https://www.zataz.com/cyberattaques-assistees-par-lia-la-piste-artex/",
+      "source": "ZATAZ",
+      "langue": "fr",
+      "date": "2026-12-11T15:18:45.000Z",
       "axe": "Actu cyber",
-      "extrait": "Palo Alto Networks has disclosed details of a critical security flaw in PAN-OS software that has come under active exploitation in the wild. The vulnerability, tracked as CVE-2026-0342 (CVSS score: 8.3), has been…"
+      "extrait": "De DoorDash au Cyber Command, ZATAZ revient sur les cyberattaques assistées par l’IA et vérifie la piste Artex. Cet article Cyberattaques assistées par l’IA : la piste Artex est apparu en premier sur ZATAZ.COM ."
     },
     {
-      "titre": "ThreatsDay: NVIDIA Zero-Click RCE, Linux Backdoor Returns, Antivirus-Killing Driver + 18 More Stories",
-      "lien": "https://thehackernews.com/2026/12/threatsday-nvidia-zero-click-rce-linux.html",
-      "source": "The Hacker News",
-      "langue": "en",
-      "date": "2026-12-10T18:07:02.000Z",
-      "axe": "Actu cyber",
-      "extrait": "How much of a cyber attack can happen without anything looking out of place? Quite a bit, judging by this week's stories. Even a genuine website, a routine software update, or a tool meant to stop malware can end up…"
-    },
-    {
-      "titre": "Python Library With 238 Million Monthly Downloads Has Unpatched Code Execution Flaws",
-      "lien": "https://thehackernews.com/2026/12/python-library-with-238-million-monthly.html",
-      "source": "The Hacker News",
-      "langue": "en",
-      "date": "2026-12-10T17:43:18.000Z",
-      "axe": "Actu cyber",
-      "extrait": "Unpatched flaws in orjson, a widely used JSON library for Python, can let attackers run their own code and change what applications read from the JSON they parse, the security firm Trail of Bits and OpenAI said today…"
-    },
-    {
-      "titre": "Threat hunting with Wazuh: Finding threats that evade detection",
-      "lien": "https://www.bleepingcomputer.com/news/security/threat-hunting-with-wazuh-finding-threats-that-evade-detection/",
+      "titre": "Telecom is a Production System: Closing the Enterprise Security Blind Spot",
+      "lien": "https://www.bleepingcomputer.com/news/security/telecom-is-a-production-system-closing-the-enterprise-security-blind-spot/",
       "source": "BleepingComputer",
       "langue": "en",
-      "date": "2026-12-10T17:28:06.000Z",
+      "date": "2026-12-11T15:01:11.000Z",
       "axe": "Actu cyber",
-      "extrait": "Attackers increasingly use stolen credentials, legitimate system tools, and cloud services to evade automated security detection. Wazuh explains how proactive threat hunting can uncover compromised AWS access keys…"
+      "extrait": "Enterprises invest heavily in securing endpoints, cloud infrastructure, and identity systems, yet mobile networks remain a significant security blind spot. Learn why businesses need to treat mobile connectivity as…"
     },
     {
-      "titre": "Fortinet warns of critical FortiManager flaw exploited in attacks",
-      "lien": "https://www.bleepingcomputer.com/news/security/fortinet-warns-of-critical-fortimanager-flaw-exploited-in-attacks/",
-      "source": "BleepingComputer",
+      "titre": "Your KnowBe4 Fresh Content Updates | November 2026",
+      "lien": "https://blog.knowbe4.com/your-knowbe4-fresh-content-updates-november-2026",
+      "source": "KnowBe4",
       "langue": "en",
-      "date": "2026-12-10T17:14:11.000Z",
-      "axe": "Actu cyber",
-      "extrait": "Fortinet is warning customers that hackers are exploiting a critical authentication bypass vulnerability (CVE-2026-147577) in FortiManager and FortiAnalyzer. [...]"
+      "date": "2026-12-11T15:00:00.000Z",
+      "axe": "Vishing",
+      "extrait": "FEATURED TRAINING MODULE The Smart Guide to Holiday Season Security &nbsp; Keep holiday shopping safe. Learners are taught how to spot fake shipping notices, malicious QR codes, and phishing scams that surge during the…"
     },
     {
-      "titre": "Two New Linux TCP/IP Bugs Give a Low-Privilege Account Root Without a User Namespace",
-      "lien": "https://thehackernews.com/2026/12/two-new-linux-tcpip-bugs-give-low.html",
+      "titre": "Fuites à la DGFiP : six mois pour répondre à la CNIL",
+      "lien": "https://www.zataz.com/fuites-a-la-dgfip-six-mois-pour-repondre-a-la-cnil/",
+      "source": "ZATAZ",
+      "langue": "fr",
+      "date": "2026-12-11T14:46:32.000Z",
+      "axe": "Actu cyber",
+      "extrait": "Fuites à la DGFiP : la CNIL impose six mois de mise en conformité. Décryptage des manquements et des priorités. Cet article Fuites à la DGFiP : six mois pour répondre à la CNIL est apparu en premier sur ZATAZ.COM ."
+    },
+    {
+      "titre": "Hackers reportedly breached two Pentagon networks",
+      "lien": "https://www.malwarebytes.com/blog/ai/2026/12/hackers-reportedly-breached-two-pentagon-networks",
+      "source": "Malwarebytes",
+      "langue": "en",
+      "date": "2026-12-11T14:30:18.000Z",
+      "axe": "Actu cyber",
+      "extrait": "Sources say a foreign adversary broke into two US Cyber Command networks. Investigators suspect the hackers may have used a modified AI tool."
+    },
+    {
+      "titre": "Microsoft publie un correctif d'urgence pour une faille exploitée dans IIS",
+      "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/microsoft-publie-un-correctif-d-urgence-pour-une-faille-exploitee-dans-iis",
+      "source": "Le Monde Informatique",
+      "langue": "fr",
+      "date": "2026-12-11T13:52:02.000Z",
+      "axe": "Actu cyber",
+      "extrait": "Microsoft a diffusé une mise à jour de sécurité hors cycle pour corriger une vulnérabilité critique dans Internet Information Services (IIS). Déjà exploitée, elle permet de contourner certaines restrictions d'accès aux…"
+    },
+    {
+      "titre": "Hackers Begin Probing Microsoft IIS2Bleed Flaw as NemesIIS Attacks Hit Over 3,200 Servers",
+      "lien": "https://thehackernews.com/2026/12/hackers-begin-probing-microsoft.html",
       "source": "The Hacker News",
       "langue": "en",
-      "date": "2026-12-10T16:23:21.000Z",
+      "date": "2026-12-11T13:37:18.000Z",
       "axe": "Actu cyber",
-      "extrait": "Two flaws in the Linux kernel's TCP/IP code can let an ordinary local user gain root on an unpatched machine, security researcher Hyunwoo Kim reported yesterday. His exploits did not need a user namespace, a kernel…"
+      "extrait": "Threat actors have been observed probing for a newly patched Microsoft HTTP.sys vulnerability called IIS2Bleed, according to Previdian. The threat intelligence firm said it detected activity targeting CVE-2026-145705…"
+    },
+    {
+      "titre": "Vshell, des serveurs pirates exposent leurs cibles",
+      "lien": "https://www.zataz.com/vshell-des-serveurs-pirates-exposent-leurs-cibles/",
+      "source": "ZATAZ",
+      "langue": "fr",
+      "date": "2026-12-11T12:50:36.000Z",
+      "axe": "Actu cyber",
+      "extrait": "Des consoles Vshell révèlent des cibles en Afrique, en Asie et en Amérique latine. Cet article Vshell, des serveurs pirates exposent leurs cibles est apparu en premier sur ZATAZ.COM ."
+    },
+    {
+      "titre": "Inside Pentera Apps: How an AI Agent Reasons Through an Attack",
+      "lien": "https://thehackernews.com/2026/12/inside-pentera-apps-how-ai-agent.html",
+      "source": "The Hacker News",
+      "langue": "en",
+      "date": "2026-12-11T12:40:00.000Z",
+      "axe": "Actu cyber",
+      "extrait": "Everything looked right. A television was listed at $599.99, the shopping cart showed the correct price, and checkout worked the way it should. But an AI agent testing the retail site challenged whether checkout would…"
+    },
+    {
+      "titre": "GitHub Confirms Enterprise Customer Data Exposure in Breach of About 4,300 Internal Repositories",
+      "lien": "https://thehackernews.com/2026/12/github-confirms-enterprise-customer.html",
+      "source": "The Hacker News",
+      "langue": "en",
+      "date": "2026-12-11T12:00:03.000Z",
+      "axe": "Actu cyber",
+      "extrait": "The May supply chain attack on GitHub exposed information that some of its enterprise customers had supplied to the company. The theft is now put at about 4,300 internal repositories, around 500 more than first reported…"
+    },
+    {
+      "titre": "GitHub says hackers breached 4,300 internal repos in May incident",
+      "lien": "https://www.bleepingcomputer.com/news/security/github-says-hackers-breached-4-300-internal-repos-in-may-incident/",
+      "source": "BleepingComputer",
+      "langue": "en",
+      "date": "2026-12-11T10:58:58.000Z",
+      "axe": "Actu cyber",
+      "extrait": "In an update published Thursday, GitHub said that attackers breached approximately 4,300 internal repositories in a May 2026 incident. [...]"
+    },
+    {
+      "titre": "F5 warns of BIG-IP APM, AI security zero-days exploited in attacks",
+      "lien": "https://www.bleepingcomputer.com/news/security/f5-patches-big-ip-apm-ai-security-flaws-exploited-as-zero-days/",
+      "source": "BleepingComputer",
+      "langue": "en",
+      "date": "2026-12-11T09:34:17.000Z",
+      "axe": "Actu cyber",
+      "extrait": "F5 Networks warned customers to patch vulnerabilities in BIG-IP APM, AI Guardrails, and AI Red Team that have been exploited in zero-day attacks. [...]"
+    },
+    {
+      "titre": "SharePoint 0-Day Exploited 2 Months Pre-Patch, NetScaler Hit With Firmware-Resistant Bootkit",
+      "lien": "https://thehackernews.com/2026/12/sharepoint-0-day-exploited-2-months-pre.html",
+      "source": "The Hacker News",
+      "langue": "en",
+      "date": "2026-12-11T09:19:37.000Z",
+      "axe": "Actu cyber",
+      "extrait": "A security flaw impacting Microsoft SharePoint Server was exploited as a zero-day by a suspected China-nexus cyber espionage cluster dubbed Plume Castle (formerly UNC6851) two months before it was patched by Microsoft…"
+    },
+    {
+      "titre": "Microsoft confirms Windows Hello issues after December updates",
+      "lien": "https://www.bleepingcomputer.com/news/microsoft/microsoft-confirms-windows-hello-issues-after-december-updates/",
+      "source": "BleepingComputer",
+      "langue": "en",
+      "date": "2026-12-11T08:23:15.000Z",
+      "axe": "Actu cyber",
+      "extrait": "Microsoft is working to resolve a known issue that prevents some customers from signing in to their accounts using Windows Hello after installing the December KB5135566 security update. [...]"
+    },
+    {
+      "titre": "GitLab Quietly Shipped Hidden Instructions for AI Agents, Pointing Them to a File It Controls",
+      "lien": "https://thehackernews.com/2026/12/gitlab-quietly-shipped-hidden.html",
+      "source": "The Hacker News",
+      "langue": "en",
+      "date": "2026-12-11T08:13:21.000Z",
+      "axe": "Actu cyber",
+      "extrait": "GitLab has been hiding instructions for AI coding agents inside issue and task pages, known in the product as work items, since its 19.2 release cycle in July. The hidden block ships in the product itself, and one of its…"
+    },
+    {
+      "titre": "Thai Opposition Leader's iPhone Hacked With Spyware Built to Survive Reboots and iOS Updates",
+      "lien": "https://thehackernews.com/2026/12/thai-opposition-leaders-iphone-hacked.html",
+      "source": "The Hacker News",
+      "langue": "en",
+      "date": "2026-12-11T07:19:57.000Z",
+      "axe": "Actu cyber",
+      "extrait": "The iPhone of Thai opposition leader Natthaphong Ruengpanyawut was hacked at least 5 times between February and June with spyware made by Paragon, the University of Toronto's Citizen Lab said in a report published…"
+    },
+    {
+      "titre": "Citrix Patches Six Critical NetScaler Flaws That Could Allow RCE and Authentication Bypass",
+      "lien": "https://thehackernews.com/2026/12/citrix-patches-six-critical-netscaler.html",
+      "source": "The Hacker News",
+      "langue": "en",
+      "date": "2026-12-11T07:06:30.000Z",
+      "axe": "Actu cyber",
+      "extrait": "Citrix has published security updates to address multiple security flaws in customer-managed NetScaler ADC, NetScaler Gateway, and NetScaler Console products. \"As part of our commitment to continuously improving product…"
+    },
+    {
+      "titre": "Hackers reportedly breach US Cyber Command, target Pentagon",
+      "lien": "https://www.bleepingcomputer.com/news/security/hackers-reportedly-breach-us-cyber-command-target-pentagon/",
+      "source": "BleepingComputer",
+      "langue": "en",
+      "date": "2026-12-11T07:04:46.000Z",
+      "axe": "Actu cyber",
+      "extrait": "Unknown attackers recently breached the US Cyber Command (USCYBERCOM), which coordinates US military cyberspace operations and defends Department of Defense networks. [...]"
+    },
+    {
+      "titre": "Hackers Use Malicious Chrome Extension to Hijack Bank Transfers and Hide Payment Fraud",
+      "lien": "https://thehackernews.com/2026/12/hackers-use-malicious-chrome-extension.html",
+      "source": "The Hacker News",
+      "langue": "en",
+      "date": "2026-12-11T06:35:13.000Z",
+      "axe": "Actu cyber",
+      "extrait": "Attackers are using a malicious Chrome extension to take over online banking sessions and quietly reroute victims' money, the Milan-based fraud-prevention company Cleafy said this week. The kit, which the company calls…"
+    },
+    {
+      "titre": "Microsoft Issues Emergency Patch for Another Actively Exploited IIS RCE Vulnerability",
+      "lien": "https://thehackernews.com/2026/12/microsoft-releases-emergency-patch-for.html",
+      "source": "The Hacker News",
+      "langue": "en",
+      "date": "2026-12-11T05:03:54.000Z",
+      "axe": "Actu cyber",
+      "extrait": "Microsoft has released an out-of-band security update for a critical vulnerability affecting Internet Information Services (IIS) that has been exploited in the wild. The vulnerability, CVE-2026-105519 (CVSS score: 8.1)…"
+    },
+    {
+      "titre": "New Extortion Group Launches SSO Vishing Attacks",
+      "lien": "https://blog.knowbe4.com/new-extortion-group-launches-sso-vishing-attacks",
+      "source": "KnowBe4",
+      "langue": "en",
+      "date": "2026-12-10T21:00:00.000Z",
+      "axe": "Vishing",
+      "extrait": "Researchers at ReversingLabs are tracking a new extortion group called “Inception” that’s using voice phishing (vishing) attacks to trick users into handing over single sign-on (SSO) credentials."
     },
     {
       "titre": "Cyberattaques contre le fisc : la CNIL dénonce les faiblesses de Bercy",
@@ -176,123 +374,6 @@
       "extrait": "L’autorité de protection des données met en demeure le ministère de l’Action et des Comptes publics après deux cyberattaques ayant exposé les informations de plus d'un million de personnes."
     },
     {
-      "titre": "Nestlé confirms cyberattack impacting customer, partner data",
-      "lien": "https://www.bleepingcomputer.com/news/security/nestl-confirms-cyberattack-impacting-customer-partner-data/",
-      "source": "BleepingComputer",
-      "langue": "en",
-      "date": "2026-12-10T14:04:41.000Z",
-      "axe": "Actu cyber",
-      "extrait": "Nestlé has confirmed that attackers breached its systems and accessed information belonging to employees, consumers, and business partners. [...]"
-    },
-    {
-      "titre": "Critical ASP.NET NemesIIS Flaw Under Mass Exploitation, Impacting Over 2,200 Hosts",
-      "lien": "https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-under.html",
-      "source": "The Hacker News",
-      "langue": "en",
-      "date": "2026-12-10T14:00:57.000Z",
-      "axe": "Actu cyber",
-      "extrait": "A newly patched critical ASP.NET vulnerability codenamed NemesIIS is proving to be quite the cyber nemesis as it comes under widespread exploitation following public disclosure. The vulnerability, tracked as…"
-    },
-    {
-      "titre": "Malwarebytes earns PCMag Editors’ Choice, five Readers’ Choice wins, and a perfect AV-TEST score",
-      "lien": "https://www.malwarebytes.com/blog/product/2026/12/malwarebytes-earns-pcmag-editors-choice-five-readers-choice-wins-and-a-perfect-av-test-score",
-      "source": "Malwarebytes",
-      "langue": "en",
-      "date": "2026-12-10T14:00:00.000Z",
-      "axe": "Actu cyber",
-      "extrait": "PCMag readers picked Malwarebytes as their favorite PC security suite for the second year running. See what else stood out in the latest reviews and tests."
-    },
-    {
-      "titre": "New Mac malware hides your browser from you while hackers use it",
-      "lien": "https://www.malwarebytes.com/blog/threat-intel/2026/12/new-mac-malware-hides-your-browser-from-you-while-hackers-use-it",
-      "source": "Malwarebytes",
-      "langue": "en",
-      "date": "2026-12-10T13:00:54.000Z",
-      "axe": "Actu cyber",
-      "extrait": "Disguised as a TradingView installer, LawfulRAT can hijack signed-in accounts and redirect crypto payments."
-    },
-    {
-      "titre": "ChatGPT web and Codex are experiencing outages, OpenAI is rolling out a fix",
-      "lien": "https://www.bleepingcomputer.com/news/artificial-intelligence/chatgpt-web-and-codex-are-experiencing-outages-openai-is-rolling-out-a-fix/",
-      "source": "BleepingComputer",
-      "langue": "en",
-      "date": "2026-12-10T12:15:11.000Z",
-      "axe": "Actu cyber",
-      "extrait": "ChatGPT is experiencing elevated errors on the web, with users reporting difficulties loading conversations, accessing Projects, GPTs, and other features. OpenAI has also confirmed problems affecting Codex Web. [...]"
-    },
-    {
-      "titre": "The Hacker's Toolkit Is Already on Your Endpoints — This Webinar Shows How to Spot It",
-      "lien": "https://thehackernews.com/2026/12/the-hackers-toolkit-is-already-on-your.html",
-      "source": "The Hacker News",
-      "langue": "en",
-      "date": "2026-12-10T11:19:29.000Z",
-      "axe": "Actu cyber",
-      "extrait": "Your security team sees PowerShell running on an endpoint. It's a legitimate Windows utility, used every day by IT administrators. But this time, it could be an attacker. How would your team tell the difference? In…"
-    },
-    {
-      "titre": "Microsoft fixes printing issues triggered by security updates",
-      "lien": "https://www.bleepingcomputer.com/news/microsoft/microsoft-fixes-printing-issues-caused-by-november-windows-security-updates/",
-      "source": "BleepingComputer",
-      "langue": "en",
-      "date": "2026-12-10T10:52:26.000Z",
-      "axe": "Actu cyber",
-      "extrait": "Microsoft has fixed a known issue that breaks printing for documents with complex formatting after installing the November 2026 Windows security updates. [...]"
-    },
-    {
-      "titre": "Hackers Turn OpenCode AI Coding Agent Into an Attack Tool Using Fake CAPTCHAs",
-      "lien": "https://thehackernews.com/2026/12/hackers-turn-opencode-ai-coding-agent.html",
-      "source": "The Hacker News",
-      "langue": "en",
-      "date": "2026-12-10T10:45:54.000Z",
-      "axe": "Actu cyber",
-      "extrait": "Microsoft haș disclosed details of a ClickFix campaign targeting cryptocurrency users to install a malicious browser extension and abuse a legitimate artificial intelligence (AI) coding agent. \"The campaign uses a fake…"
-    },
-    {
-      "titre": "Cisco warns of new Secure Email Gateway zero-day exploited in attacks",
-      "lien": "https://www.bleepingcomputer.com/news/security/cisco-warns-of-new-secure-email-gateway-zero-day-exploited-in-attacks/",
-      "source": "BleepingComputer",
-      "langue": "en",
-      "date": "2026-12-10T09:44:22.000Z",
-      "axe": "Actu cyber",
-      "extrait": "Cisco warned customers to patch an actively exploited AsyncOS zero-day flaw that lets attackers gain root-level command execution on Secure Email Gateways. [...]"
-    },
-    {
-      "titre": "Microsoft confirms Bluetooth issues after December Windows updates",
-      "lien": "https://www.bleepingcomputer.com/news/microsoft/microsoft-confirms-bluetooth-calling-issues-after-december-updates/",
-      "source": "BleepingComputer",
-      "langue": "en",
-      "date": "2026-12-10T08:40:20.000Z",
-      "axe": "Actu cyber",
-      "extrait": "Microsoft has confirmed that this month's Windows 11 KB5135566 security update is causing Bluetooth issues that prevent users from making calls using hands-free devices. [...]"
-    },
-    {
-      "titre": "Texas, Maryland confirm cyber incidents as unemployment sites go dark",
-      "lien": "https://www.bleepingcomputer.com/news/security/texas-maryland-confirm-cyber-incidents-as-unemployment-sites-go-dark/",
-      "source": "BleepingComputer",
-      "langue": "en",
-      "date": "2026-12-10T08:01:11.000Z",
-      "axe": "Actu cyber",
-      "extrait": "The Texas Workforce Commission (TWC) has confirmed a cyber incident behind its days-long unemployment portal outage, following reports of hijacked claimant accounts. The U.S. Labor Department has opened a criminal probe…"
-    },
-    {
-      "titre": "Critical NemesIIS Microsoft flaw now widely exploited in attacks",
-      "lien": "https://www.bleepingcomputer.com/news/security/critical-nemesiis-microsoft-flaw-now-widely-exploited-in-attacks/",
-      "source": "BleepingComputer",
-      "langue": "en",
-      "date": "2026-12-10T07:35:31.000Z",
-      "axe": "Actu cyber",
-      "extrait": "Threat actors have begun exploiting a critical ASP.NET vulnerability (dubbed NemesIIS) in widespread attacks hours after Microsoft released security patches on Tuesday. [...]"
-    },
-    {
-      "titre": "Apache Patches Critical HTTP/2 Flaw That Could Allow RCE on Servers Using Reverse DNS Lookups",
-      "lien": "https://thehackernews.com/2026/12/apache-patches-critical-http2-flaw-that.html",
-      "source": "The Hacker News",
-      "langue": "en",
-      "date": "2026-12-10T07:27:01.000Z",
-      "axe": "Actu cyber",
-      "extrait": "A critical flaw in Apache HTTP Server's HTTP/2 module allows a remote attacker to corrupt the server's memory, crash one of its child processes, and potentially lead to remote code execution. Only servers that have…"
-    },
-    {
       "titre": "Cyberattaques : le modèle ouvert Kimi K3.1 Pro rivalise avec Claude Mythos 5",
       "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/cyberattaques-le-modele-ouvert-kimi-k3-1-pro-rivalise-avec-claude-mythos-5",
       "source": "Le Monde Informatique",
@@ -300,33 +381,6 @@
       "date": "2026-12-10T06:42:44.000Z",
       "axe": "Actu cyber",
       "extrait": "Le modèle d'intelligence artificielle Kimi K3.1 Pro, développé par le chinois Moonshot AI, affiche des capacités offensives comparables à celles de Claude Mythos 5 d'Anthropic dans plusieurs simulations de cyberattaques…"
-    },
-    {
-      "titre": "Attackers Target Ivanti ITSM Just One Day After Patch Released for CVSS 10.0 RCE Flaw",
-      "lien": "https://thehackernews.com/2026/12/attackers-target-ivanti-itsm-just-one.html",
-      "source": "The Hacker News",
-      "langue": "en",
-      "date": "2026-12-10T06:41:22.000Z",
-      "axe": "Actu cyber",
-      "extrait": "Threat actors have been observed attempting to break into Ivanti IT Service Management (ITSM) and execute arbitrary code, according to telemetry data from Previdian. The threat intelligence firm said it observed an…"
-    },
-    {
-      "titre": "F5 Warns of Two Actively Exploited Flaws, Including Critical BIG-IP RCE Vulnerability",
-      "lien": "https://thehackernews.com/2026/12/f5-warns-of-two-actively-exploited.html",
-      "source": "The Hacker News",
-      "langue": "en",
-      "date": "2026-12-10T06:25:53.000Z",
-      "axe": "Actu cyber",
-      "extrait": "Two security vulnerabilities impacting F5 BIG-IP Access Policy Manager (APM), AI Guardrails, and AI Red Team have come under active exploitation, F5 said Wednesday. The first of the two flaws is CVE-2026-144435 (CVSS v3…"
-    },
-    {
-      "titre": "Hackers Exploit Cisco Secure Email Gateway Flaw That Can Grant Full Root Access",
-      "lien": "https://thehackernews.com/2026/12/hackers-exploit-cisco-secure-email.html",
-      "source": "The Hacker News",
-      "langue": "en",
-      "date": "2026-12-10T06:20:08.000Z",
-      "axe": "Actu cyber",
-      "extrait": "Cisco has released security updates for a Critical-severity security flaw impacting Secure Email Gateway that has come under active exploitation in the wild. The vulnerability, tracked as CVE-2026-131530 (CVSS score…"
     },
     {
       "titre": "Microsoft .NET : l'Anssi alerte sur une faille critique déjà exploitée",
@@ -371,7 +425,7 @@
       "langue": "fr",
       "date": "2026-12-08T09:15:09.000Z",
       "axe": "Actu cyber",
-      "extrait": "Une faille exploitée dans Azure API Management a exposé des identifiants."
+      "extrait": "Une faille exploitée dans Azure API Management a exposé des identifiants. Cet article Des identifiants Azure API Management dérobés est apparu en premier sur ZATAZ.COM ."
     },
     {
       "titre": "NRG Energy divulgue un vol de données clients",
@@ -380,7 +434,7 @@
       "langue": "fr",
       "date": "2026-12-08T09:00:10.000Z",
       "axe": "Actu cyber",
-      "extrait": "NRG Energy signale un vol de données de clients et de prospects. Ses centrales électriques restent opérationnelles."
+      "extrait": "NRG Energy signale un vol de données de clients et de prospects. Ses centrales électriques restent opérationnelles. Cet article NRG Energy divulgue un vol de données clients est apparu en premier sur ZATAZ.COM ."
     },
     {
       "titre": "LG Energy Solution relance ses usines après une attaque",
@@ -389,7 +443,7 @@
       "langue": "fr",
       "date": "2026-12-08T08:37:35.000Z",
       "axe": "Actu cyber",
-      "extrait": "Après une cyberattaque, LG Energy Solution a arrêté ses usines de batteries et reprend sa production après contrôle."
+      "extrait": "Après une cyberattaque, LG Energy Solution a arrêté ses usines de batteries et reprend sa production après contrôle. Cet article LG Energy Solution relance ses usines après une attaque est apparu en premier sur ZATAZ.COM…"
     },
     {
       "titre": "Des failles dans des pilotes NVIDIA secondent des pirates",
@@ -398,7 +452,7 @@
       "langue": "fr",
       "date": "2026-12-08T08:14:16.000Z",
       "axe": "Actu cyber",
-      "extrait": "NHN Cloud confirme une intrusion liée à des pilotes NVIDIA. L’hébergeur enquête sur les données exposées."
+      "extrait": "NHN Cloud confirme une intrusion liée à des pilotes NVIDIA. L’hébergeur enquête sur les données exposées. Cet article Des failles dans des pilotes NVIDIA secondent des pirates est apparu en premier sur ZATAZ.COM ."
     },
     {
       "titre": "Quand l’IA s’attaque aux retraités",
@@ -407,7 +461,7 @@
       "langue": "fr",
       "date": "2026-12-08T08:05:53.000Z",
       "axe": "Actu cyber",
-      "extrait": "Une association de retraités suspend des services en ligne pour renforcer sa sécurité face à l’IA et alerte ses adhérents sur les fraudes."
+      "extrait": "Une association de retraités suspend des services en ligne pour renforcer sa sécurité face à l’IA et alerte ses adhérents sur les fraudes. Cet article Quand l’IA s’attaque aux retraités est apparu en premier sur…"
     },
     {
       "titre": "Godfather Tech, la fraude bancaire sur Android",
@@ -536,24 +590,6 @@
       "extrait": "Après l'adoption en première lecture du projet de loi Résilience par l'Assemblée nationale, Bretagne Cyber Alliance lance une série de cinq rendez-vous à travers la région. L'initiative vise à accompagner les quelque 1…"
     },
     {
-      "titre": "AstraZeneca : des pirates revendiquent le vol de données de plus de 751 000 patients",
-      "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/astrazeneca-des-pirates-revendiquent-le-vol-de-donnees-de-plus-de-751-000-patients",
-      "source": "Le Monde Informatique",
-      "langue": "fr",
-      "date": "2026-12-04T14:53:52.000Z",
-      "axe": "Actu cyber",
-      "extrait": "Le groupe cybercriminel Inception affirme avoir dérobé 35 Go de données au laboratoire pharmaceutique AstraZeneca, dont des informations médicales et des documents de recherche clinique confidentiels. Les pirates…"
-    },
-    {
-      "titre": "Un agent autonome a tenté de pirater Perplexity pour dérober des identifiants cloud",
-      "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/un-agent-autonome-a-tente-de-pirater-perplexity-pour-derober-des-identifiants-cloud",
-      "source": "Le Monde Informatique",
-      "langue": "fr",
-      "date": "2026-12-04T13:44:00.000Z",
-      "axe": "Actu cyber",
-      "extrait": "Entre fin octobre et début novembre, Perplexity a été la cible d'une campagne de cyberattaque orchestrée par un agent autonome utilisant l’IA. L'objectif était de récupérer des identifiants cloud donnant accès à des…"
-    },
-    {
       "titre": "Targeted by Design: 1Password Users Hit by Impersonation Phishing Right Before the Breach Went Public",
       "lien": "https://blog.knowbe4.com/1password-impersonation-phishing-breach-disclosure",
       "source": "KnowBe4",
@@ -570,42 +606,6 @@
       "date": "2026-12-03T12:34:55.000Z",
       "axe": "Phishing",
       "extrait": "Having multi-factor authentication (MFA) in place doesn't mean your organization is safe from account takeover. Attackers are using AI to create phishing kits, carry out voice phishing attacks, and trick users into…"
-    },
-    {
-      "titre": "Cryptographie post-quantique : Anthropic explore de nouvelles pistes d’attaque avec Claude",
-      "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/cryptographie-post-quantique-anthropic-explore-de-nouvelles-pistes-d-attaque-avec-claude",
-      "source": "Le Monde Informatique",
-      "langue": "fr",
-      "date": "2026-12-01T09:49:16.000Z",
-      "axe": "Actu cyber",
-      "extrait": "Après plusieurs jours de spéculations autour d’une possible compromission de RSA-2048, Anthropic a dévoilé, le 30 novembre, quatre travaux de recherche consacrés à la cryptographie sur réseaux euclidiens. Réalisées à…"
-    },
-    {
-      "titre": "pCloud Pass victime d'une cyberattaque, des données utilisateurs exposées",
-      "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/pcloud-pass-victime-d-une-cyberattaque-des-donnees-utilisateurs-exposees",
-      "source": "Le Monde Informatique",
-      "langue": "fr",
-      "date": "2026-11-30T14:28:18.000Z",
-      "axe": "Actu cyber",
-      "extrait": "L'éditeur suisse pCloud a confirmé une intrusion visant son gestionnaire de mots de passe, après des alertes de connexions inhabituelles reçues par plusieurs utilisateurs. Si les adresses e-mail ont été exposées…"
-    },
-    {
-      "titre": "Cyberattaque au CHU de Bordeaux : 30 Go de données volés",
-      "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/cyberattaque-au-chu-de-bordeaux-30-go-de-donnees-voles",
-      "source": "Le Monde Informatique",
-      "langue": "fr",
-      "date": "2026-11-30T14:09:17.000Z",
-      "axe": "Actu cyber",
-      "extrait": "Le CHU de Bordeaux a été victime d'une intrusion informatique détectée le 23 novembre. Selon les premières investigations, près de 30 Go de données ont été consultés et exfiltrés, dont une partie provient du dossier…"
-    },
-    {
-      "titre": "Cybersecurity Act : l’UE renoncerait à classer la Chine parmi les pays à risque",
-      "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/cybersecurity-act-l-ue-renoncerait-a-classer-la-chine-parmi-les-pays-a-risque",
-      "source": "Le Monde Informatique",
-      "langue": "fr",
-      "date": "2026-11-30T08:00:00.000Z",
-      "axe": "Actu cyber",
-      "extrait": "Les États membres de l’Union européenne auraient renoncé à désigner des pays tiers présentant un risque pour la cybersécurité dans le cadre de la révision du Cybersecurity Act. Les équipementiers chinois, dont Huawei…"
     },
     {
       "titre": "Hameçonnage aux faux votes pour des concours sur WhatsApp",
