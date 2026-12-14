@@ -43,7 +43,7 @@
       `Objectif : me spécialiser en ${v("cybersécurité")} et devenir ${v("pentester")}.`,
       "Avant l'informatique : plusieurs années en hôtellerie de luxe",
       "(Fouquet's, Hôtel du Louvre, Dublin). Anglais C1, espagnol B1.",
-      `${g("Statut :")} recherche d'alternance · Courbevoie (92)`,
+      `${g("Statut :")} recherche de stage ou d'alternance · Courbevoie (92)`,
     ],
     "competences.txt": () => [
       `${v("cyber")}      Kali Linux, Nmap, Metasploit, TryHackMe, CTF et labs`,
@@ -306,7 +306,7 @@
       ];
     },
     stop: () => { etape = -1; return ["Guide arrêté. Tape " + c("help") + " pour voir toutes les commandes."]; },
-    whoami: () => [`arthur · 23 ans · ${v("futur pentester")} · en recherche d'alternance`],
+    whoami: () => [`arthur · 23 ans · ${v("futur pentester")} · en recherche de stage ou d'alternance`],
     ls: (args) => {
       const cache = args.some((a) => /^-\w*a/.test(a));
       const dossier = args.find((a) => !a.startsWith("-"));
@@ -391,7 +391,7 @@
       "PORT     STATE  SERVICE",
       `22/tcp   ${v("open")}   curiosité`,
       `80/tcp   ${v("open")}   motivation`,
-      `443/tcp  ${v("open")}   alternance`,
+      `443/tcp  ${v("open")}   stage-ou-alternance`,
       `1337/tcp ${v("open")}   pentest`,
       "Nmap done: 1 candidat trouvé, très prometteur.",
     ],
