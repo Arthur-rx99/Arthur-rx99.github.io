@@ -50,6 +50,7 @@
 
   --rayon: 6px;
   --marge: 168px; /* colonne de marge du rapport (numéros de chapitre) */
+  --largeur: 1120px; /* largeur du contenu (élargie sur les grands écrans) */
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -77,7 +78,7 @@ img { max-width: 100%; display: block; }
 h1, h2, h3 { color: var(--encre); font-weight: 700; text-wrap: balance; }
 p { text-wrap: pretty; }
 
-.container { width: min(1120px, 100% - 40px); margin: 0 auto; }
+.container { width: min(var(--largeur), 100% - 40px); margin: 0 auto; }
 
 /* =========================================================
    BOUTONS
@@ -204,7 +205,7 @@ kbd {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 18px max(20px, calc((100% - 1120px) / 2));
+  padding: 18px max(20px, calc((100% - var(--largeur)) / 2));
   color: var(--titre);
   transition: background-color 260ms var(--ease-out), padding 260ms var(--ease-out), color 260ms var(--ease-out), box-shadow 260ms var(--ease-out);
 }
@@ -288,7 +289,7 @@ kbd {
 #hero-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .hero-content {
   position: relative;
-  width: min(1120px, 100% - 40px);
+  width: min(var(--largeur), 100% - 40px);
   margin: 0 auto;
   padding: 120px 0 80px;
   pointer-events: none; /* la souris passe au travers pour piloter le scan */
@@ -632,7 +633,7 @@ kbd {
    le titre monte en bas à gauche, le rail des années avance.
    Sans JS ou avec « moins d'animations », les étapes s'empilent.
    ========================================================= */
-.recit { position: relative; width: 100vw; margin-left: calc(50% - 50vw); --bord: max(24px, calc(50vw - 560px)); }
+.recit { position: relative; width: 100vw; margin-left: calc(50% - 50vw); --bord: max(24px, calc(50vw - var(--largeur) / 2)); }
 .recit-scene { position: relative; background: var(--nuit); color: #f2f4ef; }
 .etape { position: relative; min-height: 78vh; display: flex; align-items: flex-end; overflow: hidden; }
 .etape-fond { position: absolute; inset: 0; overflow: hidden; background: var(--nuit); }
@@ -1245,7 +1246,7 @@ kbd {
 }
 
 @media (max-width: 560px) {
-  .container, .hero-content { width: min(1120px, 100% - 32px); }
+  .container, .hero-content { width: min(var(--largeur), 100% - 32px); }
   .projects { grid-template-columns: minmax(0, 1fr); }
   .filters { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
   .filter { flex: 1; justify-content: center; padding: 0 8px; font-size: 0.86rem; }
@@ -1819,4 +1820,34 @@ html:not([data-theme="sombre"]) .nav:has(.menu.open) .theme-switch { color: var(
   .theme-switch .ts-bouton { top: 7px; width: 34px; height: 34px; }
   .theme-switch[aria-checked="true"] .ts-bouton { transform: translateX(35px); }
   .theme-switch[aria-checked="true"]:active .ts-bouton { transform: translateX(35px) scale(0.92); }
+}
+
+/* =========================================================
+   GRANDS ÉCRANS (QHD 2560×1440 et plus)
+   Sous 2200 px rien ne change. Au-delà, tout grandit d'un cran :
+   le texte (rem), la largeur du rapport et la colonne de marge,
+   pour garder les proportions du desktop 1920 au lieu d'une
+   colonne étroite perdue au milieu de l'écran.
+   ========================================================= */
+@media (min-width: 2200px) {
+  html { font-size: 118.75%; }
+  :root { --largeur: 1360px; --marge: 200px; }
+  .section { padding: 92px 0; }
+  .subtitle { margin-bottom: 58px; }
+  .about > .reveal { grid-template-columns: var(--marge) minmax(0, 1fr) 360px; }
+  .skills { gap: 42px; margin-top: 76px; }
+  .projects { gap: 48px 34px; }
+  /* parcours : le texte n'a plus que la marge de gauche (avant, la marge de droite
+     mangeait toute la largeur et le titre passait à un mot par ligne) */
+  .etape-texte { padding-right: 0; max-width: calc(var(--bord) + 680px); }
+  .fond-carte { width: clamp(320px, 30vw, 720px); }
+}
+@media (min-width: 2500px) {
+  html { font-size: 133.33%; }
+  :root { --largeur: 1500px; --marge: 224px; }
+  .section { padding: 104px 0; }
+  .about > .reveal { grid-template-columns: var(--marge) minmax(0, 1fr) 400px; }
+  .etape-texte { max-width: calc(var(--bord) + 760px); }
+  /* les deux touches flottantes (thème, terminal) suivent le reste */
+  .term-btn, .theme-switch { zoom: 1.25; }
 }
