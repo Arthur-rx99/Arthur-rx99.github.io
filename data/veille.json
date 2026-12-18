@@ -1,5 +1,5 @@
 {
-  "miseAJour": "2026-12-17T11:30:42.108Z",
+  "miseAJour": "2026-12-18T11:00:39.809Z",
   "sources": [
     "CERT-FR",
     "Cybermalveillance.gouv.fr",
@@ -44,7 +44,7 @@
       "url": "https://www.lemondeinformatique.fr/flux-rss/thematique/securite/rss.xml",
       "ok": true,
       "lus": 50,
-      "gardes": 30
+      "gardes": 32
     },
     {
       "source": "BleepingComputer",
@@ -65,25 +65,241 @@
       "url": "https://www.malwarebytes.com/blog/feed/index.xml",
       "ok": true,
       "lus": 20,
-      "gardes": 9
+      "gardes": 7
     },
     {
       "source": "KnowBe4",
       "url": "https://blog.knowbe4.com/rss.xml",
       "ok": true,
       "lus": 10,
-      "gardes": 5
+      "gardes": 4
     }
   ],
   "articles": [
     {
-      "titre": "Microsoft: Windows IIS2Bleed flaw now exploited in attacks",
-      "lien": "https://www.bleepingcomputer.com/news/microsoft/microsoft-flags-windows-iis2bleed-flaw-as-actively-exploited/",
+      "titre": "Deloitte data breach exposed info of nearly 390,000 employees",
+      "lien": "https://www.bleepingcomputer.com/news/security/deloitte-breach-exposed-payroll-data-of-nearly-390-000-employees/",
       "source": "BleepingComputer",
       "langue": "en",
-      "date": "2026-12-17T11:19:46.000Z",
+      "date": "2026-12-18T10:20:40.000Z",
       "axe": "Actu cyber",
-      "extrait": "Microsoft warned customers on Wednesday that attackers are now exploiting a high-severity flaw recently patched in the Windows HTTP.sys kernel driver. [...]"
+      "extrait": "Deloitte, one of the world's largest accounting firms, revealed earlier this week that attackers stole the payroll data of nearly 390,000 employees in a September hack. [...]"
+    },
+    {
+      "titre": "Cormeilles-en-Parisis : Majin diffuse 225 979 documents",
+      "lien": "https://www.zataz.com/cormeilles-en-parisis-majin-diffuse-225-979-documents/",
+      "source": "ZATAZ",
+      "langue": "fr",
+      "date": "2026-12-18T10:06:09.000Z",
+      "axe": "Actu cyber",
+      "extrait": "Cyberattaque à Cormeilles-en-Parisis : Majin revendique la diffusion de 225 979 documents dérobés à la mairie. Cet article Cormeilles-en-Parisis : Majin diffuse 225 979 documents est apparu en premier sur ZATAZ.COM ."
+    },
+    {
+      "titre": "SonicWall warns of critical SMA1000 flaw targeted in attacks",
+      "lien": "https://www.bleepingcomputer.com/news/security/sonicwall-warns-of-critical-sma1000-flaw-targeted-in-attacks/",
+      "source": "BleepingComputer",
+      "langue": "en",
+      "date": "2026-12-18T09:16:32.000Z",
+      "axe": "Actu cyber",
+      "extrait": "SonicWall warned customers that attackers are targeting a critical SMA1000 authentication bypass vulnerability patched on Thursday. [...]"
+    },
+    {
+      "titre": "CISA Flags 21 Flaws Under Active Attack, Including PingAM, Barracuda ESG, and Drupal",
+      "lien": "https://thehackernews.com/2026/12/cisa-flags-21-flaws-under-active-attack.html",
+      "source": "The Hacker News",
+      "langue": "en",
+      "date": "2026-12-18T08:56:08.000Z",
+      "axe": "Actu cyber",
+      "extrait": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) has added three security flaws impacting Ping Identity PingAM, Barracuda Email Security Gateway (ESG), and Drupal Core to its Known Exploited…"
+    },
+    {
+      "titre": "1Password links November security breach to fake job interview",
+      "lien": "https://www.bleepingcomputer.com/news/security/1password-links-november-security-breach-to-fake-job-interview/",
+      "source": "BleepingComputer",
+      "langue": "en",
+      "date": "2026-12-18T08:13:51.000Z",
+      "axe": "Actu cyber",
+      "extrait": "1Password says that attackers who stole customer data in a November breach first infected a 1Password developer's personal computer with malware in a fake job interview. [...]"
+    },
+    {
+      "titre": "1Password Hack Began With a Fake Job Interview and Led to Customer Account Data Theft",
+      "lien": "https://thehackernews.com/2026/12/1password-hack-began-with-fake-job.html",
+      "source": "The Hacker News",
+      "langue": "en",
+      "date": "2026-12-18T06:04:58.000Z",
+      "axe": "Actu cyber",
+      "extrait": "An attacker used a stolen developer token to push unreviewed code to one of 1Password's production services and download customer account records before responders rolled the service back, the password manager said in…"
+    },
+    {
+      "titre": "Hackers Exploit Two More Acronis Backup Flaws in cPanel Privilege Escalation Attacks",
+      "lien": "https://thehackernews.com/2026/12/hackers-exploit-two-more-acronis-backup.html",
+      "source": "The Hacker News",
+      "langue": "en",
+      "date": "2026-12-18T06:00:54.000Z",
+      "axe": "Actu cyber",
+      "extrait": "Attackers have used two more flaws in the Acronis Backup plugin for cPanel & WHM in \"limited, targeted attacks,\" Acronis, the backup and data protection company, said this week. Both are high-severity privilege…"
+    },
+    {
+      "titre": "Critical ServiceNow AI Platform Bug Exploited in Attacks Allows Unauthenticated Code Execution",
+      "lien": "https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html",
+      "source": "The Hacker News",
+      "langue": "en",
+      "date": "2026-12-18T05:21:43.000Z",
+      "axe": "Actu cyber",
+      "extrait": "ServiceNow has shipped updates to fix three security flaws in the ServiceNow AI Platform, including one critical-rated flaw that could allow arbitrary code execution on an affected instance. Tracked as CVE-2026-138442…"
+    },
+    {
+      "titre": "SonicWall Warns of Suspected Exploitation Attempts Targeting Critical SMA 1000 Vulnerability",
+      "lien": "https://thehackernews.com/2026/12/sonicwall-warns-of-suspected.html",
+      "source": "The Hacker News",
+      "langue": "en",
+      "date": "2026-12-18T05:21:26.000Z",
+      "axe": "Actu cyber",
+      "extrait": "SonicWall has released security fixes to address a critical vulnerability impacting SMA 1000 Series appliances that's believed to have witnessed exploitation attempts in the wild. The vulnerability, tracked as…"
+    },
+    {
+      "titre": "Four Critical VMware Flaws Could Enable VM Escape and Arbitrary Code Execution on Hosts",
+      "lien": "https://thehackernews.com/2026/12/four-critical-vmware-flaws-could-enable.html",
+      "source": "The Hacker News",
+      "langue": "en",
+      "date": "2026-12-18T05:18:19.000Z",
+      "axe": "Actu cyber",
+      "extrait": "Broadcom on Thursday released updates to address 13 security vulnerabilities impacting VMware ESX, vCenter, Workstation, Fusion, and Remote Console, including four critical issues that could be exploited to execute…"
+    },
+    {
+      "titre": "Booking.com warns of third-party breach exposing ID verification data",
+      "lien": "https://www.bleepingcomputer.com/news/security/bookingcom-warns-of-third-party-breach-exposing-id-verification-data/",
+      "source": "BleepingComputer",
+      "langue": "en",
+      "date": "2026-12-17T20:19:23.000Z",
+      "axe": "Actu cyber",
+      "extrait": "Booking.com is warning about a data breach at a third-party identity verification service provider that exposed potentially sensitive personal information, including identification document data. [...]"
+    },
+    {
+      "titre": "Critical Node.js 26 JSON.parse Flaw Could Allow Unauthenticated Remote Code Execution",
+      "lien": "https://thehackernews.com/2026/12/critical-nodejs-26-jsonparse-flaw-could.html",
+      "source": "The Hacker News",
+      "langue": "en",
+      "date": "2026-12-17T19:48:21.000Z",
+      "axe": "Actu cyber",
+      "extrait": "A critical flaw in the JSON.parse() function built into Node.js 26 lets a remote attacker who can send JSON to an application crash it, no login needed. One privately reported exploit, reproduced by the Node.js project's…"
+    },
+    {
+      "titre": "Redis suffers security breach exposing customer database backups",
+      "lien": "https://www.bleepingcomputer.com/news/security/redis-suffers-security-breach-exposing-customer-database-backups/",
+      "source": "BleepingComputer",
+      "langue": "en",
+      "date": "2026-12-17T19:24:00.000Z",
+      "axe": "Actu cyber",
+      "extrait": "Redis has disclosed a security incident in which attackers gained unauthorized access to its development and software release infrastructure. [...]"
+    },
+    {
+      "titre": "ThreatsDay: 18-Second Account Hijack, AI-Powered Bank Hacks, 100+ Critical Flaws and 17 More Stories",
+      "lien": "https://thehackernews.com/2026/12/threatsday-18-second-account-hijack-ai.html",
+      "source": "The Hacker News",
+      "langue": "en",
+      "date": "2026-12-17T18:55:47.000Z",
+      "axe": "Actu cyber",
+      "extrait": "How much work does a hacker actually have to do these days? Less than you might think. Taking over an account can be a matter of seconds. Finding vulnerable servers has become a numbers game. And AI is getting rather…"
+    },
+    {
+      "titre": "Germany sends Android device alerts to Keenadu malware victims",
+      "lien": "https://www.bleepingcomputer.com/news/security/germany-sends-android-device-alerts-to-keenadu-malware-victims/",
+      "source": "BleepingComputer",
+      "langue": "en",
+      "date": "2026-12-17T17:32:37.000Z",
+      "axe": "Actu cyber",
+      "extrait": "Germany's Federal Office for Information Security (BSI) has sinkholed the Keenadu Android backdoor communications and is using the malware itself to display pop-up warnings to users with infected devices. [...]"
+    },
+    {
+      "titre": "Belgique : Cloudflare et OpenDNS arrêtent leurs DNS publics",
+      "lien": "https://www.zataz.com/belgique-cloudflare-et-opendns-arretent-leurs-dns-publics/",
+      "source": "ZATAZ",
+      "langue": "fr",
+      "date": "2026-12-17T17:08:28.000Z",
+      "axe": "Actu cyber",
+      "extrait": "Cloudflare et OpenDNS quittent la Belgique, menaçant la connectivité des particuliers et des entreprises. Cet article Belgique : Cloudflare et OpenDNS arrêtent leurs DNS publics est apparu en premier sur ZATAZ.COM ."
+    },
+    {
+      "titre": "PHP corrige cinq failles critiques dans ses versions 8.2 à 8.6",
+      "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/php-corrige-cinq-failles-critiques-dans-ses-versions-8-2-a-8-6",
+      "source": "Le Monde Informatique",
+      "langue": "fr",
+      "date": "2026-12-17T16:53:48.000Z",
+      "axe": "Actu cyber",
+      "extrait": "L'équipe de développement de PHP a publié ce 17 décembre les correctifs de sécurité annoncés la veille. Parmi les vulnérabilités corrigées, plusieurs peuvent conduire à l'exécution de code à distance ou à des injections…"
+    },
+    {
+      "titre": "PHP fixes two critical RCE flaws in Apache mod_php",
+      "lien": "https://www.bleepingcomputer.com/news/security/php-fixes-two-critical-rce-flaws-in-apache-mod-php/",
+      "source": "BleepingComputer",
+      "langue": "en",
+      "date": "2026-12-17T16:38:25.000Z",
+      "axe": "Actu cyber",
+      "extrait": "The PHP development team has released security updates for multiple vulnerabilities, including two critical flaws that could allow unauthenticated attackers to remotely execute code on Apache web servers. [...]"
+    },
+    {
+      "titre": "NIS 2 : ce qui va changer pour les victimes de cyberattaques. Questions à la Députée Marie-Agnès Poussier-Winsback",
+      "lien": "https://www.zataz.com/nis2-victimes-cyberattaques/",
+      "source": "ZATAZ",
+      "langue": "fr",
+      "date": "2026-12-17T16:28:19.000Z",
+      "axe": "Actu cyber",
+      "extrait": "NIS 2, cyberattaques et fuites de données : Marie-Agnès Poussier-Winsback répond aux questions de ZATAZ. Cet article NIS 2 : ce qui va changer pour les victimes de cyberattaques. Questions à la Députée Marie-Agnès…"
+    },
+    {
+      "titre": "Pare-feu Cisco : le CERT-FR alerte sur une vulnérabilité critique activement exploitée",
+      "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/pare-feu-cisco-le-cert-fr-alerte-sur-une-vulnerabilite-critique-activement-exploitee",
+      "source": "Le Monde Informatique",
+      "langue": "fr",
+      "date": "2026-12-17T16:11:48.000Z",
+      "axe": "Actu cyber",
+      "extrait": "L'Agence nationale de la sécurité des systèmes d'information (Anssi) a publié, ce 17 décembre, une alerte concernant les pare-feu Cisco Secure Firewall ASA et FTD. Elle recommande aux entreprises d'installer les…"
+    },
+    {
+      "titre": "Warning: Phishing Lures Are Posing as Customer Complaints",
+      "lien": "https://blog.knowbe4.com/warning-phishing-lures-are-posing-as-customer-complaints",
+      "source": "KnowBe4",
+      "langue": "en",
+      "date": "2026-12-17T16:00:00.000Z",
+      "axe": "Phishing",
+      "extrait": "A phishing campaign is using phony customer complaints to trick employees into downloading malware, according to researchers at Fortinet. The emails claim that the customer received a defective product, and purportedly…"
+    },
+    {
+      "titre": "Ce que l’IA change dans le métier d’expert en cybersécurité",
+      "lien": "https://www.zataz.com/expert-cybersecurite-intelligence-artificielle/",
+      "source": "ZATAZ",
+      "langue": "fr",
+      "date": "2026-12-17T15:00:09.000Z",
+      "axe": "Actu cyber",
+      "extrait": "L'intelligence artificielle transforme le métier d'expert en cybersécurité, ses outils, ses missions et ses compétences. Cet article Ce que l’IA change dans le métier d’expert en cybersécurité est apparu en premier sur…"
+    },
+    {
+      "titre": "Vestiaire Collective : fuite de données d’anciens clients",
+      "lien": "https://www.zataz.com/vestiaire-collective-fuite-de-donnees-danciens-clients/",
+      "source": "ZATAZ",
+      "langue": "fr",
+      "date": "2026-12-17T13:34:28.000Z",
+      "axe": "Actu cyber",
+      "extrait": "Vestiaire Collective révèle une fuite de données touchant les données personnelles d’anciens utilisateurs. Cet article Vestiaire Collective : fuite de données d’anciens clients est apparu en premier sur ZATAZ.COM ."
+    },
+    {
+      "titre": "I-Tracing mise sur l'IA agentique pour accélérer la qualification des vulnérabilités critiques",
+      "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/i-tracing-mise-sur-l-ia-agentique-pour-accelerer-la-qualification-des-vulnerabilites-critiques",
+      "source": "Le Monde Informatique",
+      "langue": "fr",
+      "date": "2026-12-17T13:15:00.000Z",
+      "axe": "Actu cyber",
+      "extrait": "Avec Agentic VOC, I-Tracing développe un service de qualification des vulnérabilités reposant sur des agents IA. L'objectif est d'identifier les systèmes potentiellement exposés dès la divulgation d'une faille, sans…"
+    },
+    {
+      "titre": "Une faille critique dans les pare-feux Cisco activement exploitée",
+      "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/une-faille-critique-dans-les-pare-feux-cisco-activement-exploitee",
+      "source": "Le Monde Informatique",
+      "langue": "fr",
+      "date": "2026-12-17T12:30:00.000Z",
+      "axe": "Actu cyber",
+      "extrait": "Cisco alerte sur l'exploitation active d'une vulnérabilité critique dans ses pare-feux Secure Firewall ASA et FTD. Notée 10 sur 10 sur l'échelle CVSS, cette faille permet à un attaquant distant non authentifié d'exécuter…"
     },
     {
       "titre": "PHP prépare de nouveaux correctifs pour des failles critiques",
@@ -95,15 +311,6 @@
       "extrait": "Après les alertes d'octobre et de novembre, l'équipe de sécurité de PHP s'apprête à publier de nouveaux correctifs ce jeudi 17 décembre. Cette troisième vague de mises à jour en moins de deux mois concerne toutes les…"
     },
     {
-      "titre": "New GhostBroker Android malware uses 133 exploits to root devices",
-      "lien": "https://www.bleepingcomputer.com/news/security/new-ghostbroker-android-malware-uses-133-exploits-to-root-devices/",
-      "source": "BleepingComputer",
-      "langue": "en",
-      "date": "2026-12-17T10:00:00.000Z",
-      "axe": "Actu cyber",
-      "extrait": "A new Android malware called GhostBroker, distributed through a fraudulent investment platform, is packing more than 100 exploits to root devices. [...]"
-    },
-    {
       "titre": "Inside the AI deepfake tool that turns your photos into nudes",
       "lien": "https://www.malwarebytes.com/blog/threat-intel/2026/12/inside-the-ai-deepfake-tool-that-turns-your-photos-into-nudes",
       "source": "Malwarebytes",
@@ -111,24 +318,6 @@
       "date": "2026-12-17T09:25:03.000Z",
       "axe": "Vishing",
       "extrait": "Scammers and extortionists are using AI tools on the dark web to create fake nudes and pornographic videos from a single photo."
-    },
-    {
-      "titre": "To Me, My PHP Admins! Get Ready for a Critical Security Release Coming December 17",
-      "lien": "https://thehackernews.com/2026/12/to-me-my-php-admins-get-ready-for.html",
-      "source": "The Hacker News",
-      "langue": "en",
-      "date": "2026-12-17T08:47:35.000Z",
-      "axe": "Actu cyber",
-      "extrait": "The maintainer of the PHP programming language issued an advisory on Wednesday announcing an upcoming critical security release. The security release, per the PHP Foundation, is scheduled for December 17, 2026, between…"
-    },
-    {
-      "titre": "Hackers Exploit Critical Barracuda Flaw to Hijack Email Security Gateways and Erase Logs",
-      "lien": "https://thehackernews.com/2026/12/hackers-exploit-critical-barracuda-flaw.html",
-      "source": "The Hacker News",
-      "langue": "en",
-      "date": "2026-12-17T08:36:28.000Z",
-      "axe": "Actu cyber",
-      "extrait": "Attackers have exploited a critical flaw in Barracuda Email Security Gateway (ESG) appliances to gain root access, install persistent malicious files, and remove log entries, Barracuda said yesterday. The appliances…"
     },
     {
       "titre": "Suspected Hack-for-Hire Group Targets Gulf Strategic Sectors With Targeted Credential Phishing",
@@ -140,15 +329,6 @@
       "extrait": "Cybersecurity researchers have disclosed details of an espionage-motivated threat cluster called TA393 that mainly singles out government, investment, and energy organizations in the United Arab Emirates and Saudi…"
     },
     {
-      "titre": "Hackers Breach U.S. Justice Department Emergency Alert System Using AI-Assisted Attack Tools",
-      "lien": "https://thehackernews.com/2026/12/hackers-breach-us-justice-department.html",
-      "source": "The Hacker News",
-      "langue": "en",
-      "date": "2026-12-17T08:01:26.000Z",
-      "axe": "Actu cyber",
-      "extrait": "Hackers broke into a U.S. Justice Department system used to send emergency alerts to federal personnel, according to security researchers and people familiar with the incident. Files copied from the system's databases…"
-    },
-    {
       "titre": "NemesIIS : un ver automatise les attaques contre les serveurs Microsoft IIS",
       "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/nemesiis-un-ver-automatise-les-attaques-contre-les-serveurs-microsoft-iis",
       "source": "Le Monde Informatique",
@@ -156,15 +336,6 @@
       "date": "2026-12-17T07:15:00.000Z",
       "axe": "Actu cyber",
       "extrait": "La vulnérabilité critique NemesIIS est désormais exploitée par un ver informatique capable de se propager de manière autonome. Microsoft confirme cette menace, tandis que les chercheurs d'ESET identifient la France parmi…"
-    },
-    {
-      "titre": "Drupal Warns of Actively Exploited Critical JSON:API Flaw That Can Expose Restricted Data",
-      "lien": "https://thehackernews.com/2026/12/drupal-warns-of-actively-exploited.html",
-      "source": "The Hacker News",
-      "langue": "en",
-      "date": "2026-12-17T07:14:15.000Z",
-      "axe": "Actu cyber",
-      "extrait": "Attackers are exploiting a critical vulnerability in Drupal's core JSON:API module that can expose restricted site data, the Drupal security team said yesterday. The module gives applications a web interface to site…"
     },
     {
       "titre": "Anthropic, OpenAI et Meta mettent au jour un réseau de recrutement militaire russe exploitant l'IA",
@@ -176,85 +347,13 @@
       "extrait": "Une société informatique basée à Moscou aurait détourné plusieurs outils d'IA générative pour recruter des ressortissants étrangers destinés à combattre en Ukraine. Les investigations d'Anthropic, d'OpenAI et de Meta…"
     },
     {
-      "titre": "Hackers Exploit Critical FortiWeb Flaw to Plant Admin Backdoors that Survive Patching",
-      "lien": "https://thehackernews.com/2026/12/hackers-exploit-critical-fortiweb-flaw.html",
-      "source": "The Hacker News",
-      "langue": "en",
-      "date": "2026-12-17T05:16:22.000Z",
+      "titre": "Evolution des publications vulnérabilités du CERT-FR (17 décembre 2026)",
+      "lien": "https://www.cert.cyber.gouv.fr/actualite/CERTFR-2026-ACT-053/",
+      "source": "CERT-FR",
+      "langue": "fr",
+      "date": "2026-12-17T00:00:00.000Z",
       "axe": "Actu cyber",
-      "extrait": "A newly patched critical security flaw impacting Fortinet FortiWeb has come under active exploitation in the wild. The vulnerability, tracked as CVE-2026-142383 (CVSS score: 9.8), refers to a path traversal flaw in the…"
-    },
-    {
-      "titre": "US Justice Department confirms cyberattack amid AI hacking wave",
-      "lien": "https://www.bleepingcomputer.com/news/security/us-justice-department-confirms-cyberattack-amid-ai-hacking-wave/",
-      "source": "BleepingComputer",
-      "langue": "en",
-      "date": "2026-12-17T01:34:34.000Z",
-      "axe": "Actu cyber",
-      "extrait": "The U.S. Department of Justice (DOJ) is investigating a data breach after hackers compromised its emergency communications system in an AI-powered cyberattack exploiting the critical NemesIIS vulnerability. [...]"
-    },
-    {
-      "titre": "Luxury watchmaker OMEGA discloses data breach impacting customers",
-      "lien": "https://www.bleepingcomputer.com/news/security/luxury-watchmaker-omega-discloses-data-breach-impacting-customers/",
-      "source": "BleepingComputer",
-      "langue": "en",
-      "date": "2026-12-16T22:32:21.000Z",
-      "axe": "Actu cyber",
-      "extrait": "Luxury Swiss watchmaker OMEGA disclosed that hackers exploited a vulnerability in a third-party component to access customers' personal data. [...]"
-    },
-    {
-      "titre": "Hostelworld data breach exposes guest bookings, contact details",
-      "lien": "https://www.bleepingcomputer.com/news/security/hostelworld-data-breach-exposes-guest-bookings-contact-details/",
-      "source": "BleepingComputer",
-      "langue": "en",
-      "date": "2026-12-16T21:37:40.000Z",
-      "axe": "Actu cyber",
-      "extrait": "Online booking platform Hostelworld is notifying customers about a data breach in which attackers exploited a vulnerability in its IT systems to access guest booking information. [...]"
-    },
-    {
-      "titre": "Resy dining reservation service taken offline after security incident",
-      "lien": "https://www.bleepingcomputer.com/news/security/resy-dining-reservation-service-taken-offline-after-security-incident/",
-      "source": "BleepingComputer",
-      "langue": "en",
-      "date": "2026-12-16T20:46:03.000Z",
-      "axe": "Actu cyber",
-      "extrait": "Resy has confirmed it's investigating suspicious activity on its systems that knocked its restaurant booking service offline for more than seven hours on Wednesday. [...]"
-    },
-    {
-      "titre": "Hackers exploit critical FortiWeb flaw to create rogue admin accounts",
-      "lien": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-fortiweb-flaw-to-create-rogue-admin-accounts/",
-      "source": "BleepingComputer",
-      "langue": "en",
-      "date": "2026-12-16T20:42:34.000Z",
-      "axe": "Actu cyber",
-      "extrait": "Hackers are exploiting a critical Fortinet FortiWeb authentication bypass vulnerability to create backdoor administrator accounts, steal device configurations, and gain access to internal applications. [...]"
-    },
-    {
-      "titre": "New Linux 'Dirty Wrap' Exploit Lets Unprivileged Users Gain Root Across Major Distributions",
-      "lien": "https://thehackernews.com/2026/12/new-linux-dirty-wrap-exploit-lets.html",
-      "source": "The Hacker News",
-      "langue": "en",
-      "date": "2026-12-16T19:26:51.000Z",
-      "axe": "Actu cyber",
-      "extrait": "A newly disclosed flaw in the Linux kernel, called Dirty Wrap, lets an unprivileged local user gain root on affected systems. A security researcher also reported using it to escape from Docker containers to the host…"
-    },
-    {
-      "titre": "Cisco warns of max severity ASA, FTD firewall flaw exploited in attacks",
-      "lien": "https://www.bleepingcomputer.com/news/security/cisco-warns-of-max-severity-asa-ftd-firewall-flaw-exploited-in-attacks/",
-      "source": "BleepingComputer",
-      "langue": "en",
-      "date": "2026-12-16T19:04:36.000Z",
-      "axe": "Actu cyber",
-      "extrait": "Cisco is warning of a maximum-severity remote code execution vulnerability in its Secure Firewall ASA and FTD software that is being actively exploited and could allow hackers to take complete control of affected…"
-    },
-    {
-      "titre": "Cisco Discloses Actively Exploited CVSS 10.0 VPN RCE Flaw in ASA and FTD Firewalls",
-      "lien": "https://thehackernews.com/2026/12/cisco-discloses-actively-exploited-cvss.html",
-      "source": "The Hacker News",
-      "langue": "en",
-      "date": "2026-12-16T18:49:03.000Z",
-      "axe": "Actu cyber",
-      "extrait": "A critical flaw in Cisco Secure Firewall ASA and FTD software has been exploited in the wild, Cisco warned yesterday. Tracked as CVE-2026-131524 (CVSS score: 10.0), the bug could allow a remote attacker with no login…"
+      "extrait": "Depuis plus de 26 ans, le CERT-FR publie sur son site des avis de sécurité, alertes et bulletins d’actualité destinés à informer des vulnérabilités affectant des logiciels utilisés par ses bénéficiaires. Le CERT-FR a…"
     },
     {
       "titre": "Oracle corrige une faille critique vieille de 24 ans dans Oracle Database",
@@ -455,60 +554,6 @@
       "extrait": "Affaire 84city : un suspect interpellé, un agent IA au cœur de l’enquête et des ventes de données revendiquées. Cet article Piratage de l’OM et du RN : le pirate était déjà en prison ! est apparu en premier sur ZATAZ.COM…"
     },
     {
-      "titre": "France / Algérie : un pirate revendique des vols de données",
-      "lien": "https://www.zataz.com/algerie-un-pirate-revendique-des-vols-de-donnees/",
-      "source": "ZATAZ",
-      "langue": "fr",
-      "date": "2026-12-14T08:47:54.000Z",
-      "axe": "Actu cyber",
-      "extrait": "Un pirate revendique des vols de données d’entreprises, notamment en Algérie. ZATAZ analyse la piste des accès NumiditCloud. Cet article France / Algérie : un pirate revendique des vols de données est apparu en premier…"
-    },
-    {
-      "titre": "Cybersécurité : seules 26 % des organisations s’estiment capables de corriger une faille critique en moins de 24 heures",
-      "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/cybersecurite-seules-26-des-organisations-s-estiment-capables-de-corriger-une-faille-critique-en-moins-de-24-heures",
-      "source": "Le Monde Informatique",
-      "langue": "fr",
-      "date": "2026-12-14T07:30:00.000Z",
-      "axe": "Actu cyber",
-      "extrait": "L’intelligence artificielle accélère la découverte et l’exploitation des vulnérabilités, obligeant les entreprises à revoir leurs stratégies de cyberdéfense. Selon le Capgemini Research Institute, 85 % des organisations…"
-    },
-    {
-      "titre": "Pannes Azure et Microsoft 365, ministères piratés : un week-end sous tension pour l'IT",
-      "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/ministeres-pirates-pannes-microsoft-365-les-revelations-d-un-week-end-sous-tension",
-      "source": "Le Monde Informatique",
-      "langue": "fr",
-      "date": "2026-12-14T07:15:00.000Z",
-      "axe": "Actu cyber",
-      "extrait": "La direction générale du Trésor et les ministères de la Santé et du Travail ont révélé avoir été victimes de cyberattaques, tandis que plusieurs incidents techniques ont perturbé Microsoft 365, notamment Outlook, Word et…"
-    },
-    {
-      "titre": "Bulletin d'actualité CERTFR-2026-ACT-052 (14 décembre 2026)",
-      "lien": "https://www.cert.cyber.gouv.fr/actualite/CERTFR-2026-ACT-052/",
-      "source": "CERT-FR",
-      "langue": "fr",
-      "date": "2026-12-14T00:00:00.000Z",
-      "axe": "Actu cyber",
-      "extrait": "Ce bulletin d'actualité du CERT-FR revient sur les vulnérabilités significatives de la semaine passée pour souligner leurs criticités. Il ne remplace pas l'analyse de l'ensemble des avis et alertes publiés par le CERT-FR…"
-    },
-    {
-      "titre": "Nouvelle cyber attaque au Ministére des Finances, l’IA accélère les intrusions",
-      "lien": "https://www.zataz.com/nouvelle-cyber-attaque-au-ministere-des-finances-lia-accelere-les-intrusions/",
-      "source": "ZATAZ",
-      "langue": "fr",
-      "date": "2026-12-13T07:32:24.000Z",
-      "axe": "Actu cyber",
-      "extrait": "Bercy suspend ses services informatiques après une cyberattaque. Microsoft confirme l’usage d’ARTEX contre NemesIIS. Cet article Nouvelle cyber attaque au Ministére des Finances, l’IA accélère les intrusions est apparu…"
-    },
-    {
-      "titre": "Nouvelle cyber attaque au Ministére des Finances, l’IA accélère les intrusions",
-      "lien": "https://www.zataz.com/nouvelle-cyber-attaque-au-finistere-des-finances-lia-accelere-les-intrusions/",
-      "source": "ZATAZ",
-      "langue": "fr",
-      "date": "2026-12-13T07:32:24.000Z",
-      "axe": "Actu cyber",
-      "extrait": "Bercy suspend ses services informatiques après une cyberattaque. Microsoft confirme l’usage d’ARTEX contre NemesIIS. Cet article Nouvelle cyber attaque au Ministére des Finances, l’IA accélère les intrusions est apparu…"
-    },
-    {
       "titre": "China-Linked Hackers Use Nepal-Tibet Flood Lures in Sliver Phishing Campaign Targeting Over 200",
       "lien": "https://thehackernews.com/2026/12/china-linked-hackers-use-nepal-tibet.html",
       "source": "The Hacker News",
@@ -518,24 +563,6 @@
       "extrait": "A China-nexus threat actor has been observed leveraging lures related to the August 2026 Nepal-Tibet floods to target Tibetan organizations with an aim to deliver the Sliver implant. The targeted spear-phishing campaigns…"
     },
     {
-      "titre": "Agents de code IA : imposez une validation humaine avant chaque mise en production",
-      "lien": "https://www.zataz.com/agents-de-code-ia-imposez-une-validation-humaine-avant-chaque-mise-en-production/",
-      "source": "ZATAZ",
-      "langue": "fr",
-      "date": "2026-12-12T15:51:34.000Z",
-      "axe": "Actu cyber",
-      "extrait": "Les agents de code comme Claude Code, Codex ou OpenCode produisent désormais de vraies modifications. La difficulté n’est plus d’écrire le code. Elle consiste à répondre à quatre questions : qui a demandé la…"
-    },
-    {
-      "titre": "Agence de communication piratée, journalistes ciblés",
-      "lien": "https://www.zataz.com/agence-de-communication-piratee-journalistes-cibles/",
-      "source": "ZATAZ",
-      "langue": "fr",
-      "date": "2026-12-12T09:50:51.000Z",
-      "axe": "Actu cyber",
-      "extrait": "Le 8 décembre 2026, une agence de communication française piratée a servi de relais à un hameçonnage ciblant des journalistes. Cet article Agence de communication piratée, journalistes ciblés est apparu en premier sur…"
-    },
-    {
       "titre": "Alert: Phishing Pages Target Spanish Speakers With Android Malware",
       "lien": "https://blog.knowbe4.com/alert-phishing-pages-target-spanish-speakers-with-android-malware",
       "source": "KnowBe4",
@@ -543,24 +570,6 @@
       "date": "2026-12-11T19:00:00.000Z",
       "axe": "Phishing",
       "extrait": "Researchers at DomainTools warn that malicious websites are posing as Google Chrome update pages to trick users into installing malware. The phishing pages are in Spanish and appear to be targeting users in Latin…"
-    },
-    {
-      "titre": "Printemps et Le Five : des données personnelles en vente, par un pirate informatique ?",
-      "lien": "https://www.zataz.com/printemps-et-le-five-des-donnees-personnelles-en-vente-par-un-pirate-informatique/",
-      "source": "ZATAZ",
-      "langue": "fr",
-      "date": "2026-12-11T16:24:22.000Z",
-      "axe": "Actu cyber",
-      "extrait": "Printemps.com et LeFive.fr : un pirate informatique revendique la vente de centaines de milliers de données personnelles en France. Cet article Printemps et Le Five : des données personnelles en vente, par un pirate…"
-    },
-    {
-      "titre": "RuView détecte les mouvements par Wi-Fi, sans caméra",
-      "lien": "https://www.zataz.com/ruview-detecte-les-mouvements-par-wi-fi-sans-camera/",
-      "source": "ZATAZ",
-      "langue": "fr",
-      "date": "2026-12-11T15:43:34.000Z",
-      "axe": "Actu cyber",
-      "extrait": "RuView détecte des mouvements par Wi-Fi sans caméra. Ce que montrent ses tests et ce que la domotique peut révéler. Cet article RuView détecte les mouvements par Wi-Fi, sans caméra est apparu en premier sur ZATAZ.COM ."
     },
     {
       "titre": "Your KnowBe4 Fresh Content Updates | November 2026",
@@ -588,15 +597,6 @@
       "date": "2026-12-08T13:00:04.000Z",
       "axe": "Phishing",
       "extrait": "Cybercriminals never miss an opportunity to capitalize on a multiday developing story that dominates the news. When high-profile companies and leaders are in the spotlight, threat actors quickly pivot to take advantage…"
-    },
-    {
-      "titre": "Patchwork Hackers Target 123 Organizations in Espionage Campaigns Using BADNEWS Backdoor",
-      "lien": "https://thehackernews.com/2026/12/patchwork-hackers-target-123.html",
-      "source": "The Hacker News",
-      "langue": "en",
-      "date": "2026-12-07T08:28:10.000Z",
-      "axe": "Phishing",
-      "extrait": "Cybersecurity researchers have disclosed multiple cyber espionage campaigns orchestrated by an India-nexus threat actor dubbed Patchwork (aka Chinastrats, Dropping Elephant, Louse, Operation Hangover, Quilted Tiger, and…"
     },
     {
       "titre": "Microsoft 365 : une campagne de phishing compromet 305 organisations",
