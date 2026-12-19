@@ -7,229 +7,226 @@
 <meta name="description" content="HelpDesk Simulator : un jeu à la première personne, jouable dans le navigateur, sur le premier jour d'un technicien de support informatique.">
 <style>
 /* polices libres, voir fonts/LICENCES.txt */
-@font-face{font-family:"Instrument Sans";font-weight:400 700;font-display:swap;src:url("fonts/instrumentsans-normal-400-700.woff2") format("woff2")}
-@font-face{font-family:"Instrument Serif";font-weight:400;font-display:swap;src:url("fonts/instrumentserif-normal-400.woff2") format("woff2")}
-@font-face{font-family:"Instrument Serif";font-weight:400;font-style:italic;font-display:swap;src:url("fonts/instrumentserif-italic-400.woff2") format("woff2")}
+@font-face{font-family:"Inter Tight";font-weight:300 600;font-display:swap;src:url("fonts/intertight-300-600.woff2") format("woff2")}
 @font-face{font-family:"Plex Mono";font-weight:400;font-display:swap;src:url("fonts/ibmplexmono-normal-400.woff2") format("woff2")}
-@font-face{font-family:"Plex Mono";font-weight:500;font-display:swap;src:url("fonts/ibmplexmono-normal-500.woff2") format("woff2")}
 :root{
-  --night:#0b0b0b; --bone:#ecece8; --mute:#8f8f8b; --paper:#f8f7f5; --paper-2:#e8e7e3; --ink:#171717; --ink-2:#5a5a5a; --lime:#e0f48a;
-  --ease:cubic-bezier(.23,1,.32,1); --drawer:cubic-bezier(.32,.72,0,1); --pad:clamp(18px,2.4vw,40px);
-  --mono:"Plex Mono",ui-monospace,Menlo,monospace; --serif:"Instrument Serif",Georgia,serif;
+  --sky:#d4dbe0; --sky-2:#c8d0d6; --slate:#31393c; --ink:#232322; --ink-2:#535c61; --cream:#fbfaf7; --sun:#f7cb15;
+  --ease:cubic-bezier(.23,1,.32,1); --pad:clamp(18px,2.6vw,40px);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{animation:none!important;transition:none!important}}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.5 "Instrument Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-::selection{background:var(--lime);color:var(--ink)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--sky);color:var(--ink);font:300 18px/1.5 "Inter Tight",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--sun);color:var(--ink)}
 img,video{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
-p,h1,h2,h3{margin:0}
-h2,h3{font-weight:400}
-em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:0}
-code{font:400 .86em var(--mono)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+p,h1,h2,h3{margin:0;font-weight:300}
+b,strong{font-weight:500}
+code{font:400 .86em "Plex Mono",ui-monospace,monospace}
 .wrap{padding-inline:var(--pad)}
-.tag{display:inline-flex;align-items:center;gap:7px;background:var(--lime);color:var(--ink);font:600 11px/1 "Instrument Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:6px 10px 6px 8px;border-radius:99px}
-.tag::before{content:"";width:8px;height:8px;background:currentColor;clip-path:polygon(0 0,0 100%,100% 100%)}
-.pill{display:inline-flex;align-items:center;gap:10px;border:0;cursor:pointer;border-radius:99px;padding:14px 22px;font-weight:500;font-size:16px;background:var(--ink);color:#fff;transition:transform 160ms var(--ease),background-color 200ms var(--ease)}
+/* le surlignage jaune en pilule, la signature de la page */
+.hl{background:var(--sun);color:var(--ink);border-radius:99px;padding:.02em .32em;box-decoration-break:clone;-webkit-box-decoration-break:clone;transition:background-color 200ms}
+a.hl:hover{background:#ffd93d}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid currentColor;border-radius:99px;padding:10px 20px;font-weight:400;font-size:16px;background:transparent;cursor:pointer;transition:background-color 200ms var(--ease),color 200ms var(--ease),transform 160ms var(--ease)}
 .pill:active{transform:scale(.97)}
-.pill.lime{background:var(--lime);color:var(--ink)}
-@media (hover:hover){.pill:hover{background:#333}.pill.lime:hover{background:#ecfba8}}
+@media (hover:hover){.pill:hover{background:var(--ink);color:var(--sky)}}
+.pill.sun{background:var(--sun);border-color:var(--sun);color:var(--ink)}
+@media (hover:hover){.pill.sun:hover{background:#ffd93d;color:var(--ink)}}
+.label{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
+.label::before{content:"";width:8px;height:8px;background:currentColor}
 
-/* ======================= OUVERTURE : la console ======================= */
-.deck{position:relative;height:100svh;min-height:640px;background:var(--night);color:var(--bone);overflow:hidden;font:500 12px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.04em}
-.deck canvas{position:absolute;inset:0;width:100%;height:100%}
-.hud{position:absolute;inset:0;padding:22px var(--pad);display:grid;grid-template-columns:1.2fr 1fr 1fr auto;grid-template-rows:auto 1fr auto;gap:12px;pointer-events:none}
-.hud > *{pointer-events:auto}
-.hud .dim{color:var(--mute)}
-.hud a:hover,.hud button:hover{color:#fff}
-.hud .links{display:grid;justify-items:end;gap:2px}
-.hud .links a,.hud .links button{all:unset;cursor:pointer}
-.hud .links .inv{background:var(--bone);color:var(--night);padding:0 5px}
-.mid{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center}
-.foot{grid-column:1/-1;grid-row:3;align-self:end;align-content:end;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.6fr) minmax(0,1.2fr);gap:20px;align-items:end}
-.index{display:grid;grid-template-columns:auto auto;column-gap:clamp(20px,4vw,60px);justify-content:start;list-style:none;margin:0;padding:0}
-.index li{display:contents}
-.index button{all:unset;cursor:pointer;white-space:nowrap;color:var(--mute);transition:color 160ms}
-.index button.on{color:var(--night);background:var(--bone);padding:0 5px;margin-left:-5px}
-.index button.on::after{content:"";display:inline-block;width:60px;height:.9em;margin-left:10px;vertical-align:-1px;background:repeating-linear-gradient(90deg,var(--bone) 0 2px,transparent 2px 4px,var(--bone) 4px 5px,transparent 5px 8px)}
-.index span{color:var(--mute)}
-.index span.on{color:var(--bone)}
-@media (hover:hover){.index button:not(.on):hover{color:var(--bone)}}
-.desc{grid-column:3;font:400 clamp(15px,1.25vw,18px)/1.35 "Instrument Sans",sans-serif;text-transform:none;letter-spacing:0;max-width:30ch;justify-self:end}
-.desc small{display:block;margin-top:16px;font:500 12px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}
-.ghost{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;font:600 clamp(5rem,17vw,17rem)/1 "Instrument Sans",sans-serif;letter-spacing:-.04em;text-transform:none;color:var(--bone);white-space:nowrap;filter:blur(2px);text-shadow:-7px 0 rgba(255,40,80,.55),7px 0 rgba(58,92,255,.65);opacity:.92;transition:opacity 260ms var(--ease),filter 260ms var(--ease)}
-.ghost.out{opacity:0;filter:blur(14px)}
-.stage{position:absolute;left:50%;top:50%;width:min(40vw,600px);aspect-ratio:16/10;transform:translate(-50%,-50%);perspective:1100px}
-.card{position:absolute;inset:0;margin:0;transition:transform 700ms var(--drawer),opacity 500ms var(--ease),filter 500ms var(--ease);cursor:pointer;backface-visibility:hidden}
-.card img{width:100%;height:100%;object-fit:cover;box-shadow:0 20px 50px rgba(0,0,0,.6)}
-.frame{position:absolute;left:50%;top:50%;width:calc(min(40vw,600px) + 34px);aspect-ratio:16/10;transform:translate(-50%,-50%);pointer-events:none}
-.frame i{position:absolute;width:16px;height:16px;border:1.5px solid var(--bone)}
-.frame i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0}
-.frame i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0}
-.frame i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0}
-.frame i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0}
-.frame b{position:absolute;font-weight:500;white-space:nowrap}
-.frame b:nth-of-type(1){right:calc(100% + 10px);top:-8px}
-.frame b:nth-of-type(2){left:calc(100% + 10px);bottom:-8px}
+/* ===== barre ===== */
+.top{position:fixed;inset:0 0 auto;z-index:30;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:16px var(--pad);background:color-mix(in oklab,var(--sky) 55%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.logo{font-size:clamp(20px,2vw,26px);font-weight:400;letter-spacing:.14em;white-space:nowrap}
+.logo .flip{display:inline-block;transform:scaleY(-1)}
+.top nav{display:flex;align-items:center;gap:clamp(14px,2.2vw,30px);font-size:15px;font-weight:400}
+.top nav a:not(.pill){opacity:.8;transition:opacity 150ms}
+.top nav a:not(.pill):hover{opacity:1}
 
-/* ======================= LE RESTE : clair et posé ======================= */
-section{padding-block:clamp(80px,10vw,150px)}
-.intro{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(0,1fr);gap:clamp(30px,5vw,90px);align-items:end}
-.statement{font-size:clamp(1.9rem,3.6vw,3.3rem);line-height:1.14;letter-spacing:-.02em;margin-top:26px}
-.side{display:grid;gap:22px;justify-items:start;color:var(--ink-2);font-size:17px}
-.reveal .w{display:inline-block;opacity:.12;filter:blur(6px);transition:opacity 700ms var(--ease),filter 700ms var(--ease);transition-delay:calc(var(--k)*28ms)}
-.reveal.in .w{opacity:1;filter:none}
-.film{position:relative;margin-top:clamp(40px,6vw,80px);border-radius:18px;overflow:hidden;background:#000}
+/* ===== ouverture : des polaroïds éparpillés ===== */
+.field{position:relative;height:104svh;min-height:760px;overflow:hidden;cursor:grab;touch-action:pan-y}
+.field.drag{cursor:grabbing}
+.board{position:absolute;inset:-7% -5%;transition:transform 900ms var(--ease)}
+.polo{position:absolute;margin:0;background:var(--cream);padding:clamp(8px,.8vw,14px) clamp(8px,.8vw,14px) 0;box-shadow:0 1px 2px rgba(35,35,34,.08),0 12px 30px -10px rgba(35,35,34,.28);transform:rotate(var(--r));transition:transform 400ms var(--ease),box-shadow 400ms var(--ease);cursor:zoom-in;animation:drop 900ms var(--ease) both;animation-delay:calc(var(--k)*40ms)}
+.polo img{width:100%;aspect-ratio:1/.82;object-fit:cover;background:var(--sky-2);pointer-events:none}
+.polo figcaption{font-size:clamp(11px,.85vw,13px);color:var(--ink-2);padding:.9em .1em 1.3em;line-height:1.25;min-height:3.6em}
+@keyframes drop{from{opacity:0;transform:translateY(40px) rotate(calc(var(--r) * 2.5))}}
+@media (hover:hover){.polo:hover{transform:rotate(0deg) scale(1.05);z-index:5;box-shadow:0 2px 4px rgba(35,35,34,.08),0 28px 50px -14px rgba(35,35,34,.38)}}
+.hint{position:absolute;left:var(--pad);bottom:22px;z-index:4;font-size:14px;color:var(--ink-2);background:color-mix(in oklab,var(--sky) 70%,transparent);backdrop-filter:blur(8px);padding:8px 14px;border-radius:99px}
+
+/* ===== intro : la phrase surlignée et la vidéo qui glisse ===== */
+.intro{overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(30px,6vw,100px);align-items:center;padding-block:clamp(90px,12vw,180px)}
+.intro p.big{font-size:clamp(1.6rem,2.6vw,2.4rem);line-height:1.32;letter-spacing:-.01em;max-width:19em}
+.intro .film{position:relative;border-radius:4px;overflow:hidden;background:#000;transform:translateX(8%);opacity:0;transition:transform 1100ms var(--ease),opacity 700ms var(--ease)}
+.intro .film.in{transform:none;opacity:1}
 .film video{width:100%;aspect-ratio:16/9;object-fit:cover}
-.film .ctl{position:absolute;right:16px;top:16px;display:flex;gap:8px}
-.film .pill{padding:9px 16px;font-size:14px}
+.film .ctl{position:absolute;left:14px;bottom:14px;display:flex;gap:8px}
+.film .pill{color:#fff;border-color:rgba(255,255,255,.7);background:rgba(35,35,34,.35);backdrop-filter:blur(8px);padding:7px 15px;font-size:14px}
+@media (hover:hover){.film .pill:hover{background:#fff;color:var(--ink)}}
 
-.dark{background:var(--ink);color:#fff}
-.dark .head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
-.h{font-size:clamp(2.2rem,4.4vw,4rem);line-height:1.04;letter-spacing:-.025em;margin-top:22px;max-width:16em}
-.lead{color:var(--ink-2);max-width:40ch;font-size:17px}
-.dark .lead{color:#a7a7a2}
-.acc{display:flex;gap:10px;height:clamp(420px,38vw,520px);margin-top:clamp(40px,5vw,70px)}
-.acc article{flex:1 1 0;min-width:0;background:#262626;border-radius:16px;position:relative;overflow:hidden;cursor:pointer;transition:flex-grow 650ms var(--drawer),background-color 300ms var(--ease)}
-.acc article[aria-expanded="true"]{flex-grow:5.5;background:#fff;color:var(--ink);cursor:default}
-.acc .v{position:absolute;left:50%;bottom:26px;transform:translateX(-50%) rotate(180deg);writing-mode:vertical-rl;font-size:20px;white-space:nowrap;transition:opacity 250ms}
-.acc .n{position:absolute;left:50%;top:22px;transform:translateX(-50%);font:500 12px var(--mono);color:#8f8f8b}
-.acc article[aria-expanded="true"] .v,.acc article[aria-expanded="true"] .n{opacity:0}
-.acc .body{position:absolute;inset:0;padding:clamp(22px,2.4vw,36px);display:flex;flex-direction:column;opacity:0;transform:translateY(10px);transition:opacity 300ms var(--ease),transform 400ms var(--ease);pointer-events:none;min-width:min(440px,70vw)}
-.acc article[aria-expanded="true"] .body{opacity:1;transform:none;transition-delay:220ms;pointer-events:auto}
-.acc .body .tag{align-self:flex-start}
-.acc h3{font-size:clamp(1.8rem,2.8vw,2.6rem);letter-spacing:-.02em;line-height:1.05;margin-top:14px}
-.acc p{margin-top:18px;font-size:clamp(1.05rem,1.3vw,1.2rem);max-width:34ch;color:#333}
-.acc ul{list-style:none;padding:0;margin:auto 0 0;font-size:15px;color:var(--ink-2)}
-.acc ul li{display:flex;justify-content:space-between;border-top:1px solid #ddd;padding:10px 0}
-.acc button.open{all:unset;position:absolute;inset:0}
-.acc button.open:focus-visible{outline:2px solid var(--lime);outline-offset:-4px;border-radius:16px}
+/* ===== ardoise : grosse typo jaune ===== */
+.slate{background:var(--slate);color:#fff}
+.claim{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(30px,6vw,100px);align-items:center;padding-block:clamp(90px,11vw,170px)}
+.claim h2{font-size:clamp(3.2rem,8.4vw,8.4rem);line-height:.98;text-transform:uppercase;color:var(--sun);letter-spacing:-.02em}
+.claim h2 span{display:block;opacity:0;transform:translateY(30%);transition:opacity 700ms var(--ease),transform 900ms var(--ease);transition-delay:calc(var(--k)*90ms)}
+.claim.in h2 span{opacity:1;transform:none}
+.claim p{font-size:clamp(1.1rem,1.45vw,1.35rem);line-height:1.55;max-width:34ch}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:40px;list-style:none;padding:0}
+.tools li{border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:7px 15px;font-size:14px;color:#dfe5e8}
 
-.skills .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(30px,5vw,90px);margin-top:clamp(40px,5vw,70px)}
-.skills h3{font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--ink-2);padding-bottom:14px;border-bottom:1px solid #cfcdc7}
-.row{display:grid;grid-template-columns:minmax(0,11rem) minmax(0,1fr);gap:20px;padding:16px 0;border-bottom:1px solid #cfcdc7;font-size:16.5px}
-.row b{font-weight:500;font-size:18px}
+/* ===== planning : la fabrication en barres ===== */
+.plan{padding-block:clamp(90px,11vw,170px)}
+.plan h2{font-size:clamp(2rem,3.4vw,3.2rem);line-height:1.12;max-width:20em;margin-top:18px}
+.gantt{position:relative;margin-top:clamp(50px,6vw,90px);display:grid;grid-template-columns:repeat(10,1fr);grid-auto-rows:42px;row-gap:10px;padding-bottom:46px}
+.gantt::before{content:"";position:absolute;inset:0 0 34px;background:repeating-linear-gradient(90deg,rgba(35,35,34,.16) 0 1px,transparent 1px calc(10%));pointer-events:none}
+.gantt .bar{background:var(--slate);color:#fff;font-size:15px;font-weight:400;display:flex;align-items:center;padding:0 14px;white-space:nowrap;overflow:hidden;transform-origin:left;transform:scaleX(0);transition:transform 900ms var(--ease);transition-delay:calc(var(--k)*120ms)}
+.gantt.in .bar{transform:none}
+.gantt .bar.sun{background:var(--sun);color:var(--ink)}
+.gantt .ticks{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(10,1fr);font:400 12px "Plex Mono",monospace;color:var(--ink-2)}
+.gantt .ticks span{text-align:center}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(16px,2vw,30px);margin-top:clamp(40px,5vw,70px)}
+.steps h3{font-size:clamp(1.3rem,1.9vw,1.8rem);display:flex;justify-content:space-between;align-items:baseline;gap:8px;line-height:1.1}
+.steps h3 small{font:400 12px "Plex Mono",monospace;color:var(--ink-2)}
+.steps .label{margin:14px 0 14px;font-size:11px;color:var(--ink-2)}
+.steps p{font-size:16px;line-height:1.5;color:var(--ink-2)}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:clamp(60px,7vw,110px);border-top:1px solid rgba(35,35,34,.25);padding-top:22px}
+.nums strong{display:block;font-weight:300;font-size:clamp(2.4rem,4.6vw,4.4rem);letter-spacing:-.03em;line-height:1}
+.nums span{display:block;color:var(--ink-2);font-size:16px;margin-top:6px}
+
+/* ===== tickets : comme des avis ===== */
+.voices{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr);gap:clamp(30px,6vw,100px);padding-block:clamp(90px,11vw,170px);align-items:start}
+.voices .left{position:sticky;top:110px}
+.voices h2{font-size:clamp(2.2rem,4vw,3.8rem);line-height:1.08}
+.voices h2 span{color:#9aa5aa}
+.score{display:flex;align-items:center;gap:18px;margin:40px 0 34px}
+.score strong{font-weight:300;font-size:clamp(3.4rem,6vw,5.4rem);line-height:1;letter-spacing:-.03em}
+.score small{display:block;font-size:14px;color:#c6ced2;line-height:1.4}
+.score i{display:block;font-style:normal;color:var(--sun);font-size:22px;letter-spacing:4px}
+.voices .pill{color:#fff}
+@media (hover:hover){.voices .pill:hover{background:#fff;color:var(--slate)}}
+.quote{padding:0 0 34px;margin-bottom:34px;border-bottom:1px solid rgba(255,255,255,.2)}
+.quote:last-child{border:0;margin:0}
+.quote blockquote{margin:0;font-size:clamp(1.1rem,1.4vw,1.3rem);line-height:1.5}
+.who{display:flex;align-items:center;gap:12px;margin-top:18px;font-size:14px}
+.who i{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:500;font-size:14px;color:var(--ink);background:var(--c)}
+.who span{display:block;color:#aeb8bd}
+.fix{margin-top:14px;font-size:15px;color:#c6ced2}
+.fix b{color:var(--sun);font-weight:400}
+
+/* ===== compétences ===== */
+.skills{padding-block:clamp(90px,11vw,170px)}
+.skills h2{font-size:clamp(2rem,3.4vw,3.2rem);line-height:1.12;max-width:18em;margin-top:18px}
+.skills .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(30px,6vw,100px);margin-top:clamp(40px,5vw,70px)}
+.skills h3{padding-bottom:14px;border-bottom:1px solid rgba(35,35,34,.3);font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
+.row{display:grid;grid-template-columns:minmax(0,11rem) minmax(0,1fr);gap:20px;padding:15px 0;border-bottom:1px solid rgba(35,35,34,.18);font-size:16.5px}
+.row b{font-weight:400;font-size:18px}
 .row span{color:var(--ink-2)}
 
-.rail-head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
-.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);padding:clamp(36px,4vw,56px) var(--pad) 10px;margin-inline:calc(-1*var(--pad));scrollbar-width:none}
-.rail::-webkit-scrollbar{display:none}
-.rail figure{flex:0 0 clamp(260px,26vw,380px);scroll-snap-align:start;margin:0;background:#fff;border-radius:16px;padding:8px 8px 18px;cursor:zoom-in;transition:transform 300ms var(--ease)}
-@media (hover:hover){.rail figure:hover{transform:translateY(-4px)}}
-.rail img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;background:var(--paper-2)}
-.rail .chip{display:inline-block;margin:14px 10px 0;border:1px solid var(--ink);border-radius:99px;padding:3px 11px;font-size:13px}
-.rail figcaption{margin:10px 10px 0;font-size:17px;line-height:1.3}
-.nav-rail{display:flex;align-items:center;gap:14px;justify-content:center;margin-top:28px}
-.nav-rail .pill{padding:8px 18px;font-size:14px}
-.dots{display:flex;gap:5px}
-.dots i{width:16px;height:3px;border-radius:2px;background:#cfcdc7;transition:background-color 200ms,width 300ms var(--ease)}
-.dots i.on{background:var(--ink);width:28px}
+/* ===== fin ===== */
+.end{padding-block:clamp(110px,14vw,220px);text-align:center}
+.end h2{font-size:clamp(2.8rem,6.2vw,6rem);line-height:1.04;letter-spacing:-.02em}
+.end h2 span{color:var(--ink-2)}
+.end p{max-width:44ch;margin:28px auto 36px;color:var(--ink-2)}
+.end .pill.sun{font-size:18px;padding:14px 28px}
+footer{background:var(--slate);color:#c6ced2;font-size:14px;padding:26px var(--pad);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+footer a{color:#fff;text-decoration:underline;text-underline-offset:.2em}
 
-.make{background:var(--paper-2)}
-.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:clamp(40px,5vw,70px)}
-.nums div{border-top:1px solid var(--ink);padding-top:16px}
-.nums strong{display:block;font-weight:500;font-size:clamp(2rem,3.6vw,3.3rem);letter-spacing:-.03em;line-height:1}
-.nums span{display:block;margin-top:8px;color:var(--ink-2);font-size:16px}
-.chain{list-style:none;padding:0;margin:clamp(50px,6vw,90px) 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
-.chain li{background:var(--paper);border-radius:16px;padding:20px 20px 24px;min-height:190px;display:flex;flex-direction:column}
-.chain small{font:500 12px var(--mono);color:var(--ink-2)}
-.chain b{font-weight:500;font-size:22px;margin-top:auto;letter-spacing:-.01em}
-.chain span{font-size:15px;color:var(--ink-2);margin-top:6px;line-height:1.35}
-.make figure{margin:12px 0 0}
-.make figure img{width:100%;aspect-ratio:21/9;object-fit:cover;border-radius:16px}
-.make figcaption{margin-top:12px;font-size:15px;color:var(--ink-2)}
-
-.end{background:var(--night);color:var(--bone);text-align:center;padding-block:clamp(100px,13vw,200px)}
-.end .h{font-size:clamp(3rem,8vw,7.5rem);margin:24px auto 0;max-width:none;line-height:.98}
-.end p{color:var(--mute);margin:26px auto 34px;max-width:44ch}
-footer{background:var(--night);color:var(--mute);font:500 12px/1.6 var(--mono);text-transform:uppercase;letter-spacing:.04em;padding:22px var(--pad);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border-top:1px solid #222}
-footer a{color:var(--bone)}
-
-dialog{border:0;padding:0;background:transparent;max-width:min(94vw,1500px);color:var(--bone);transition:opacity 220ms var(--ease),transform 260ms var(--ease),overlay 260ms allow-discrete,display 260ms allow-discrete}
-@starting-style{dialog[open]{opacity:0;transform:scale(.97)}}
-dialog::backdrop{background:rgba(8,8,8,.92)}
-dialog img{max-height:84vh;width:auto;margin:auto;border-radius:12px}
-dialog p{padding-top:12px;text-align:center;font-size:15px}
-dialog .pill{position:fixed;top:16px;right:16px}
+dialog{border:0;padding:0;background:transparent;max-width:min(92vw,1400px);transition:opacity 220ms var(--ease),transform 260ms var(--ease),overlay 260ms allow-discrete,display 260ms allow-discrete}
+@starting-style{dialog[open]{opacity:0;transform:scale(.96) rotate(-1deg)}}
+dialog::backdrop{background:rgba(49,57,60,.88)}
+dialog figure{margin:0;background:var(--cream);padding:16px 16px 0}
+dialog img{max-height:76vh;width:auto;margin:auto}
+dialog figcaption{padding:14px 2px 18px;font-size:16px;color:var(--ink-2)}
+dialog .pill{position:fixed;top:16px;right:16px;background:var(--cream);color:var(--ink);border-color:var(--cream)}
 
 @media (max-width:900px){
-  .hud{grid-template-columns:1fr auto;font-size:11px}
-  .hud .hide,.mid{display:none}
-  .foot{grid-template-columns:1fr}
-  .desc{grid-column:1;justify-self:start}
-  .index{grid-template-columns:auto}
-  .index span{display:none}
-  .index li:not(:has(.on)) button{display:none}
-  .stage{width:min(78vw,520px);top:44%}
-  .frame{width:calc(min(78vw,520px) + 24px);top:44%}
-  .frame b{display:none}
-  .ghost{font-size:24vw}
-  .intro,.skills .grid{grid-template-columns:1fr}
-  .acc{flex-direction:column;height:auto}
-  .acc article{flex:none;min-height:64px}
-  .acc article[aria-expanded="true"]{min-height:400px}
-  .acc .v{writing-mode:horizontal-tb;transform:none;left:20px;bottom:auto;top:20px}
-  .acc .n{left:auto;right:20px;transform:none}
-  .acc .body{min-width:0}
+  .top nav a:not(.pill){display:none}
+  .field{height:100svh;min-height:600px}
+  .intro,.claim,.voices,.skills .grid{grid-template-columns:1fr}
+  .voices .left{position:static}
+  .gantt{grid-auto-rows:34px}
+  .gantt .bar{font-size:13px;padding:0 8px}
+  .steps{grid-template-columns:1fr 1fr}
+  .nums{grid-template-columns:1fr 1fr;row-gap:30px}
   .row{grid-template-columns:1fr;gap:2px}
-  .nums{grid-template-columns:1fr 1fr}
-  .chain{grid-template-columns:1fr 1fr}
 }
 </style>
 </head>
 <body>
 
-<header class="deck" id="top" aria-label="HelpDesk Simulator">
-  <canvas id="stars" aria-hidden="true"></canvas>
-  <div class="ghost" id="ghost" aria-hidden="true"></div>
-  <div class="stage" id="stage"></div>
-  <div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i><b>Capture en jeu</b><b id="frame-label"></b></div>
-  <div class="hud">
-    <div><h1 style="font:inherit;margin:0">HelpDesk Simulator</h1><span class="dim">Jeu de support informatique</span></div>
-    <div class="hide">Orbis Conseil, Paris<br><span class="dim" id="clock">09:00:00</span></div>
-    <div class="hide"><a href="#le-jeu">Le jeu</a><br><a href="#tickets">Tickets</a><br><a href="#captures">Captures</a></div>
-    <div class="links"><a class="inv" href="jeu/">Jouer</a><a href="#fabrication">Fabrication</a></div>
-    <div class="mid"><span id="count">001 / 008</span><span class="hide">Jour 1 · Technicien N1</span></div>
-    <div class="foot">
-      <ul class="index" id="index" aria-label="Moments du jeu"></ul>
-      <span class="hide"></span>
-      <p class="desc" id="desc" aria-live="polite"></p>
-    </div>
-  </div>
+<header class="top">
+  <a class="logo" href="#top" aria-label="HelpDesk Simulator">HELPDESK SIMUL<span class="flip">A</span>TOR</a>
+  <nav aria-label="Sections"><a href="#le-jeu">Le jeu</a><a href="#tickets">Tickets</a><a href="#fabrication">Fabrication</a><a href="#competences">Compétences</a><a class="pill" href="jeu/">Jouer</a></nav>
 </header>
 
 <main>
-<section class="wrap" id="le-jeu">
-  <div class="intro">
-    <div>
-      <span class="tag">Le jeu</span>
-      <p class="statement reveal">Un jeu à la première personne où l'on vit son premier jour au support informatique. Le jeu vérifie <em>l'état réel du système</em>, jamais le bouton cliqué.</p>
-    </div>
-    <div class="side">
-      <p>Vous arrivez chez Orbis Conseil, vous parlez aux collègues et vous réparez leurs pannes depuis votre poste. Jouable dans le navigateur, sur ordinateur comme sur téléphone.</p>
-      <a class="pill" href="jeu/">Jouer maintenant</a>
-    </div>
-  </div>
-  <div class="film">
+<section class="field" id="top" aria-label="Captures du jeu, éparpillées comme des photos">
+  <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">HelpDesk Simulator, un jeu de support informatique</h1>
+  <div class="board" id="board"></div>
+  <span class="hint">Glissez pour explorer · cliquez sur une photo</span>
+</section>
+
+<section class="wrap intro" id="le-jeu">
+  <p class="big">Votre premier jour au support informatique, en jeu. Découvrez <a class="hl" href="#le-jeu">le principe</a>, parcourez <a class="hl" href="#tickets">les tickets</a>, voyez <a class="hl" href="#fabrication">comment il est fait</a> ou <a class="hl" href="jeu/">lancez une partie</a>.</p>
+  <div class="film" id="film">
     <video id="trailer" src="bande-annonce.mp4" poster="img/poster.jpg" muted loop playsinline preload="metadata" aria-label="Bande-annonce de 30 secondes"></video>
-    <div class="ctl"><button class="pill lime" id="pause" type="button">Pause</button><button class="pill lime" id="sound" type="button">Avec le son</button></div>
+    <div class="ctl"><button class="pill" id="pause" type="button">Pause</button><button class="pill" id="sound" type="button">Avec le son</button></div>
   </div>
 </section>
 
-<section class="dark wrap" id="tickets">
-  <div class="head">
-    <div><span class="tag">Tickets</span><h2 class="h reveal">Six pannes parmi <em>dix-neuf.</em></h2></div>
-    <p class="lead">Chaque ticket suit le cycle ITIL : prise en charge, qualification, diagnostic, résolution ou escalade, puis un bilan noté. Les mauvaises pistes se paient.</p>
+<section class="slate">
+  <div class="wrap claim" id="claim">
+    <h2 aria-label="Pas juste un quiz"><span style="--k:0">Pas</span><span style="--k:1">juste</span><span style="--k:2">un</span><span style="--k:3">quiz</span></h2>
+    <div>
+      <p>On ne coche pas la bonne réponse dans une liste. On répare un système d'information simulé, et le jeu vérifie <span class="hl">l'état réel</span> du système, jamais le bouton cliqué. <span class="hl">19</span> tickets sur deux journées, <span class="hl">20</span> collègues dans six services et <span class="hl">7</span> outils d'admin sur le poste.</p>
+      <ul class="tools" aria-label="Les applications du poste OrbisOS"><li>ServiceDesk</li><li>Console AD</li><li>Orbis RMM</li><li>Supervision</li><li>Terminal PowerShell et Cisco IOS</li><li>Orbis Chat</li><li>Base de connaissances</li></ul>
+    </div>
   </div>
-  <div class="acc" id="acc"></div>
+</section>
+
+<section class="wrap plan" id="fabrication">
+  <span class="label">Fabrication</span>
+  <h2>Une chaîne entièrement scriptée, du décor 3D jusqu'aux tests des scénarios.</h2>
+  <div class="gantt" id="gantt" aria-hidden="true">
+    <div class="bar" style="grid-column:1/3;--k:0">Figma</div>
+    <div class="bar" style="grid-column:2/6;--k:1">Blender Python</div>
+    <div class="bar" style="grid-column:5/7;--k:2">glTF</div>
+    <div class="bar" style="grid-column:5/10;--k:3">Three.js</div>
+    <div class="bar sun" style="grid-column:3/11;--k:4">Moteur ITIL et tests</div>
+    <div class="ticks"><span>01</span><span>02</span><span>03</span><span>04</span><span>05</span><span>06</span><span>07</span><span>08</span><span>09</span><span>10</span></div>
+  </div>
+  <div class="steps">
+    <div><h3>Figma <small>[01]</small></h3><span class="label">Maquettes</span><p>Toutes les interfaces d'OrbisOS dessinées d'abord, avec un guide de style.</p></div>
+    <div><h3>Blender <small>[02]</small></h3><span class="label">Décor 3D</span><p>Openspace, personnages et objets générés par script Python, sans modélisation à la main.</p></div>
+    <div><h3>glTF <small>[03]</small></h3><span class="label">Export</span><p>Collisions et objets interactifs passés au jeu sous forme de propriétés.</p></div>
+    <div><h3>Three.js <small>[04]</small></h3><span class="label">Rendu</span><p>Scène temps réel, déplacement, interactions et écrans dessinés en direct.</p></div>
+    <div><h3>Moteur ITIL <small>[05]</small></h3><span class="label">Simulation</span><p>Un système d'information simulé, et des scénarios rejoués par les tests.</p></div>
+  </div>
+  <div class="nums">
+    <div><strong>5&nbsp;100</strong><span>lignes de Python pour Blender</span></div>
+    <div><strong>8&nbsp;700</strong><span>lignes de JavaScript</span></div>
+    <div><strong>≈&nbsp;250</strong><span>objets dans le niveau</span></div>
+    <div><strong>17</strong><span>tests automatisés</span></div>
+  </div>
+</section>
+
+<section class="slate" id="tickets">
+  <div class="wrap voices">
+    <div class="left">
+      <span class="label" style="color:var(--sun)">Tickets</span>
+      <h2 style="margin-top:18px">Ils ont tous un problème,<br><span>et chacun cache un piège.</span></h2>
+      <div class="score"><strong>19</strong><div><i aria-hidden="true">★★★★★</i><small>tickets à résoudre<br>sur deux journées</small></div></div>
+      <a class="pill" href="jeu/">Les résoudre en jeu</a>
+    </div>
+    <div id="quotes"></div>
+  </div>
 </section>
 
 <section class="wrap skills" id="competences">
-  <span class="tag">Compétences</span>
-  <h2 class="h reveal">Ce que le projet m'a fait pratiquer, côté <em>support</em> et côté <em>création.</em></h2>
+  <span class="label">Compétences</span>
+  <h2>Ce que le projet m'a fait pratiquer, côté <span class="hl">support</span> et côté <span class="hl">création</span>.</h2>
   <div class="grid">
     <div>
       <h3>Support et systèmes</h3>
@@ -250,132 +247,66 @@ dialog .pill{position:fixed;top:16px;right:16px}
   </div>
 </section>
 
-<section class="wrap" id="captures">
-  <div class="rail-head">
-    <div><span class="tag">Captures</span><h2 class="h reveal">L'openspace, le poste <em>et la suite.</em></h2></div>
-    <p class="lead">Un bureau modélisé dans Blender, un poste OrbisOS avec sept applications conçues dans Figma, et une progression sur deux journées.</p>
-  </div>
-  <div class="rail" id="rail"></div>
-  <div class="nav-rail"><button class="pill lime" id="prev" type="button">Préc.</button><span class="dots" id="dots"></span><button class="pill lime" id="next" type="button">Suiv.</button></div>
-</section>
-
-<section class="wrap make" id="fabrication">
-  <span class="tag">Fabrication</span>
-  <h2 class="h reveal">Une chaîne <em>entièrement scriptée,</em> du décor 3D jusqu'aux tests.</h2>
-  <div class="nums">
-    <div><strong>5&nbsp;100</strong><span>lignes de Python pour Blender</span></div>
-    <div><strong>8&nbsp;700</strong><span>lignes de JavaScript</span></div>
-    <div><strong>≈&nbsp;250</strong><span>objets dans le niveau</span></div>
-    <div><strong>17</strong><span>tests automatisés des scénarios</span></div>
-  </div>
-  <ol class="chain">
-    <li><small>01</small><b>Figma</b><span>Maquettes d'OrbisOS et guide de style</span></li>
-    <li><small>02</small><b>Blender</b><span>Openspace, personnages et objets générés en Python</span></li>
-    <li><small>03</small><b>glTF</b><span>Collisions et objets interactifs passés en propriétés</span></li>
-    <li><small>04</small><b>Three.js</b><span>Scène, déplacement, interactions, écrans dessinés en direct</span></li>
-    <li><small>05</small><b>Moteur ITIL</b><span>Système d'information simulé, scénarios rejoués par les tests</span></li>
-  </ol>
-  <figure><img src="img/vue-openspace.webp" alt="L'openspace en temps réel dans Three.js" loading="lazy"><figcaption>L'openspace en temps réel dans Three.js, tous les objets générés par script.</figcaption></figure>
-</section>
-
-<section class="end wrap" id="jouer">
-  <span class="tag">À vous</span>
-  <h2 class="h">Prenez <em>votre poste.</em></h2>
+<section class="wrap end" id="jouer">
+  <h2>Chaque ticket a une histoire.<br><span>Quelle sera la vôtre ?</span></h2>
   <p>ZQSD pour se déplacer, E pour interagir, Tab pour la liste des tickets. Ou au doigt, sur téléphone et tablette.</p>
-  <a class="pill lime" href="jeu/">Jouer dans le navigateur</a>
+  <a class="pill sun" href="jeu/">Jouer dans le navigateur</a>
 </section>
 </main>
-<footer><span>Conçu et développé par <a href="https://arthur-rx99.github.io/">Arthur</a>, avec l'aide de Claude (Anthropic)</span><span>Projet de portfolio : entreprise, personnes et incidents fictifs</span></footer>
+<footer><span>Conçu et développé par <a href="https://arthur-rx99.github.io/">Arthur</a>, avec l'aide de Claude (Anthropic)</span><span>Projet de portfolio : entreprise, personnes et incidents fictifs.</span></footer>
 
-<dialog id="view"><button class="pill lime" id="close" type="button">Fermer</button><img id="vimg" alt=""><p id="vcap"></p></dialog>
+<dialog id="view"><button class="pill" id="close" type="button">Fermer</button><figure><img id="vimg" alt=""><figcaption id="vcap"></figcaption></figure></dialog>
 
 <script>
 {
   const $ = (s) => document.querySelector(s);
   const motion = !matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // ---------- ouverture : pile de captures façon console ----------
-  const moments = [
-    ['openspace', 'Openspace', '3D temps réel', "Six services sur un plateau. Les collègues travaillent, se réunissent et vous interpellent."],
-    ['servicedesk', 'ServiceDesk', 'Tickets ITIL', 'Prendre en charge, qualifier impact et urgence, tenir le SLA.'],
-    ['powershell', 'PowerShell', 'Terminal', 'Get-ADUser, Unlock-ADAccount : un vrai terminal, un vrai annuaire simulé.'],
-    ['cisco', 'Cisco IOS', 'Réseau', 'Un port err-disabled sur le switch cœur. Un no shutdown trop tôt, et il se recoupe.'],
-    ['incident-imprimante', 'Imprimante', 'Incident imprévu', "L'imprimante fume. Couper l'alimentation, éloigner les collègues, puis faire un ticket."],
-    ['appel-telephonique', 'Appel', 'Téléphone', 'Un collègue pressé appelle. Le ton de vos réponses compte.'],
-    ['succes', 'Succès', 'Progression', 'Quinze succès, un classement, une seconde journée et une promotion N2.'],
-    ['tactile', 'Mobile', 'Commandes tactiles', 'Joystick et boutons à l\'écran pour jouer au doigt.'],
+  // ---------- les polaroïds ----------
+  const shots = [
+    ['openspace', "L'openspace d'Orbis Conseil"], ['servicedesk', 'Un ticket dans ServiceDesk'], ['dialogue-collegue', 'Interroger un collègue'], ['powershell', 'Le terminal PowerShell'],
+    ['incident-imprimante', "L'imprimante fume"], ['cisco', 'Le switch cœur en Cisco IOS'], ['appel-telephonique', 'Un appel pressé'], ['succes', 'Quinze succès'],
+    ['salle-reunion', 'La salle de réunion Atlas'], ['console-ad', 'La console Active Directory'], ['cafeteria', 'La pause café'], ['score-ticket', 'Ticket clos, score détaillé'],
+    ['ecran-titre', "L'écran titre"], ['orbis-chat', 'Orbis Chat'], ['jour-2', 'Journée 2'], ['tactile', 'Jouer au doigt'], ['intro', "L'arrivée"], ['deroule-journee', 'Le déroulé de la journée'],
   ];
-  const stage = $('#stage'), ghost = $('#ghost'), index = $('#index');
-  stage.innerHTML = moments.map(([f, n]) => `<figure class="card"><img src="img/${f}.webp" alt="Capture : ${n}"></figure>`).join('');
-  index.innerHTML = moments.map(([, n, c], i) => `<li><button type="button" data-i="${i}">${n}</button><span>${c}</span></li>`).join('');
-  const cards = [...stage.children], items = [...index.querySelectorAll('button')], cats = [...index.querySelectorAll('span')];
-  let cur = -1;
-  const show = (i) => {
-    i = (i + moments.length) % moments.length;
-    if (i === cur) return;
-    cur = i;
-    cards.forEach((c, k) => {
-      let d = k - i;
-      if (d > moments.length / 2) d -= moments.length;
-      if (d < -moments.length / 2) d += moments.length;
-      const a = Math.abs(d);
-      c.style.transform = `translateY(${d * 74}%) translateZ(${-a * 140}px) rotateX(${-d * 22}deg) scale(${1 - a * .08})`;
-      c.style.opacity = a > 2 ? 0 : 1 - a * .3;
-      c.style.filter = a ? `grayscale(1) brightness(${1 - a * .25})` : 'none';
-      c.style.zIndex = 10 - a;
-      c.onclick = () => { show(k); stop(); };
-    });
-    items.forEach((b, k) => b.classList.toggle('on', k === i));
-    cats.forEach((s, k) => s.classList.toggle('on', k === i));
-    ghost.classList.add('out');
-    setTimeout(() => { ghost.textContent = moments[i][1]; ghost.classList.remove('out'); }, motion ? 220 : 0);
-    $('#frame-label').textContent = moments[i][2];
-    $('#count').textContent = `${String(i + 1).padStart(3, '0')} / ${String(moments.length).padStart(3, '0')}`;
-    $('#desc').innerHTML = `${moments[i][3]}<small>Sélection en jeu</small>`;
-  };
-  let timer = motion && setInterval(() => show(cur + 1), 3400);
-  const stop = () => { clearInterval(timer); timer = 0; };
-  items.forEach((b, k) => b.addEventListener('click', () => { show(k); stop(); }));
-  addEventListener('keydown', (e) => {
-    if (scrollY > innerHeight * .6 || !['ArrowDown', 'ArrowUp'].includes(e.key) || document.activeElement.closest('main')) return;
-    e.preventDefault(); show(cur + (e.key === 'ArrowDown' ? 1 : -1)); stop();
+  const board = $('#board');
+  // grille 6 × 3 légèrement secouée : on dirait du désordre, mais rien ne se cache
+  const small = innerWidth < 700, cols = small ? 3 : 6, rows = small ? 6 : 3;
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  board.innerHTML = shots.map(([f, c], i) => {
+    const col = i % cols, row = Math.floor(i / cols);
+    const x = (col + .25 + rnd() * .5) / cols * 100, y = (row - .02 + rnd() * .22) / rows * 100;
+    const w = small ? 24 + rnd() * 7 : 11.5 + rnd() * 5.5, r = (rnd() * 12 - 6).toFixed(1);
+    return `<figure class="polo" style="left:${x - w / 2}%;top:${y}%;width:${w}%;--r:${r}deg;--k:${i}" tabindex="0" role="button" aria-label="Agrandir : ${c}"><img src="img/${f}.webp" alt="${c}"${i > 11 ? ' loading="lazy"' : ''}><figcaption>${c}</figcaption></figure>`;
+  }).join('');
+
+  // glisser pour déplacer le plateau, et un léger effet de profondeur à la souris
+  const field = $('.field');
+  if (!matchMedia('(hover: hover)').matches) $('.hint').textContent = 'Touchez une photo pour l’agrandir';
+  let px = 0, py = 0, sx, sy, ox, oy, moved = false, down = false;
+  const apply = (t) => { board.style.transitionDuration = t; board.style.transform = `translate(${px}px,${py}px)`; };
+  const clamp = (v, m) => Math.max(-m, Math.min(m, v));
+  field.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') return; down = true; moved = false; sx = e.clientX; sy = e.clientY; ox = px; oy = py; field.classList.add('drag'); });
+  addEventListener('pointermove', (e) => {
+    if (down) {
+      if (Math.hypot(e.clientX - sx, e.clientY - sy) > 4) moved = true;
+      px = clamp(ox + e.clientX - sx, innerWidth * .1); py = clamp(oy + e.clientY - sy, innerHeight * .12); apply('0ms');
+    } else if (motion && e.pointerType === 'mouse' && scrollY < innerHeight) {
+      px = (innerWidth / 2 - e.clientX) * .03; py = (innerHeight / 2 - e.clientY) * .03; apply('900ms');
+    }
   });
-  show(0);
+  addEventListener('pointerup', () => { down = false; field.classList.remove('drag'); });
 
-  // heure de Paris, comme une console
-  const clock = $('#clock');
-  const tickClock = () => { clock.textContent = new Date().toLocaleTimeString('fr-FR', { timeZone: 'Europe/Paris' }) + ' CET'; };
-  tickClock(); setInterval(tickClock, 1000);
+  const view = $('#view'), vimg = $('#vimg'), vcap = $('#vcap');
+  const open = (fig) => { const img = fig.querySelector('img'); vimg.src = img.src; vimg.alt = img.alt; vcap.textContent = img.alt; view.showModal(); };
+  board.addEventListener('click', (e) => { const f = e.target.closest('.polo'); if (f && !moved) open(f); });
+  board.addEventListener('keydown', (e) => { const f = e.target.closest('.polo'); if (f && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); open(f); } });
+  $('#close').addEventListener('click', () => view.close());
+  view.addEventListener('click', (e) => { if (e.target === view) view.close(); });
 
-  // champ d'étoiles très léger, en pause quand l'ouverture n'est plus visible
-  const cv = $('#stars'), cx = cv.getContext('2d');
-  let W, H, stars = [], visible = true;
-  const size = () => { W = cv.width = cv.offsetWidth * devicePixelRatio; H = cv.height = cv.offsetHeight * devicePixelRatio; stars = Array.from({ length: 160 }, () => [Math.random() * W, Math.random() * H, Math.random() * 1.4 + .3, Math.random() * .25 + .05]); };
-  const draw = () => {
-    cx.clearRect(0, 0, W, H); cx.fillStyle = '#ecece8';
-    for (const s of stars) { s[1] -= s[3] * devicePixelRatio; if (s[1] < 0) s[1] = H; cx.globalAlpha = s[2] / 2; cx.fillRect(s[0], s[1], s[2] * devicePixelRatio, s[2] * devicePixelRatio); }
-    if (visible && motion) requestAnimationFrame(draw);
-  };
-  size(); addEventListener('resize', size);
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) draw(); }).observe($('.deck'));
-
-  // ---------- textes qui sortent du flou ----------
-  document.querySelectorAll('.reveal').forEach((el) => {
-    let k = 0;
-    const wrap = (node) => [...node.childNodes].forEach((n) => {
-      if (n.nodeType === 3) {
-        const f = document.createDocumentFragment();
-        n.textContent.split(/(\s+)/).forEach((t) => {
-          if (!t.trim()) return f.append(t);
-          const s = document.createElement('span'); s.className = 'w'; s.style.setProperty('--k', k++); s.textContent = t; f.append(s);
-        });
-        n.replaceWith(f);
-      } else wrap(n);
-    });
-    wrap(el);
-  });
-  const ro = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && (e.target.classList.add('in'), ro.unobserve(e.target))), { rootMargin: '0px 0px -15% 0px' });
-  document.querySelectorAll('.reveal').forEach((el) => ro.observe(el));
+  // ---------- entrées au défilement ----------
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -20% 0px' });
+  ['#film', '#claim', '#gantt'].forEach((s) => io.observe($(s)));
 
   // ---------- bande-annonce ----------
   const v = $('#trailer'), pause = $('#pause'), snd = $('#sound');
@@ -387,40 +318,16 @@ dialog .pill{position:fixed;top:16px;right:16px}
     snd.textContent = v.muted ? 'Avec le son' : 'Couper le son';
   });
 
-  // ---------- tickets en accordéon ----------
-  const cases = [
-    ['Compte verrouillé', "Le smartphone garde l'ancien mot de passe. Sans traiter la cause, le compte se reverrouille et le ticket est réouvert.", [['Outil', 'Console AD, PowerShell'], ['Piège', 'Traiter le symptôme']]],
-    ['Mot de passe oublié', "Réinitialiser sans vérifier l'identité est une faute de sécurité, et le score le montre.", [['Outil', 'Console AD'], ['Piège', "Oublier l'identité"]]],
-    ['Impression bloquée', 'Un travail corrompu fait planter le spouleur. Le redémarrer sans purger la file, et il replante.', [['Outil', 'RMM, Remove-PrintJob'], ['Piège', 'Redémarrer trop vite']]],
-    ['Mini-switch personnel', 'BPDU Guard met le port en err-disabled. Un no shutdown trop tôt, et il se recoupe.', [['Outil', 'CLI Cisco IOS'], ['Piège', 'Rouvrir avant de débrancher']]],
-    ['Intranet inaccessible', 'Cache DNS obsolète : comparer nslookup et ipconfig /displaydns, puis vider le cache.', [['Outil', 'Terminal, RMM'], ['Piège', 'Accuser le serveur']]],
-    ['Fraude au président', 'Une demande urgente depuis une adresse Gmail : refuser, vérifier auprès du vrai directeur, rejeter.', [['Outil', 'Orbis Chat'], ['Piège', "Céder à l'urgence"]]],
+  // ---------- les tickets, racontés par les collègues (tous fictifs) ----------
+  const quotes = [
+    ['JM', 'Julie Martin', 'Comptabilité', '#f7cb15', "Mon compte est encore verrouillé, ça fait la troisième fois ce matin. Pourtant je tape le bon mot de passe !", 'Le smartphone garde l’ancien mot de passe. Sans traiter la cause, <b>le ticket revient</b>.'],
+    ['LG', 'Lucas Garcia', 'Marketing', '#b8e4ff', "L'intranet ne s'ouvre plus sur mon poste. Chez ma voisine, ça marche très bien.", 'Cache DNS obsolète : comparer <code>nslookup</code> et <code>ipconfig /displaydns</code>, puis <b>vider le cache</b>.'],
+    ['SB', 'Sophie Bernard', 'Commercial', '#ffb8f9', "Mon impression est bloquée et maintenant plus personne ne peut imprimer à l'étage.", 'Un travail corrompu fait planter le spouleur. <b>Purger la file</b> avant de redémarrer.'],
+    ['TD', 'Thomas Dubois', 'Juridique', '#c8f0c0', "J'ai branché un petit switch sous mon bureau pour mes deux écrans, et depuis plus rien ne marche.", 'BPDU Guard met le port en err-disabled. <b>Débrancher d’abord</b>, sinon il se recoupe.'],
+    ['CL', 'Claire Lefèvre', 'Direction', '#e7d7c1', "Le directeur me demande un virement urgent depuis sa boîte Gmail. Je le fais tout de suite ?", 'Fraude au président : <b>refuser, vérifier</b> auprès du vrai directeur, rejeter.'],
+    ['NR', 'Nicolas Roux', 'RH', '#d4dbe0', "J'ai oublié mon mot de passe. Vous pouvez me le réinitialiser par téléphone ?", 'Réinitialiser sans <b>vérifier l’identité</b> est une faute de sécurité.'],
   ];
-  const acc = $('#acc');
-  acc.innerHTML = cases.map(([t, p, meta], i) => `<article aria-expanded="${i === 0}"><span class="n">0${i + 1}</span><span class="v">${t}</span><button class="open" type="button" aria-label="Ouvrir : ${t}"></button><div class="body"><span class="tag">Ticket 0${i + 1}</span><h3>${t}</h3><p>${p}</p><ul>${meta.map(([a, b]) => `<li><span>${a}</span><span>${b}</span></li>`).join('')}</ul></div></article>`).join('');
-  const arts = [...acc.children];
-  arts.forEach((a) => a.querySelector('.open').addEventListener('click', () => arts.forEach((x) => x.setAttribute('aria-expanded', x === a))));
-
-  // ---------- rail de captures ----------
-  const shots = [
-    ['openspace', 'Openspace', "L'openspace d'Orbis Conseil"], ['dialogue-collegue', 'Openspace', 'Interroger un collègue, vérifier son badge'], ['incident-imprimante', 'Incident', "L'imprimante fume"], ['appel-telephonique', 'Appel', "Un collègue pressé, réponses à choix"],
-    ['salle-reunion', 'Openspace', 'La salle de réunion Atlas'], ['cafeteria', 'Openspace', 'La cafétéria, entre deux tickets'], ['servicedesk', 'OrbisOS', 'Ticket qualifié dans ServiceDesk'], ['console-ad', 'OrbisOS', 'Console Active Directory'],
-    ['orbis-chat', 'OrbisOS', "Diagnostic avec l'utilisatrice"], ['score-ticket', 'OrbisOS', 'Ticket clos : score et satisfaction'], ['ecran-titre', 'Progression', "L'écran titre"], ['jour-2', 'Progression', 'Journée 2, sans tutoriel'],
-  ];
-  const rail = $('#rail'), dots = $('#dots');
-  rail.innerHTML = shots.map(([f, c, t]) => `<figure><img src="img/${f}.webp" alt="${t}" loading="lazy"><span class="chip">${c}</span><figcaption>${t}</figcaption></figure>`).join('');
-  const pages = 6;
-  dots.innerHTML = '<i></i>'.repeat(pages);
-  const syncDots = () => { const u = rail.scrollLeft / Math.max(1, rail.scrollWidth - rail.clientWidth); [...dots.children].forEach((d, k) => d.classList.toggle('on', k === Math.round(u * (pages - 1)))); };
-  rail.addEventListener('scroll', syncDots, { passive: true }); syncDots();
-  const step = () => rail.firstElementChild.offsetWidth + 14;
-  $('#prev').addEventListener('click', () => rail.scrollBy({ left: -step() * 2, behavior: 'smooth' }));
-  $('#next').addEventListener('click', () => rail.scrollBy({ left: step() * 2, behavior: 'smooth' }));
-
-  const view = $('#view'), vimg = $('#vimg'), vcap = $('#vcap');
-  rail.addEventListener('click', (e) => { const img = e.target.closest('figure')?.querySelector('img'); if (!img) return; vimg.src = img.src; vimg.alt = img.alt; vcap.textContent = img.alt; view.showModal(); });
-  $('#close').addEventListener('click', () => view.close());
-  view.addEventListener('click', (e) => { if (e.target === view) view.close(); });
+  $('#quotes').innerHTML = quotes.map(([ini, n, svc, c, q, fix]) => `<article class="quote"><blockquote>« ${q} »</blockquote><div class="who"><i style="--c:${c}" aria-hidden="true">${ini}</i><div>${n}<span>${svc} · Orbis Conseil</span></div></div><p class="fix">${fix}</p></article>`).join('');
 }
 </script>
 </body>

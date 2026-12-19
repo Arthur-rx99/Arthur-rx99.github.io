@@ -1,1 +1,1 @@
-Polices : Instrument Sans, Instrument Serif et IBM Plex Mono, sous licence SIL Open Font License 1.1 (https://openfontlicense.org).
+Polices : Inter Tight et IBM Plex Mono, sous licence SIL Open Font License 1.1 (https://openfontlicense.org).
