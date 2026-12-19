@@ -151,11 +151,6 @@ body:not(.desked) .notifs{bottom:16px}
 
 /* ===== bureau et fenêtres ===== */
 .desk{max-width:1240px;margin:0 auto;padding:clamp(40px,6vw,90px) clamp(14px,3vw,40px) 40px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(18px,2.4vw,32px)}
-.say{grid-column:1 / -1;padding:clamp(60px,12vh,140px) 0 clamp(30px,6vh,70px)}
-.say p{font-size:clamp(30px,4.6vw,64px);font-weight:700;letter-spacing:-.03em;line-height:1.12;color:#fff;max-width:20em}
-.say p span{opacity:.18;transition:opacity 300ms}
-.say p span.on{opacity:1}
-.say p em{font-style:normal;color:#7ee0e6}
 .win{grid-column:span 12;background:var(--paper);border-radius:10px;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 30px 60px -20px rgba(4,14,34,.6),0 8px 20px -10px rgba(4,14,34,.4);overflow:hidden;scroll-margin-top:24px;
   transform-origin:50% 60%;transition:transform 520ms var(--ease),opacity 380ms var(--ease)}
 .win.hidden{opacity:0;transform:translateY(90px) scale(.92);transform-origin:50% 100%;filter:blur(8px)}
@@ -389,7 +384,7 @@ dialog img{max-height:78vh;width:auto;margin:auto;background:#000}
   </div>
   <div class="fx" id="fx" aria-hidden="true"><div class="rays"></div><canvas id="dust"></canvas></div>
   <div class="vig"></div>
-  <div class="hero" id="hero"><p class="when">Lundi, 08:58 · Service IT</p><h2>Votre premier jour<br>commence <em>maintenant.</em></h2><p class="sub">Le poste PC-IT-01 vous attend. La file de tickets, elle, se remplit déjà.</p></div>
+  <div class="hero" id="hero"><p class="when">Lundi, 08:58 · Service IT</p><h2>Votre premier jour<br>commence <em>maintenant.</em></h2><p class="sub">Le poste PC-IT-01 vous attend.</p></div>
   <p class="cue" id="cue">Installez-vous au poste<i></i></p>
   <header class="lock" id="lock">
   <div><div class="clock" id="clock">08:58</div><div class="date" id="date">lundi, premier jour</div></div>
@@ -412,7 +407,6 @@ dialog img{max-height:78vh;width:auto;margin:auto;background:#000}
 </section>
 
 <main class="desk">
-  <section class="say" id="say" aria-label="Le principe"><p id="sayp">Ici, on ne coche pas de cases. On <em>répare</em> un vrai système, on <em>parle</em> aux collègues, on <em>vérifie</em> avant de clore. Ticket après ticket.</p></section>
   <section class="win w7 hidden" id="bande-annonce" aria-label="Bande-annonce">
     <div class="tb"><span class="ico" style="background:#e5484d"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M5 3.5v9l7.5-4.5z"/></svg></span><b>Lecteur</b><span class="sub">bande-annonce.mp4</span><span class="ctl"><button type="button" data-a="min" aria-label="Réduire">–</button><button type="button" data-a="max" aria-label="Agrandir">▢</button><button type="button" data-a="close" aria-label="Fermer">✕</button></span></div>
     <div class="player"><video id="trailer" src="bande-annonce.mp4" poster="img/poster.jpg" muted loop playsinline preload="metadata" aria-label="Bande-annonce de 30 secondes"></video></div>
@@ -421,9 +415,9 @@ dialog img{max-height:78vh;width:auto;margin:auto;background:#000}
   <section class="win w5 hidden" aria-label="Le principe">
     <div class="tb"><span class="ico" style="background:var(--violet)"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M3 2h7l3 3v9H3z"/></svg></span><b>Bloc-notes</b><span class="sub">lisez-moi.txt</span><span class="ctl"><button type="button" data-a="min" aria-label="Réduire">–</button><button type="button" data-a="max" aria-label="Agrandir">▢</button><button type="button" data-a="close" aria-label="Fermer">✕</button></span></div>
     <div class="body">
-      <h2>Pas un quiz. <em>Un vrai poste de travail.</em></h2>
-      <p class="lead">Le jeu vérifie l'état réel du système simulé, jamais le bouton cliqué.</p>
-      <p class="goal">Un projet personnel pour progresser en support informatique : chaque ticket reprend un vrai réflexe du métier.</p>
+      <h2>Le principe</h2>
+      <p class="lead">Chaque ticket est validé sur l'état réel du système simulé.</p>
+      <p class="goal">Projet personnel pour progresser en support informatique.</p>
       <ul class="facts"><li><b>19</b> tickets</li><li><b>20</b> collègues</li><li><b>7</b> outils d'admin</li><li><b>2</b> journées</li></ul>
     </div>
   </section>
@@ -431,7 +425,7 @@ dialog img{max-height:78vh;width:auto;margin:auto;background:#000}
   <section class="win hidden" id="tickets" aria-label="Tickets">
     <div class="tb"><span class="ico" style="background:var(--teal)"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M2 4h12v3a1.5 1.5 0 0 0 0 3v2H2v-2a1.5 1.5 0 0 0 0-3z"/></svg></span><b>ServiceDesk</b><span class="sub">File du support N1</span><span class="ctl"><button type="button" data-a="min" aria-label="Réduire">–</button><button type="button" data-a="max" aria-label="Agrandir">▢</button><button type="button" data-a="close" aria-label="Fermer">✕</button></span></div>
     <div class="sdhead">
-      <div><h2>Ils ont tous un problème, <em>et chacun cache un piège.</em></h2><p class="lead">Ouvrez un ticket et choisissez la bonne action. Une erreur rouvre le ticket et coûte des points : videz la file avec la meilleure note.</p></div>
+      <div><h2>Tickets</h2><p class="lead">Ouvrez un ticket et choisissez la bonne action. Une erreur rouvre le ticket et coûte 50 points.</p></div>
       <div class="kpis"><div><strong id="k-wait">6</strong>en attente</div><div><strong id="k-score" style="color:var(--teal-d)">0</strong>points</div></div>
     </div>
     <div class="sd">
@@ -447,7 +441,7 @@ dialog img{max-height:78vh;width:auto;margin:auto;background:#000}
   <section class="win w5 hidden" id="fabrication" aria-label="Fabrication">
     <div class="tb"><span class="ico" style="background:var(--green)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1.5 9h3l2-5 3 9 2-4h3"/></svg></span><b>Supervision</b><span class="sub">Fabrication du jeu</span><span class="ctl"><button type="button" data-a="min" aria-label="Réduire">–</button><button type="button" data-a="max" aria-label="Agrandir">▢</button><button type="button" data-a="close" aria-label="Fermer">✕</button></span></div>
     <div class="body">
-      <h2>Tout est scripté, <em>du décor aux tests.</em></h2>
+      <h2>Fabrication</h2>
       <ul class="pipe">
         <li><b>Figma</b><span>Maquettes d'OrbisOS et guide de style</span></li>
         <li><b>Blender</b><span>Niveau généré en Python, sans modélisation à la main</span></li>
@@ -466,7 +460,7 @@ dialog img{max-height:78vh;width:auto;margin:auto;background:#000}
 
   <section class="gal" id="captures" aria-label="Captures du jeu">
     <div class="gst">
-      <div class="ghead"><h2>Dans le jeu, <em>en images.</em></h2><div class="gnav"><span class="gcount"><b id="gi">01</b> / 18</span><button type="button" id="gprev" aria-label="Photo précédente">←</button><button type="button" id="gnext" aria-label="Photo suivante">→</button></div></div>
+      <div class="ghead"><h2>Captures</h2><div class="gnav"><span class="gcount"><b id="gi">01</b> / 18</span><button type="button" id="gprev" aria-label="Photo précédente">←</button><button type="button" id="gnext" aria-label="Photo suivante">→</button></div></div>
       <div class="dragger" id="dragger" tabindex="0" aria-roledescription="carrousel" aria-label="Captures du jeu : faites glisser pour parcourir"><div class="dtrack" id="dtrack"></div></div>
       <div class="dbar"><i id="dbar"></i></div>
     </div>
@@ -475,7 +469,7 @@ dialog img{max-height:78vh;width:auto;margin:auto;background:#000}
   <section class="win hidden" id="competences" aria-label="Compétences">
     <div class="tb"><span class="ico" style="background:var(--blue)"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M3 2h4.5v12H3zM8.5 2H13v12H8.5z"/></svg></span><b>Base de connaissances</b><span class="sub">Ce que le projet m'a fait pratiquer</span><span class="ctl"><button type="button" data-a="min" aria-label="Réduire">–</button><button type="button" data-a="max" aria-label="Agrandir">▢</button><button type="button" data-a="close" aria-label="Fermer">✕</button></span></div>
     <div class="body">
-      <h2>Côté support <em>et côté création.</em></h2>
+      <h2>Compétences</h2>
       <div class="kb">
         <div>
           <h3>Support et systèmes</h3>
@@ -632,13 +626,6 @@ dialog img{max-height:78vh;width:auto;margin:auto;background:#000}
   if (motion) { layout(); frame(); addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', () => { layout(); frame(); }); }
   else { entered = true; layout(); zoom.style.opacity = 0; document.body.classList.add('desked'); }
   const wall = $('#wall'); if (motion) wall.play().catch(() => {});
-
-  // ---------- phrase d'accroche : les mots s'allument au fil du défilement ----------
-  const sayp = $('#sayp');
-  sayp.innerHTML = sayp.innerHTML.split(/(\s+|<em>.*?<\/em>)/).filter((t) => t && t.trim()).map((t) => `<span>${t}</span>`).join(' ');
-  const words = [...sayp.children];
-  const sayFrame = () => { const r = sayp.getBoundingClientRect(), p = Math.max(0, Math.min(1, (innerHeight * .85 - r.top) / (r.height + innerHeight * .35))); const n = motion ? Math.round(p * words.length) : words.length; words.forEach((w, i) => w.classList.toggle('on', i < n)); };
-  addEventListener('scroll', sayFrame, { passive: true }); sayFrame();
 
   // ---------- les fenêtres s'ouvrent quand on arrive dessus ----------
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.remove('hidden'); if (e.target.querySelector('#term')) type(); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
