@@ -72,6 +72,7 @@
 
   const PROJETS = [
     ["lab-cyber", "Lab de cybersécurité (Kali, Nmap, Metasploit)", "https://github.com/Arthur-rx99/lab-pentest-kali"],
+    ["helpdesk", "HelpDesk Simulator (jeu de support informatique en 3D)", "https://arthur-rx99.github.io/projets/helpdesk-simulator/"],
     ["restauration", "Portfolio restauration", "https://arthur-rx99.github.io/projets/restauration/"],
     ["curry", "Site Stephen Curry · Biographie", "https://arthur-rx99.github.io/projets/stephen-curry/"],
     ["chez-bun", "Chez Bun (burgers)", "https://arthur-rx99.github.io/projets/chez-bun/"],
