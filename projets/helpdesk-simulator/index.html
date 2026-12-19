@@ -253,25 +253,38 @@ td.n{font-family:var(--mono);font-size:13px;color:var(--muted)}
 .pipe span{color:var(--muted)}
 
 /* explorateur */
-/* galerie : le défilement vertical fait glisser les photos à l'horizontale */
-.gal{grid-column:1 / -1;width:100vw;margin-left:calc(50% - 50vw);height:calc(18 * 42svh + 100svh);position:relative}
-.gst{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:clamp(16px,3vh,30px);padding-bottom:58px;background:linear-gradient(rgba(5,12,22,.0),rgba(5,12,22,.55) 12%,rgba(5,12,22,.55) 88%,rgba(5,12,22,0))}
-.ghead{display:flex;justify-content:space-between;align-items:end;gap:20px;width:var(--gw);margin:0 auto;color:#fff}
-.ghead h2{font-size:clamp(26px,3vw,40px);font-weight:700;letter-spacing:-.02em}
+/* galerie : carrousel en 3D, on glisse, on clique sur une vignette, ou on le laisse défiler tout seul */
+.gal{grid-column:1 / -1;width:100vw;margin-left:calc(50% - 50vw);padding:clamp(50px,9vh,110px) 0 clamp(40px,7vh,80px);position:relative;overflow:hidden;--gw:min(64vw,980px)}
+.gst{display:grid;gap:clamp(18px,3vh,28px)}
+.ghead{display:flex;justify-content:space-between;align-items:end;gap:20px;width:min(1180px,calc(100vw - 40px));margin:0 auto;color:#fff}
+.ghead h2{font-size:clamp(28px,3.4vw,46px);font-weight:800;letter-spacing:-.03em;line-height:1}
+.ghead h2 em{font-style:normal;font-weight:300;color:#7ee0e6}
 .gnav{display:flex;align-items:center;gap:8px}
-.gcount{font:500 14px var(--mono);color:rgba(255,255,255,.7);margin-right:8px}.gcount b{color:#fff;font-weight:600}
-.gnav button{width:42px;height:42px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;font-size:18px;transition:background-color 150ms}
+.gcount{white-space:nowrap;font:500 14px var(--mono);color:rgba(255,255,255,.7);margin-right:8px}.gcount b{color:#fff;font-weight:600}
+.gnav button{width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;font-size:18px;transition:background-color 150ms,transform 120ms var(--ease)}
+.gnav button:active{transform:scale(.94)}
 @media (hover:hover){.gnav button:hover{background:rgba(255,255,255,.18)}}
-.gal{--gw:min(72vw,1100px,calc((100svh - 250px) * 1.6))}
-.gtrack{display:flex;gap:clamp(20px,3vw,48px);padding:0 calc(50vw - var(--gw) / 2);will-change:transform}
-.shot{flex:none;width:var(--gw);margin:0;border:0;padding:0;background:none;text-align:left;cursor:zoom-in;transform:scale(calc(1 - var(--d,0) * .12));opacity:calc(1 - var(--d,0) * .6);transition:transform 200ms linear,opacity 200ms linear}
-.shot img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);background:#0e141b}
-.shot span{display:block;color:#fff;font-size:15px;margin-top:14px;opacity:calc(1 - var(--d,0) * 1.5)}
+.stagec{position:relative;height:calc(var(--gw) * 9 / 16 + 60px);perspective:1600px;touch-action:pan-y;cursor:grab;user-select:none}
+.stagec.drag{cursor:grabbing}
+.shot{position:absolute;left:50%;top:0;width:var(--gw);margin:0 0 0 calc(var(--gw) / -2);border:0;padding:0;background:none;text-align:left;cursor:pointer;
+  transform:translateX(calc(var(--d) * 62%)) translateZ(calc(var(--a) * -260px)) rotateY(calc(var(--d) * -24deg));opacity:calc(1.4 - var(--a) * .55);z-index:calc(20 - var(--z));transition:transform 650ms var(--ease),opacity 450ms var(--ease),filter 450ms;filter:brightness(calc(1 - var(--a) * .35))}
+.stagec.drag .shot{transition:none}
+.shot img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;box-shadow:0 40px 80px -24px rgba(0,0,0,.7);background:#0e141b;-webkit-user-drag:none;pointer-events:none}
+.shot span{display:block;color:#fff;font-size:16px;margin-top:16px;opacity:0;transform:translateY(8px);transition:opacity 400ms,transform 400ms var(--ease)}
+.shot.cur span{opacity:1;transform:none}
+.shot.cur{cursor:zoom-in}
 .shot span b{font:500 13px var(--mono);color:#7ee0e6;margin-right:10px}
-.gbar{width:var(--gw);height:3px;margin:0 auto;border-radius:2px;background:rgba(255,255,255,.15);overflow:hidden}
-.gbar i{display:block;height:100%;width:0;background:var(--teal)}
-@media (max-width:640px){.gal{--gw:84vw;height:calc(18 * 36svh + 100svh)}}
-@media (prefers-reduced-motion:reduce){.gal{height:auto}.gst{position:static;height:auto;padding:40px 0}.gtrack{overflow-x:auto;scroll-snap-type:x mandatory;transform:none!important}.shot{scroll-snap-align:center}}
+.thumbs{display:flex;gap:8px;justify-content:safe center;overflow-x:auto;padding:4px 20px 8px;scrollbar-width:none}
+.thumbs::-webkit-scrollbar{display:none}
+.thumbs button{flex:none;position:relative;width:86px;height:48px;padding:0;border:0;border-radius:8px;overflow:hidden;opacity:.45;transition:opacity 200ms,transform 200ms var(--ease);background:#0e141b}
+.thumbs button img{width:100%;height:100%;object-fit:cover}
+.thumbs button.on{opacity:1;transform:translateY(-3px)}
+.thumbs button i{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--teal)}
+.thumbs button.on i{animation:fill var(--auto,5s) linear forwards}
+.gal.paused .thumbs button.on i{animation-play-state:paused}
+@keyframes fill{to{width:100%}}
+@media (hover:hover){.thumbs button:hover{opacity:.85}}
+@media (max-width:640px){.gal{--gw:86vw}.ghead h2{font-size:24px}.gcount{margin-right:2px}.shot{transform:translateX(calc(var(--d) * 92%)) translateZ(calc(var(--a) * -200px)) rotateY(calc(var(--d) * -18deg))}.thumbs{justify-content:flex-start}}
 
 /* base de connaissances */
 .kb{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,40px);margin-top:24px}
@@ -459,9 +472,9 @@ dialog img{max-height:78vh;width:auto;margin:auto;background:#000}
 
   <section class="gal" id="captures" aria-label="Captures du jeu">
     <div class="gst">
-      <div class="ghead"><h2>Dans le jeu</h2><div class="gnav"><span class="gcount"><b id="gi">01</b> / 18</span><button type="button" id="gprev" aria-label="Photo précédente">←</button><button type="button" id="gnext" aria-label="Photo suivante">→</button></div></div>
-      <div class="gtrack" id="gtrack"></div>
-      <div class="gbar"><i id="gprog"></i></div>
+      <div class="ghead"><h2>Dans le jeu, <em>en images.</em></h2><div class="gnav"><span class="gcount"><b id="gi">01</b> / 18</span><button type="button" id="gprev" aria-label="Photo précédente">←</button><button type="button" id="gnext" aria-label="Photo suivante">→</button></div></div>
+      <div class="stagec" id="gtrack" aria-roledescription="carrousel" tabindex="0"></div>
+      <div class="thumbs" id="thumbs" aria-label="Choisir une photo"></div>
     </div>
   </section>
 
@@ -811,23 +824,47 @@ dialog img{max-height:78vh;width:auto;margin:auto;background:#000}
     ['salle-reunion', 'La salle de réunion Atlas'], ['console-ad', 'La console Active Directory'], ['cafeteria', 'La pause café'], ['score-ticket', 'Ticket clos, score détaillé'],
     ['ecran-titre', "L'écran titre"], ['orbis-chat', 'Orbis Chat'], ['jour-2', 'Journée 2'], ['tactile', 'Jouer au doigt'], ['intro', "L'arrivée"], ['deroule-journee', 'Le déroulé de la journée'],
   ];
-  const gal = $('#captures'), gtrack = $('#gtrack'), N = shots.length;
-  gtrack.innerHTML = shots.map(([f, c], i) => `<button class="shot" type="button" data-i="${i}"><img src="img/${f}.webp" alt="${c}" loading="${i < 3 ? 'eager' : 'lazy'}"><span><b>${String(i + 1).padStart(2, '0')}</b>${c}</span></button>`).join('');
-  const shotEls = [...gtrack.children];
-  const gstep = () => shotEls[1].offsetLeft - shotEls[0].offsetLeft;
-  let gpos = -1;
-  const gframe = () => {
-    const span = gal.offsetHeight - innerHeight, q = motion ? Math.max(0, Math.min(1, (scrollY - gal.offsetTop) / span)) : 0, f = q * (N - 1);
-    if (motion) gtrack.style.transform = `translateX(${-f * gstep()}px)`;
-    shotEls.forEach((el, i) => el.style.setProperty('--d', Math.min(1, Math.abs(i - f)).toFixed(3)));
-    const k = Math.round(f); if (k !== gpos) { gpos = k; $('#gi').textContent = String(k + 1).padStart(2, '0'); }
-    $('#gprog').style.width = (q * 100) + '%';
+  const gal = $('#captures'), gtrack = $('#gtrack'), thumbs = $('#thumbs'), N = shots.length, AUTO = 5000;
+  gtrack.innerHTML = shots.map(([f, c], i) => `<button class="shot" type="button" data-i="${i}" tabindex="-1"><img src="img/${f}.webp" alt="${c}" loading="${i < 3 || i > N - 3 ? 'eager' : 'lazy'}" draggable="false"><span><b>${String(i + 1).padStart(2, '0')}</b>${c}</span></button>`).join('');
+  thumbs.innerHTML = shots.map(([f, c], i) => `<button type="button" data-i="${i}" aria-label="${c}"><img src="img/${f}.webp" alt="" loading="lazy"><i></i></button>`).join('');
+  gal.style.setProperty('--auto', AUTO + 'ms');
+  const shotEls = [...gtrack.children], thumbEls = [...thumbs.children];
+  let cur = 0, drag = 0;
+  const wrap = (d) => ((d % N) + N + N / 2) % N - N / 2; // écart le plus court, en boucle
+  const render = () => {
+    shotEls.forEach((el, i) => { const d = wrap(i - cur) + drag, a = Math.min(3, Math.abs(d)); el.style.setProperty('--d', d.toFixed(3)); el.style.setProperty('--a', a.toFixed(3)); el.style.setProperty('--z', Math.round(a * 4)); el.style.visibility = a > 2.6 ? 'hidden' : ''; el.classList.toggle('cur', i === cur); });
+    thumbEls.forEach((t, i) => t.classList.toggle('on', i === cur));
+    $('#gi').textContent = String(cur + 1).padStart(2, '0');
   };
-  const gto = (k) => { k = Math.max(0, Math.min(N - 1, k)); if (!motion) { shotEls[k].scrollIntoView({ inline: 'center', block: 'nearest' }); return; } scrollTo({ top: gal.offsetTop + k / (N - 1) * (gal.offsetHeight - innerHeight) + 1, behavior: 'smooth' }); };
-  $('#gprev').addEventListener('click', () => gto(gpos - 1)); $('#gnext').addEventListener('click', () => gto(gpos + 1));
-  let graf = 0; addEventListener('scroll', () => { if (!graf) graf = requestAnimationFrame(() => { graf = 0; gframe(); }); }, { passive: true }); addEventListener('resize', gframe); gframe();
+  let timer = 0;
+  const go = (k, user) => {
+    cur = ((k % N) + N) % N; drag = 0; render();
+    const t = thumbEls[cur]; thumbs.scrollTo({ left: t.offsetLeft - thumbs.clientWidth / 2 + t.offsetWidth / 2, behavior: motion ? 'smooth' : 'auto' });
+    // relance la barre de progression de la vignette active
+    const bar = t.querySelector('i'); bar.style.animation = 'none'; bar.offsetWidth; bar.style.animation = '';
+    clearTimeout(timer); if (motion && !gal.classList.contains('paused')) timer = setTimeout(() => go(cur + 1), AUTO);
+  };
+  $('#gprev').addEventListener('click', () => go(cur - 1, true)); $('#gnext').addEventListener('click', () => go(cur + 1, true));
+  thumbs.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) go(+b.dataset.i, true); });
+  gtrack.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') go(cur - 1, true); if (e.key === 'ArrowRight') go(cur + 1, true); });
+  // pause au survol, et tant que la galerie n'est pas à l'écran
+  const gpause = (on) => { gal.classList.toggle('paused', on); clearTimeout(timer); if (!on && motion) timer = setTimeout(() => go(cur + 1), AUTO); };
+  gal.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') gpause(true); }); gal.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') gpause(false); });
+  new IntersectionObserver(([e]) => gpause(!e.isIntersecting), { threshold: .4 }).observe(gal);
+  // glisser à la souris ou au doigt
+  let ds = null;
+  gtrack.addEventListener('pointerdown', (e) => { ds = { x: e.clientX, moved: false }; gtrack.setPointerCapture(e.pointerId); });
+  gtrack.addEventListener('pointermove', (e) => { if (!ds) return; const dx = e.clientX - ds.x; if (Math.abs(dx) > 6) { ds.moved = true; gtrack.classList.add('drag'); } drag = dx / (shotEls[0].offsetWidth * .62); render(); });
+  gtrack.addEventListener('pointerup', (e) => {
+    if (!ds) return; gtrack.classList.remove('drag'); const moved = ds.moved, steps = Math.round(-drag); ds = null;
+    if (moved) { go(cur + (steps || Math.sign(-drag) * (Math.abs(drag) > .15 ? 1 : 0)), true); return; }
+    drag = 0; const el = document.elementFromPoint(e.clientX, e.clientY)?.closest('.shot'); if (!el) return render();
+    const i = +el.dataset.i; if (i !== cur) return go(i, true);
+    const img = el.querySelector('img'); vimg.src = img.src; vimg.alt = img.alt; $('#vcap').textContent = img.alt; view.showModal();
+  });
+  gtrack.addEventListener('pointercancel', () => { ds = null; gtrack.classList.remove('drag'); go(cur); });
   const view = $('#view'), vimg = $('#vimg');
-  gtrack.addEventListener('click', (e) => { const b = e.target.closest('.shot'); if (!b) return; const img = b.querySelector('img'); vimg.src = img.src; vimg.alt = img.alt; $('#vcap').textContent = img.alt; view.showModal(); });
+  go(0);
   $('#close').addEventListener('click', () => view.close());
   view.addEventListener('click', (e) => { if (e.target === view) view.close(); });
 }
