@@ -34,12 +34,10 @@ h1,h2,h3,p{margin:0}
 code,.mono{font-family:var(--mono);font-size:.88em}
 
 /* ===== écran de verrouillage ===== */
-.lock{position:relative;min-height:calc(100svh - 54px);display:grid;grid-template-rows:auto 1fr auto;padding:clamp(24px,4vw,56px);color:#fff;overflow:hidden;
+.lock{position:absolute;inset:0;z-index:3;display:grid;grid-template-rows:auto 1fr auto;padding:clamp(24px,4vw,56px);color:#fff;overflow:hidden;
   background:radial-gradient(50% 60% at 50% 45%,rgba(42,161,173,.45),transparent 70%),linear-gradient(170deg,#081b38 0%,#0f3a73 55%,#1e6bb8 100%)}
 .clock{font-weight:300;font-size:clamp(64px,10vw,132px);line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .date{font-size:clamp(17px,1.6vw,22px);opacity:.85;margin-top:8px;text-transform:capitalize}
-.lock>*{transition:none}
-.lock .center,.lock>div:first-child{transform:translateY(calc(var(--p,0) * -90px)) scale(calc(1 - var(--p,0) * .06));opacity:calc(1 - var(--p,0) * 1.4);filter:blur(calc(var(--p,0) * 8px))}
 .center{align-self:center;justify-self:center;text-align:center;max-width:820px}
 .logo{font-weight:800;font-size:clamp(44px,8.2vw,112px);letter-spacing:-.035em;line-height:.95}
 .logo span{color:var(--teal);font-weight:300;display:block}
@@ -50,13 +48,66 @@ code,.mono{font-family:var(--mono);font-size:.88em}
 @media (hover:hover){.btn:hover{background:rgba(255,255,255,.14)}}
 .btn.go{background:var(--teal);border-color:var(--teal)}
 @media (hover:hover){.btn.go:hover{background:#33b4c1}}
-.btn kbd{font:500 12px var(--mono);border:1px solid rgba(255,255,255,.4);border-radius:5px;padding:1px 6px;opacity:.8}
 .user{display:flex;align-items:center;gap:14px;font-size:15px}
 .avatar{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--violet));display:grid;place-items:center;font-weight:700;color:#fff;flex:none}
 .user small{display:block;opacity:.7;font-size:13px}
 .chip{display:inline-block;font-size:12px;font-weight:600;color:#7ee0e6;background:rgba(42,161,173,.18);border:1px solid rgba(42,161,173,.4);border-radius:99px;padding:2px 10px;margin-left:6px}
 .lockbar{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
 .lockbar .scroll{font-size:14px;opacity:.7}
+
+/* ===== entrée : le badge, les portes, puis la caméra plonge dans l'écran du poste ===== */
+.intro{position:relative;height:330svh;background:#0b1622}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden}
+.zoom{position:absolute;inset:0;transform-origin:0 0}
+.scene{position:absolute}
+.scene img{width:100%;height:100%;max-width:none}
+.mon{position:absolute;overflow:hidden;background:#0f3a73}
+.mini{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0;color:#fff;padding:44px 52px;
+  background:radial-gradient(50% 60% at 50% 45%,rgba(42,161,173,.45),transparent 70%),linear-gradient(170deg,#081b38 0%,#0f3a73 55%,#1e6bb8 100%)}
+.mini .clock{font-size:120px}
+.mini .logo{position:absolute;left:0;right:0;top:250px;text-align:center;font-size:104px}
+.mini i{position:absolute;inset:0;background:linear-gradient(120deg,rgba(255,255,255,.14),transparent 40%);pointer-events:none}
+.vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(80% 80% at 50% 55%,transparent 55%,rgba(5,12,22,.45))}
+.lock{opacity:0;visibility:hidden}
+.doors{position:absolute;inset:0;z-index:5;pointer-events:none}
+.door{position:absolute;top:0;bottom:0;width:50.2%;pointer-events:auto;background:linear-gradient(90deg,rgba(214,230,238,.42),rgba(235,244,248,.3));backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);
+  border:14px solid #1d2731;transition:transform 1300ms var(--ease);display:flex;align-items:flex-start;padding-top:16vh}
+.door.l{left:0;justify-content:flex-end;border-right-width:7px}.door.r{right:0;border-left-width:7px}
+.door::after{content:"";position:absolute;top:50%;width:10px;height:180px;margin-top:-90px;border-radius:6px;background:linear-gradient(#cfd8e0,#8796a4);box-shadow:0 4px 10px rgba(0,0,0,.3)}
+.door.l::after{right:28px}.door.r::after{left:28px}
+.door b{font-weight:800;font-size:clamp(34px,6.4vw,96px);letter-spacing:.12em;color:rgba(255,255,255,.75);text-shadow:0 1px 0 rgba(0,0,0,.08);padding:0 clamp(40px,5vw,80px)}
+.door b span{color:#7ee0e6}
+.doors.open .door.l{transform:translateX(-101%)}.doors.open .door.r{transform:translateX(101%)}
+.reader{position:absolute;right:clamp(24px,4vw,64px);top:50%;transform:translateY(-50%);width:120px;padding:18px 14px;border-radius:14px;background:#141c24;color:#cfd8e3;text-align:center;font-size:12px;line-height:1.35;box-shadow:0 20px 40px -10px rgba(0,0,0,.6);pointer-events:auto;transition:opacity 500ms 300ms}
+.reader .led{width:12px;height:12px;border-radius:50%;margin:0 auto 14px;background:var(--red);box-shadow:0 0 12px var(--red);transition:background-color 200ms,box-shadow 200ms}
+.reader .pad{height:70px;border-radius:10px;border:2px dashed #3a4a5a;margin-bottom:12px;display:grid;place-items:center;color:#6b7f90;font-size:22px;transition:border-color 200ms}
+.reader.hot .pad{border-color:#7ee0e6}
+.doors.ok .reader .led{background:var(--green);box-shadow:0 0 14px var(--green)}
+.doors.open .reader,.doors.open .badge,.doors.open .ask{opacity:0;pointer-events:none}
+.badge{position:absolute;left:50%;top:58%;width:210px;margin:-150px 0 0 -105px;border:0;padding:0;border-radius:14px;overflow:hidden;background:#fff;color:var(--text);text-align:left;box-shadow:0 30px 60px -12px rgba(0,0,0,.55);pointer-events:auto;cursor:grab;touch-action:none;
+  transform:translate(var(--bx,0px),var(--by,0px)) rotate(var(--br,-4deg));transition:transform 600ms var(--ease),opacity 400ms;animation:sway 3.6s ease-in-out infinite}
+.badge.drag{cursor:grabbing;transition:none;animation:none}
+@keyframes sway{50%{rotate:3deg}}
+.badge .hd{background:linear-gradient(135deg,#2aa1ad,#0f7ad8);color:#fff;padding:12px 16px;font-weight:800;letter-spacing:.1em;font-size:13px;display:flex;align-items:center;gap:8px}
+.badge .hd .start{display:grid;grid-template-columns:7px 7px;gap:1px}.badge .hd .start i{width:7px;height:7px;background:#fff;border-radius:1px}
+.badge .bd{padding:16px;display:grid;justify-items:center;gap:4px;text-align:center}
+.badge .avatar{width:74px;height:74px;font-size:24px;margin-bottom:8px}
+.badge strong{font-size:16px}
+.badge small{color:var(--muted);font-size:12.5px}
+.badge .bar{height:28px;margin:12px 16px 14px;background:repeating-linear-gradient(90deg,#1b2430 0 2px,transparent 2px 4px,#1b2430 4px 5px,transparent 5px 8px,#1b2430 8px 11px,transparent 11px 12px)}
+.badge::before{content:"";position:absolute;left:50%;top:6px;width:36px;height:6px;margin-left:-18px;border-radius:3px;background:#dde2e8}
+.ask{position:absolute;left:0;right:0;bottom:clamp(30px,6vh,60px);text-align:center;color:#fff;font-size:15px;text-shadow:0 1px 8px rgba(0,0,0,.4);transition:opacity 300ms}
+.ask button{border:0;background:none;color:#fff;text-decoration:underline;text-underline-offset:.2em;font-size:14px;opacity:.85;margin-top:6px}
+.cue{position:absolute;left:0;right:0;bottom:clamp(26px,5vh,48px);z-index:4;text-align:center;color:#fff;font-size:15px;text-shadow:0 1px 8px rgba(0,0,0,.5);opacity:0;transition:opacity 400ms}
+.cue.on{opacity:1}
+.cue i{display:block;width:2px;height:26px;margin:8px auto 0;background:linear-gradient(#fff,transparent);animation:cue 1.6s ease-in-out infinite}
+@keyframes cue{50%{transform:translateY(8px)}}
+.task{transform:translateY(100%);transition:transform 500ms var(--ease)}
+body.desked .task{transform:none}
+.notifs{transition:bottom 300ms}
+body:not(.desked) .notifs{bottom:16px}
+@media (max-width:640px){.door{padding-top:10vh}.reader{top:auto;bottom:110px;transform:none;right:50%;margin-right:-60px}.badge{margin-top:-230px}.door b{writing-mode:vertical-rl;letter-spacing:.2em}}
+@media (prefers-reduced-motion:reduce){.intro{height:100svh}.doors,.cue{display:none}.lock{opacity:1;visibility:visible}.task{transform:none}}
 
 /* ===== bureau et fenêtres ===== */
 .desk{max-width:1240px;margin:0 auto;padding:clamp(40px,6vw,90px) clamp(14px,3vw,40px) 40px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(18px,2.4vw,32px)}
@@ -123,6 +174,10 @@ td.n{font-family:var(--mono);font-size:13px;color:var(--muted)}
 .msg{background:var(--paper2);border-radius:4px 14px 14px 14px;padding:14px 16px;font-size:16px;line-height:1.5}
 .res{border:1px solid #bfe3d0;background:#effaf4;border-radius:10px;padding:14px 16px;font-size:15px}
 .res b{color:var(--green);display:block;font-size:12px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+.log{list-style:none;margin:0;padding:0 0 0 14px;border-left:2px solid var(--rule);display:grid;gap:10px;font-size:14px;color:var(--muted)}
+.log li{position:relative}.log li::before{content:"";position:absolute;left:-20px;top:6px;width:10px;height:10px;border-radius:50%;background:#fff;border:2px solid var(--teal)}
+.log li.ok::before{background:var(--green);border-color:var(--green)}.log li.wait::before{border-color:var(--amber)}
+.log .mono{display:inline-block;width:4.2em;color:var(--text)}
 .detail .meta{margin-top:auto;display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
 .tw{overflow-x:auto}
 
@@ -172,14 +227,6 @@ td.n{font-family:var(--mono);font-size:13px;color:var(--muted)}
 .toast .acts{grid-column:2;display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
 .toast .btn{color:var(--text);background:#fff;border-color:var(--rule);backdrop-filter:none;padding:11px 18px;font-size:15px}
 .toast .btn.go{color:#fff;background:var(--teal);border-color:var(--teal)}
-.boot{position:fixed;inset:0;z-index:50;display:grid;place-items:center;align-content:center;gap:26px;background:#070d13;color:#cfd8e3;font-size:14px;transition:opacity 500ms var(--ease),visibility 500ms}
-.boot.done{opacity:0;visibility:hidden}
-.boot .start{grid-template-columns:28px 28px;gap:4px}.boot .start i{width:28px;height:28px;border-radius:4px;animation:tile 900ms var(--ease) both}
-.boot .start i:nth-child(2){animation-delay:80ms}.boot .start i:nth-child(3){animation-delay:160ms}.boot .start i:nth-child(4){animation-delay:240ms}
-@keyframes tile{from{opacity:0;transform:scale(.4)}}
-.dots{display:flex;gap:6px}.dots i{width:6px;height:6px;border-radius:50%;background:#7ee0e6;animation:dot 1s ease-in-out infinite}
-.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
-@keyframes dot{50%{opacity:.2;transform:translateY(-4px)}}
 .notifs{position:fixed;right:16px;bottom:68px;z-index:22;display:grid;gap:10px;width:min(360px,calc(100vw - 32px))}
 .note{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 12px;align-items:start;text-align:left;width:100%;border:0;border-radius:12px;padding:14px 14px 14px 16px;background:rgba(240,244,249,.95);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 20px 40px -14px rgba(4,14,34,.55);color:var(--text);animation:slide 520ms var(--ease) both;cursor:pointer}
 .note.out{animation:out 300ms ease-in both}
@@ -239,19 +286,35 @@ dialog img{max-height:78vh;width:auto;margin:auto;background:#000}
 </style>
 </head>
 <body>
-<div class="boot" id="boot" aria-hidden="true"><span class="start"><i></i><i></i><i></i><i></i></span><span class="dots"><i></i><i></i><i></i></span><span>Démarrage d'OrbisOS</span></div>
-<header class="lock" id="top">
+<section class="intro" id="top" aria-label="Entrée">
+<div class="stage">
+  <div class="zoom" id="zoom">
+    <div class="scene" id="scene"><img src="img/poste.webp" alt="Le poste du technicien, au Service IT d'Orbis Conseil, dans le jeu" fetchpriority="high">
+      <div class="mon" id="mon"><div class="mini" id="mini"><div id="mtxt"><div class="clock" id="mclock">08:58</div><div class="date">OrbisOS · PC-IT-01</div><div class="logo">HelpDesk <span>Simulator</span></div></div><i></i></div></div>
+    </div>
+  </div>
+  <div class="vig"></div>
+  <p class="cue" id="cue">Faites défiler pour vous installer au poste<i></i></p>
+  <header class="lock" id="lock">
   <div><div class="clock" id="clock">08:58</div><div class="date" id="date">lundi, premier jour</div></div>
   <div class="center">
     <h1 class="logo">HelpDesk <span>Simulator</span></h1>
     <p>Votre premier jour au support informatique d'Orbis Conseil. Un jeu à la première personne, dans le navigateur, où l'on répare un vrai système simulé ticket après ticket.</p>
-    <div class="btns"><a class="btn go" href="jeu/">Jouer dans le navigateur</a><a class="btn" href="#bande-annonce">Ouvrir la session <kbd>Entrée</kbd></a></div>
+    <div class="btns"><a class="btn go" href="jeu/">Jouer dans le navigateur</a><a class="btn" href="#bande-annonce">Ouvrir la session</a></div>
   </div>
   <div class="lockbar">
     <div class="user"><span class="avatar" aria-hidden="true">N1</span><div>Technicien support N1 <span class="chip">Stagiaire</span><small>Orbis Conseil · poste PC-IT-01</small></div></div>
     <span class="scroll">Faites défiler pour ouvrir la session</span>
   </div>
 </header>
+  <div class="doors" id="doors">
+    <div class="door l"><b>ORB<span>I</span>S</b></div><div class="door r"><b>CONSEIL</b></div>
+    <div class="reader" id="reader"><div class="led"></div><div class="pad">⌁</div><span id="rtxt">Présentez votre badge</span></div>
+    <button class="badge" id="badge" type="button" aria-label="Badger pour entrer"><span class="hd"><span class="start"><i></i><i></i><i></i><i></i></span>ORBIS CONSEIL</span><span class="bd"><span class="avatar">N1</span><strong>Technicien support</strong><small>Service IT · niveau 1</small><small>Premier jour</small></span><span class="bar" style="display:block"></span></button>
+    <p class="ask" id="ask">Glissez votre badge sur le lecteur<br><button type="button" id="skip">ou entrez directement</button></p>
+  </div>
+</div>
+</section>
 
 <main class="desk">
   <section class="win w7 hidden" id="bande-annonce" aria-label="Bande-annonce">
@@ -373,16 +436,68 @@ dialog img{max-height:78vh;width:auto;margin:auto;background:#000}
   // ---------- horloge de Paris, comme sur l'écran de verrouillage du jeu ----------
   const hm = new Intl.DateTimeFormat('fr-FR', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Paris' });
   const day = new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/Paris' });
-  const tick = () => { const d = new Date(); $('#clock').textContent = hm.format(d); $('#date').textContent = day.format(d); $('#tray').innerHTML = `${hm.format(d)}<br>${d.toLocaleDateString('fr-FR', { timeZone: 'Europe/Paris' })}`; };
+  const tick = () => { const d = new Date(); $('#clock').textContent = $('#mclock').textContent = hm.format(d); $('#date').textContent = day.format(d); $('#tray').innerHTML = `${hm.format(d)}<br>${d.toLocaleDateString('fr-FR', { timeZone: 'Europe/Paris' })}`; };
   tick(); setInterval(tick, 10000);
 
-  // ---------- démarrage puis déverrouillage au défilement ----------
-  const boot = $('#boot');
-  setTimeout(() => boot.classList.add('done'), motion ? 1300 : 0);
-  const lock = $('.lock');
+  // ---------- entrée : badge, portes, puis plongée dans l'écran du poste ----------
+  const doors = $('#doors'), badge = $('#badge'), reader = $('#reader'), intro = $('#top');
+  let entered = false;
+  const enter = () => {
+    if (entered) return; entered = true;
+    doors.classList.add('ok'); $('#rtxt').textContent = 'Accès autorisé. Bonjour !';
+    setTimeout(() => { doors.classList.add('open'); setTimeout(() => $('#cue').classList.add('on'), 900); }, motion ? 650 : 0);
+  };
+  $('#skip').addEventListener('click', enter);
+  // le badge se glisse jusqu'au lecteur (souris ou doigt) ; un simple clic l'y envoie aussi
+  let bs = null;
+  const toReader = () => { const b = badge.getBoundingClientRect(), r = reader.querySelector('.pad').getBoundingClientRect(); const bx = parseFloat(badge.style.getPropertyValue('--bx')) || 0, by = parseFloat(badge.style.getPropertyValue('--by')) || 0;
+    badge.style.setProperty('--bx', bx + r.left + r.width / 2 - (b.left + b.width / 2) + 'px'); badge.style.setProperty('--by', by + r.top + r.height / 2 - (b.top + b.height / 2) + 'px'); badge.style.setProperty('--br', '0deg'); };
+  badge.addEventListener('pointerdown', (e) => { if (entered) return; bs = { x: e.clientX, y: e.clientY, moved: false }; badge.setPointerCapture(e.pointerId); badge.classList.add('drag'); });
+  badge.addEventListener('pointermove', (e) => {
+    if (!bs) return; const dx = e.clientX - bs.x, dy = e.clientY - bs.y; if (Math.hypot(dx, dy) > 6) bs.moved = true;
+    badge.style.setProperty('--bx', dx + 'px'); badge.style.setProperty('--by', dy + 'px'); badge.style.setProperty('--br', '0deg');
+    const r = reader.getBoundingClientRect(); reader.classList.toggle('hot', e.clientX > r.left - 60 && e.clientX < r.right + 60 && e.clientY > r.top - 80 && e.clientY < r.bottom + 80);
+  });
+  badge.addEventListener('pointerup', () => {
+    if (!bs) return; badge.classList.remove('drag');
+    if (!bs.moved || reader.classList.contains('hot')) { toReader(); setTimeout(enter, 450); }
+    else { badge.style.setProperty('--bx', '0px'); badge.style.setProperty('--by', '0px'); badge.style.removeProperty('--br'); }
+    reader.classList.remove('hot'); bs = null;
+  });
+  badge.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toReader(); setTimeout(enter, 450); } });
+
+  // la scène suit l'écran du poste : coordonnées de la dalle dans l'image 2560 × 1440
+  const IMG = [2560, 1440], MON = [1287.5, 691.7, 1541.2, 834.3];
+  const zoom = $('#zoom'), scene = $('#scene'), mon = $('#mon'), mini = $('#mini'), lockEl = $('#lock'), cue = $('#cue');
+  let G = null;
+  const layout = () => {
+    const vw = innerWidth, vh = intro.querySelector('.stage').clientHeight;
+    const k0 = Math.max(vw / IMG[0], vh / IMG[1]), W = IMG[0] * k0, H = IMG[1] * k0;
+    const mx = (MON[0] + MON[2]) / 2 * k0, my = (MON[1] + MON[3]) / 2 * k0;
+    const ox = Math.min(0, Math.max(vw - W, vw / 2 - mx)), oy = (vh - H) / 2;
+    Object.assign(scene.style, { left: ox + 'px', top: oy + 'px', width: W + 'px', height: H + 'px' });
+    const sw = (MON[2] - MON[0]) * k0, sh = (MON[3] - MON[1]) * k0;
+    Object.assign(mon.style, { left: MON[0] * k0 + 'px', top: MON[1] * k0 + 'px', width: sw + 'px', height: sh + 'px' });
+    const mk = Math.max(sw / 1280, sh / 720); mini.style.transform = `translate(${(sw - 1280 * mk) / 2}px,${(sh - 720 * mk) / 2}px) scale(${mk})`;
+    G = { c: [ox + mx, oy + my], v: [vw / 2, vh / 2], k: Math.max(vw / sw, vh / sh) * 1.04 };
+  };
+  const ease = (t) => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const frame = () => {
+    const span = intro.offsetHeight - innerHeight, q = Math.max(0, Math.min(1, scrollY / span));
+    if (scrollY > 8 && !entered) enter();
+    const e = ease(Math.min(1, q / .78)), k = Math.pow(G.k, e);
+    const tx = G.c[0] + (G.v[0] - G.c[0]) * e, ty = G.c[1] + (G.v[1] - G.c[1]) * e;
+    zoom.style.transform = `translate(${tx}px,${ty}px) scale(${k}) translate(${-G.c[0]}px,${-G.c[1]}px)`;
+    $('#mtxt').style.opacity = 1 - Math.max(0, Math.min(1, (e - .55) / .3));
+    const l = Math.max(0, Math.min(1, (q - .72) / .18));
+    lockEl.style.opacity = l; lockEl.style.visibility = l > 0 ? 'visible' : 'hidden';
+    cue.style.opacity = q > .04 ? 0 : '';
+    document.body.classList.toggle('desked', q >= .98);
+  };
   let raf = 0;
-  addEventListener('scroll', () => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; lock.style.setProperty('--p', Math.min(1, scrollY / (innerHeight * .8)).toFixed(3)); }); }, { passive: true });
-  addEventListener('keydown', (e) => { if (e.key === 'Enter' && scrollY < 40 && document.activeElement === document.body) $('#bande-annonce').scrollIntoView({ behavior: motion ? 'smooth' : 'auto' }); });
+  const onScroll = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; frame(); }); };
+  if (motion) { layout(); frame(); addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', () => { layout(); frame(); }); }
+  else { entered = true; layout(); document.body.classList.add('desked'); }
 
   // ---------- les fenêtres s'ouvrent quand on arrive dessus ----------
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.remove('hidden'); if (e.target.querySelector('#term')) type(); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
@@ -465,7 +580,7 @@ dialog img{max-height:78vh;width:auto;margin:auto;background:#000}
   const show = (i) => {
     const [n, ini, who, svc, obj, p, sla, q, fix] = tickets[i];
     rows.querySelectorAll('tr').forEach((r) => r.setAttribute('aria-selected', r.dataset.i == i));
-    detail.innerHTML = `<div class="dh"><span class="avatar" aria-hidden="true">${ini}</span><div><b>${who}</b><small>${svc} · Orbis Conseil</small></div></div><p class="msg">« ${q} »</p>${solved.has(+i) ? `<div class="res"><b>Ce qu'il fallait faire</b>${fix}</div><button class="solve" type="button" disabled>Ticket résolu · +${pts[i]} pts</button>` : '<button class="solve" type="button" id="solve">Résoudre le ticket</button>'}<div class="meta"><span class="mono">${n}</span><span>${obj}</span><span>Priorité P${p} · SLA ${sla}</span></div>`;
+    detail.innerHTML = `<div class="dh"><span class="avatar" aria-hidden="true">${ini}</span><div><b>${who}</b><small>${svc} · Orbis Conseil</small></div></div><p class="msg">« ${q} »</p>${solved.has(+i) ? `<div class="res"><b>Ce qu'il fallait faire</b>${fix}</div><button class="solve" type="button" disabled>Ticket résolu · +${pts[i]} pts</button>` : '<button class="solve" type="button" id="solve">Résoudre le ticket</button>'}<ol class="log"><li><span class="mono">08:5${i}</span>Ticket créé par ${who.split(' ')[0]}</li><li><span class="mono">09:0${i}</span>Assigné au support N1 (vous)</li>${solved.has(+i) ? `<li class="ok"><span class="mono">09:1${i}</span>Résolu, état du système vérifié</li>` : '<li class="wait"><span class="mono">--:--</span>En attente de votre action</li>'}</ol><div class="meta"><span class="mono">${n}</span><span>${obj}</span><span>Priorité P${p} · SLA ${sla}</span></div>`;
   };
   detail.addEventListener('click', (e) => {
     const b = e.target.closest('#solve'); if (!b) return;
