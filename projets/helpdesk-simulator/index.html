@@ -61,13 +61,27 @@ code,.mono{font-family:var(--mono);font-size:.88em}
 .zoom{position:absolute;inset:0;transform-origin:0 0}
 .scene{position:absolute}
 .scene img{width:100%;height:100%;max-width:none}
-.mon{position:absolute;overflow:hidden;background:#0f3a73}
+.mon{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0;overflow:hidden;background:#0f3a73;backface-visibility:hidden}
 .mini{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0;color:#fff;padding:44px 52px;
   background:radial-gradient(50% 60% at 50% 45%,rgba(42,161,173,.45),transparent 70%),linear-gradient(170deg,#081b38 0%,#0f3a73 55%,#1e6bb8 100%)}
 .mini .clock{font-size:120px}
 .mini .logo{position:absolute;left:0;right:0;top:250px;text-align:center;font-size:104px}
 .mini i{position:absolute;inset:0;background:linear-gradient(120deg,rgba(255,255,255,.14),transparent 40%);pointer-events:none}
-.vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(80% 80% at 50% 55%,transparent 55%,rgba(5,12,22,.45))}
+.fx{position:absolute;inset:-30px;pointer-events:none;transition:translate 900ms var(--ease)}
+/* rayons de soleil venant de la baie vitrée, à gauche */
+.rays{position:absolute;inset:0;mix-blend-mode:screen;opacity:.55;background:repeating-linear-gradient(118deg,transparent 0 6%,rgba(255,236,190,.16) 8%,transparent 12%,transparent 15%,rgba(255,236,190,.1) 17%,transparent 21%);
+  mask-image:linear-gradient(100deg,#000 0%,rgba(0,0,0,.6) 35%,transparent 70%);-webkit-mask-image:linear-gradient(100deg,#000 0%,rgba(0,0,0,.6) 35%,transparent 70%);animation:rays 14s ease-in-out infinite alternate}
+@keyframes rays{to{transform:translateX(4%);opacity:.8}}
+#dust{position:absolute;inset:0;width:100%;height:100%}
+.hero{position:absolute;left:clamp(24px,5vw,80px);top:clamp(60px,11vh,120px);z-index:2;max-width:780px;color:#fff;opacity:0;pointer-events:none;text-shadow:0 2px 24px rgba(5,12,22,.45)}
+.hero .when{font:500 13px var(--mono);letter-spacing:.06em;color:#7ee0e6;margin-bottom:14px}
+.hero h2{font-size:clamp(34px,4vw,60px);font-weight:800;letter-spacing:-.035em;line-height:1}
+.hero h2 em{font-style:normal;font-weight:300;color:#7ee0e6}
+.hero .sub{font-size:clamp(16px,1.3vw,19px);margin-top:18px;max-width:30em;opacity:.9}
+.hero.in h2,.hero.in .when,.hero.in .sub{animation:rise 900ms var(--ease) both}
+.hero.in .when{animation-delay:0ms}.hero.in h2{animation-delay:90ms}.hero.in .sub{animation-delay:200ms}
+@keyframes rise{from{opacity:0;transform:translateY(24px);filter:blur(6px)}}
+.vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(80% 80% at 60% 60%,transparent 45%,rgba(5,12,22,.5)),linear-gradient(100deg,rgba(5,12,22,.55),transparent 55%)}
 .lock{opacity:0;visibility:hidden}
 .doors{position:absolute;inset:0;z-index:5;pointer-events:none}
 .door{position:absolute;top:0;bottom:0;width:50.2%;pointer-events:auto;background:linear-gradient(90deg,rgba(214,230,238,.42),rgba(235,244,248,.3));backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);
@@ -135,9 +149,15 @@ body:not(.desked) .notifs{bottom:16px}
 
 /* ===== bureau et fenêtres ===== */
 .desk{max-width:1240px;margin:0 auto;padding:clamp(40px,6vw,90px) clamp(14px,3vw,40px) 40px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(18px,2.4vw,32px)}
+.say{grid-column:1 / -1;padding:clamp(60px,12vh,140px) 0 clamp(30px,6vh,70px)}
+.say p{font-size:clamp(30px,4.6vw,64px);font-weight:700;letter-spacing:-.03em;line-height:1.12;color:#fff;max-width:20em}
+.say p span{opacity:.18;transition:opacity 300ms}
+.say p span.on{opacity:1}
+.say p em{font-style:normal;color:#7ee0e6}
 .win{grid-column:span 12;background:var(--paper);border-radius:10px;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 30px 60px -20px rgba(4,14,34,.6),0 8px 20px -10px rgba(4,14,34,.4);overflow:hidden;scroll-margin-top:24px;
   transform-origin:50% 60%;transition:transform 520ms var(--ease),opacity 380ms var(--ease)}
-.win.hidden{opacity:0;transform:translateY(90px) scale(.92);transform-origin:50% 100%}
+.win.hidden{opacity:0;transform:translateY(90px) scale(.92);transform-origin:50% 100%;filter:blur(8px)}
+.win{transition:transform 520ms var(--ease),opacity 380ms var(--ease),filter 520ms var(--ease)}
 .tb{display:flex;align-items:center;gap:10px;height:40px;padding:0 0 0 14px;background:var(--paper2);border-bottom:1px solid var(--rule);font-size:13.5px;color:var(--text);user-select:none}
 .tb b{font-weight:600}
 .tb .sub{color:var(--muted)}
@@ -358,8 +378,10 @@ dialog img{max-height:78vh;width:auto;margin:auto;background:#000}
       <div class="mon" id="mon"><div class="mini" id="mini"><div id="mtxt"><div class="clock" id="mclock">08:58</div><div class="date">OrbisOS · PC-IT-01</div><div class="logo">HelpDesk <span>Simulator</span></div></div><i></i></div></div>
     </div>
   </div>
+  <div class="fx" id="fx" aria-hidden="true"><div class="rays"></div><canvas id="dust"></canvas></div>
   <div class="vig"></div>
-  <p class="cue" id="cue">Faites défiler pour vous installer au poste<i></i></p>
+  <div class="hero" id="hero"><p class="when">Lundi, 08:58 · Service IT</p><h2>Votre premier jour<br>commence <em>maintenant.</em></h2><p class="sub">Le poste PC-IT-01 vous attend. La file de tickets, elle, se remplit déjà.</p></div>
+  <p class="cue" id="cue">Installez-vous au poste<i></i></p>
   <header class="lock" id="lock">
   <div><div class="clock" id="clock">08:58</div><div class="date" id="date">lundi, premier jour</div></div>
   <div class="center">
@@ -381,6 +403,7 @@ dialog img{max-height:78vh;width:auto;margin:auto;background:#000}
 </section>
 
 <main class="desk">
+  <section class="say" id="say" aria-label="Le principe"><p id="sayp">Ici, on ne coche pas de cases. On <em>répare</em> un vrai système, on <em>parle</em> aux collègues, on <em>vérifie</em> avant de clore. Ticket après ticket.</p></section>
   <section class="win w7 hidden" id="bande-annonce" aria-label="Bande-annonce">
     <div class="tb"><span class="ico" style="background:#e5484d"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M5 3.5v9l7.5-4.5z"/></svg></span><b>Lecteur</b><span class="sub">bande-annonce.mp4</span><span class="ctl"><button type="button" data-a="min" aria-label="Réduire">–</button><button type="button" data-a="max" aria-label="Agrandir">▢</button><button type="button" data-a="close" aria-label="Fermer">✕</button></span></div>
     <div class="player"><video id="trailer" src="bande-annonce.mp4" poster="img/poster.jpg" muted loop playsinline preload="metadata" aria-label="Bande-annonce de 30 secondes"></video></div>
@@ -390,7 +413,7 @@ dialog img{max-height:78vh;width:auto;margin:auto;background:#000}
     <div class="tb"><span class="ico" style="background:var(--violet)"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M3 2h7l3 3v9H3z"/></svg></span><b>Bloc-notes</b><span class="sub">lisez-moi.txt</span><span class="ctl"><button type="button" data-a="min" aria-label="Réduire">–</button><button type="button" data-a="max" aria-label="Agrandir">▢</button><button type="button" data-a="close" aria-label="Fermer">✕</button></span></div>
     <div class="body">
       <h2>Pas un quiz. <em>Un vrai poste de travail.</em></h2>
-      <p class="lead">On ne coche pas la bonne réponse : on agit sur un système d'information simulé, et le jeu vérifie son état réel, jamais le bouton cliqué.</p>
+      <p class="lead">Le jeu vérifie l'état réel du système simulé, jamais le bouton cliqué.</p>
       <ul class="facts"><li><b>19</b> tickets</li><li><b>20</b> collègues</li><li><b>7</b> outils d'admin</li><li><b>2</b> journées</li></ul>
     </div>
   </section>
@@ -510,7 +533,7 @@ dialog img{max-height:78vh;width:auto;margin:auto;background:#000}
   const enter = () => {
     if (entered) return; entered = true; lan.classList.add('off');
     doors.classList.add('ok'); reader.classList.remove('read', 'hot'); badge.classList.remove('read'); $('#rtxt').textContent = 'Accès autorisé. Bonjour !';
-    setTimeout(() => { doors.classList.add('open'); setTimeout(() => $('#cue').classList.add('on'), 900); }, motion ? 650 : 0);
+    setTimeout(() => { doors.classList.add('open'); setTimeout(() => { $('#cue').classList.add('on'); hero.classList.add('in'); frame(); }, 700); }, motion ? 650 : 0);
   };
   $('#skip').addEventListener('click', enter);
   // petit bip de lecteur (deux notes), seulement après un geste de l'utilisateur
@@ -543,18 +566,26 @@ dialog img{max-height:78vh;width:auto;margin:auto;background:#000}
   badge.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); scan(); } });
 
   // la scène suit l'écran du poste : coordonnées de la dalle dans l'image 2560 × 1440
-  const IMG = [2560, 1440], MON = [1287.5, 691.7, 1541.2, 834.3];
+  // coins de la dalle de l'écran dans l'image 2560 × 1440 (haut-gauche, haut-droit, bas-droit, bas-gauche), projetés depuis la caméra du jeu
+  const IMG = [2560, 1440], Q = [[1162.4, 586.9], [1582.6, 605.4], [1571.7, 862.9], [1166.2, 815.8]];
+  // homographie : place un bloc 1280 × 720 exactement sur le quadrilatère de l'écran
+  const homo = (w, h, [[x0, y0], [x1, y1], [x2, y2], [x3, y3]]) => {
+    const dx1 = x1 - x2, dx2 = x3 - x2, dx3 = x0 - x1 + x2 - x3, dy1 = y1 - y2, dy2 = y3 - y2, dy3 = y0 - y1 + y2 - y3, den = dx1 * dy2 - dx2 * dy1;
+    const g = (dx3 * dy2 - dx2 * dy3) / den, hh = (dx1 * dy3 - dx3 * dy1) / den;
+    const a = x1 - x0 + g * x1, b = x3 - x0 + hh * x3, d = y1 - y0 + g * y1, e = y3 - y0 + hh * y3;
+    return `matrix3d(${[a / w, d / w, 0, g / w, b / h, e / h, 0, hh / h, 0, 0, 1, 0, x0, y0, 0, 1].join(',')})`;
+  };
   const zoom = $('#zoom'), scene = $('#scene'), mon = $('#mon'), mini = $('#mini'), lockEl = $('#lock'), cue = $('#cue');
-  let G = null;
+  let G = null; const par = [0, 0], hero = $('#hero'), fx = $('#fx');
   const layout = () => {
     const vw = innerWidth, vh = intro.querySelector('.stage').clientHeight;
     const k0 = Math.max(vw / IMG[0], vh / IMG[1]), W = IMG[0] * k0, H = IMG[1] * k0;
-    const mx = (MON[0] + MON[2]) / 2 * k0, my = (MON[1] + MON[3]) / 2 * k0;
+    const q = Q.map(([x, y]) => [x * k0, y * k0]), xs = q.map((p) => p[0]), ys = q.map((p) => p[1]);
+    const mx = (Math.min(...xs) + Math.max(...xs)) / 2, my = (Math.min(...ys) + Math.max(...ys)) / 2;
     const ox = Math.min(0, Math.max(vw - W, vw / 2 - mx)), oy = (vh - H) / 2;
     Object.assign(scene.style, { left: ox + 'px', top: oy + 'px', width: W + 'px', height: H + 'px' });
-    const sw = (MON[2] - MON[0]) * k0, sh = (MON[3] - MON[1]) * k0;
-    Object.assign(mon.style, { left: MON[0] * k0 + 'px', top: MON[1] * k0 + 'px', width: sw + 'px', height: sh + 'px' });
-    const mk = Math.max(sw / 1280, sh / 720); mini.style.transform = `translate(${(sw - 1280 * mk) / 2}px,${(sh - 720 * mk) / 2}px) scale(${mk})`;
+    const sw = Math.max(...xs) - Math.min(...xs), sh = Math.max(...ys) - Math.min(...ys);
+    mon.style.transform = homo(1280, 720, q);
     G = { c: [ox + mx, oy + my], v: [vw / 2, vh / 2], k: Math.max(vw / sw, vh / sh) * 1.04 };
   };
   const ease = (t) => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
@@ -563,7 +594,8 @@ dialog img{max-height:78vh;width:auto;margin:auto;background:#000}
     if (scrollY > 8 && !entered) enter();
     const e = ease(Math.min(1, q / .78)), k = Math.pow(G.k, e);
     const tx = G.c[0] + (G.v[0] - G.c[0]) * e, ty = G.c[1] + (G.v[1] - G.c[1]) * e;
-    zoom.style.transform = `translate(${tx}px,${ty}px) scale(${k}) translate(${-G.c[0]}px,${-G.c[1]}px)`;
+    zoom.style.transform = `translate(${tx + par[0] * (1 - e)}px,${ty + par[1] * (1 - e)}px) scale(${k}) translate(${-G.c[0]}px,${-G.c[1]}px)`;
+    const hf = Math.max(0, 1 - q / .12); hero.style.opacity = entered ? hf : 0; hero.style.transform = `translateY(${-q * 300}px)`; fx.style.opacity = 1 - Math.min(1, e * 1.6);
     $('#mtxt').style.opacity = 1 - Math.max(0, Math.min(1, (e - .55) / .3));
     const l = Math.max(0, Math.min(1, (q - .72) / .18));
     lockEl.style.opacity = l; lockEl.style.visibility = l > 0 ? 'visible' : 'hidden'; zoom.style.opacity = 1 - l;
@@ -572,9 +604,30 @@ dialog img{max-height:78vh;width:auto;margin:auto;background:#000}
   };
   let raf = 0;
   const onScroll = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; frame(); }); };
+  // légère parallaxe à la souris : la scène bouge à l'opposé du pointeur, la lumière dans le même sens
+  addEventListener('pointermove', (ev) => { if (ev.pointerType !== 'mouse' || !motion || scrollY > innerHeight) return; par[0] = (innerWidth / 2 - ev.clientX) * .018; par[1] = (innerHeight / 2 - ev.clientY) * .018; fx.style.translate = `${-par[0] * .8}px ${-par[1] * .8}px`; onScroll(); });
+  // poussière dans les rayons de soleil
+  const dust = $('#dust'), dc = dust.getContext('2d'), motes = Array.from({ length: 70 }, () => [Math.random(), Math.random(), .4 + Math.random() * 1.6, Math.random() * 6.28]);
+  const drawDust = (t) => {
+    if (scrollY < innerHeight * 1.2 && motion) {
+      const w = dust.width = dust.clientWidth, h = dust.height = dust.clientHeight; dc.clearRect(0, 0, w, h);
+      for (const m of motes) { m[0] += .00012 * m[2]; m[1] -= .00006 * m[2]; if (m[0] > 1) m[0] = 0; if (m[1] < 0) m[1] = 1;
+        const x = m[0] * w, y = m[1] * h + Math.sin(t / 1600 + m[3]) * 8, a = .25 + .35 * Math.sin(t / 900 + m[3]) ** 2;
+        dc.fillStyle = `rgba(255,244,214,${a})`; dc.beginPath(); dc.arc(x, y, m[2], 0, 6.28); dc.fill(); }
+    }
+    requestAnimationFrame(drawDust);
+  };
+  if (motion) requestAnimationFrame(drawDust);
   if (motion) { layout(); frame(); addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', () => { layout(); frame(); }); }
   else { entered = true; layout(); zoom.style.opacity = 0; document.body.classList.add('desked'); }
   const wall = $('#wall'); if (motion) wall.play().catch(() => {});
+
+  // ---------- phrase d'accroche : les mots s'allument au fil du défilement ----------
+  const sayp = $('#sayp');
+  sayp.innerHTML = sayp.innerHTML.split(/(\s+|<em>.*?<\/em>)/).filter((t) => t && t.trim()).map((t) => `<span>${t}</span>`).join(' ');
+  const words = [...sayp.children];
+  const sayFrame = () => { const r = sayp.getBoundingClientRect(), p = Math.max(0, Math.min(1, (innerHeight * .85 - r.top) / (r.height + innerHeight * .35))); const n = motion ? Math.round(p * words.length) : words.length; words.forEach((w, i) => w.classList.toggle('on', i < n)); };
+  addEventListener('scroll', sayFrame, { passive: true }); sayFrame();
 
   // ---------- les fenêtres s'ouvrent quand on arrive dessus ----------
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.remove('hidden'); if (e.target.querySelector('#term')) type(); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
