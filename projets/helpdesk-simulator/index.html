@@ -78,24 +78,48 @@ code,.mono{font-family:var(--mono);font-size:.88em}
 .door b{font-weight:800;font-size:clamp(34px,6.4vw,96px);letter-spacing:.12em;color:rgba(255,255,255,.75);text-shadow:0 1px 0 rgba(0,0,0,.08);padding:0 clamp(40px,5vw,80px)}
 .door b span{color:#7ee0e6}
 .doors.open .door.l{transform:translateX(-101%)}.doors.open .door.r{transform:translateX(101%)}
-.reader{position:absolute;right:clamp(24px,4vw,64px);top:50%;transform:translateY(-50%);width:120px;padding:18px 14px;border-radius:14px;background:#141c24;color:#cfd8e3;text-align:center;font-size:12px;line-height:1.35;box-shadow:0 20px 40px -10px rgba(0,0,0,.6);pointer-events:auto;transition:opacity 500ms 300ms}
-.reader .led{width:12px;height:12px;border-radius:50%;margin:0 auto 14px;background:var(--red);box-shadow:0 0 12px var(--red);transition:background-color 200ms,box-shadow 200ms}
-.reader .pad{height:70px;border-radius:10px;border:2px dashed #3a4a5a;margin-bottom:12px;display:grid;place-items:center;color:#6b7f90;font-size:22px;transition:border-color 200ms}
-.reader.hot .pad{border-color:#7ee0e6}
-.doors.ok .reader .led{background:var(--green);box-shadow:0 0 14px var(--green)}
-.doors.open .reader,.doors.open .badge,.doors.open .ask{opacity:0;pointer-events:none}
-.badge{position:absolute;left:50%;top:58%;width:210px;margin:-150px 0 0 -105px;border:0;padding:0;border-radius:14px;overflow:hidden;background:#fff;color:var(--text);text-align:left;box-shadow:0 30px 60px -12px rgba(0,0,0,.55);pointer-events:auto;cursor:grab;touch-action:none;
-  transform:translate(var(--bx,0px),var(--by,0px)) rotate(var(--br,-4deg));transition:transform 600ms var(--ease),opacity 400ms;animation:sway 3.6s ease-in-out infinite}
-.badge.drag{cursor:grabbing;transition:none;animation:none}
+.reader{position:absolute;right:clamp(24px,5vw,80px);top:50%;transform:translateY(-50%);width:138px;padding:16px 14px 14px;border-radius:18px;background:linear-gradient(#1e2833,#121920);color:#cfd8e3;text-align:center;font-size:11.5px;line-height:1.35;box-shadow:0 0 0 1px rgba(255,255,255,.06) inset,0 24px 50px -12px rgba(0,0,0,.65);pointer-events:auto;transition:opacity 500ms 300ms,box-shadow 300ms}
+.reader .led{height:4px;border-radius:2px;margin:0 18px 14px;background:var(--red);box-shadow:0 0 12px var(--red);transition:background-color 200ms,box-shadow 200ms}
+.reader .pad{position:relative;height:118px;border-radius:12px;background:radial-gradient(circle at 50% 50%,#1b2a36,#0d141b 70%);margin-bottom:10px;display:grid;place-items:center;overflow:hidden}
+.reader .nfc{width:46px;height:46px;color:#4d6476;transition:color 200ms,transform 300ms var(--ease)}
+.reader .nfc path{animation:wave 1.8s ease-in-out infinite}.reader .nfc path:nth-child(2){animation-delay:.2s}.reader .nfc path:nth-child(3){animation-delay:.4s}
+@keyframes wave{0%,100%{opacity:.35}50%{opacity:1}}
+.reader .ring{position:absolute;inset:14px;border-radius:50%;border:3px solid transparent;opacity:0}
+.reader.hot{box-shadow:0 0 0 1px rgba(126,224,230,.4) inset,0 0 40px rgba(42,161,173,.45),0 24px 50px -12px rgba(0,0,0,.65)}
+.reader.hot .nfc{color:#7ee0e6;transform:scale(1.12)}
+.reader.read .ring{opacity:1;border-color:#7ee0e6 transparent transparent transparent;animation:spin 700ms linear infinite}
+.reader.read .led{background:var(--amber);box-shadow:0 0 12px var(--amber)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.doors.ok .reader .led{background:var(--green);box-shadow:0 0 16px var(--green)}
+.doors.ok .reader .nfc{color:var(--green)}
+.doors.ok .reader .ring{opacity:0}
+.reader small{display:block;font:500 10px var(--mono);color:#6b7f90;margin-top:6px;letter-spacing:.05em}
+.doors.open .reader,.doors.open .badge,.doors.open .ask,.doors.open .lan{opacity:0;pointer-events:none}
+/* le badge : carte au format CB, reflet holographique qui suit la souris, inclinaison en 3D quand on le déplace */
+.badge{position:absolute;left:50%;top:56%;width:216px;height:340px;margin:-170px 0 0 -108px;border:0;padding:0;border-radius:14px;background:#fbfcfd;color:var(--text);text-align:left;box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 30px 60px -12px rgba(0,0,0,.6);pointer-events:auto;cursor:grab;touch-action:none;overflow:hidden;
+  transform:perspective(900px) translate(var(--bx,0px),var(--by,0px)) rotate(var(--br,-4deg)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--bs,1));transition:transform 600ms var(--ease),opacity 400ms;animation:sway 3.6s ease-in-out infinite}
+.badge.drag{cursor:grabbing;transition:transform 80ms linear;animation:none}
 @keyframes sway{50%{rotate:3deg}}
-.badge .hd{background:linear-gradient(135deg,#2aa1ad,#0f7ad8);color:#fff;padding:12px 16px;font-weight:800;letter-spacing:.1em;font-size:13px;display:flex;align-items:center;gap:8px}
+.badge .hd{display:flex;align-items:center;gap:8px;height:64px;padding:18px 16px 0;background:linear-gradient(135deg,#2aa1ad,#0f7ad8);color:#fff;font-weight:800;letter-spacing:.12em;font-size:12.5px;clip-path:polygon(0 0,100% 0,100% 78%,0 100%)}
 .badge .hd .start{display:grid;grid-template-columns:7px 7px;gap:1px}.badge .hd .start i{width:7px;height:7px;background:#fff;border-radius:1px}
-.badge .bd{padding:16px;display:grid;justify-items:center;gap:4px;text-align:center}
-.badge .avatar{width:74px;height:74px;font-size:24px;margin-bottom:8px}
-.badge strong{font-size:16px}
-.badge small{color:var(--muted);font-size:12.5px}
-.badge .bar{height:28px;margin:12px 16px 14px;background:repeating-linear-gradient(90deg,#1b2430 0 2px,transparent 2px 4px,#1b2430 4px 5px,transparent 5px 8px,#1b2430 8px 11px,transparent 11px 12px)}
-.badge::before{content:"";position:absolute;left:50%;top:6px;width:36px;height:6px;margin-left:-18px;border-radius:3px;background:#dde2e8}
+.badge .slot{position:absolute;left:50%;top:7px;width:40px;height:7px;margin-left:-20px;border-radius:4px;background:rgba(14,20,27,.35)}
+.badge .bd{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;padding:12px 16px 0;align-items:center}
+.badge .avatar{grid-row:span 3;width:64px;height:76px;border-radius:10px;font-size:22px;box-shadow:0 0 0 3px #fff,0 0 0 4px var(--rule)}
+.badge strong{font-size:15px;line-height:1.15}
+.badge small{color:var(--muted);font-size:12px;line-height:1.25}
+.badge .row2{display:flex;align-items:center;justify-content:space-between;padding:16px 16px 0}
+.badge .chip{width:40px;height:30px;border-radius:6px;background:linear-gradient(135deg,#e8c66a,#b8913a 60%,#e8c66a);box-shadow:inset 0 0 0 1px rgba(0,0,0,.15);position:relative;margin:0;padding:0;border:0}
+.badge .chip::before{content:"";position:absolute;inset:7px 0;border-top:1px solid rgba(0,0,0,.25);border-bottom:1px solid rgba(0,0,0,.25)}
+.badge .chip::after{content:"";position:absolute;inset:0 13px;border-left:1px solid rgba(0,0,0,.25);border-right:1px solid rgba(0,0,0,.25)}
+.badge .row2 svg{width:22px;height:22px;color:var(--muted)}
+.badge .id{display:flex;justify-content:space-between;padding:12px 16px 0;font:500 11px var(--mono);color:var(--muted)}
+.badge .bar{position:absolute;left:16px;right:16px;bottom:16px;height:30px;background:repeating-linear-gradient(90deg,#1b2430 0 2px,transparent 2px 4px,#1b2430 4px 5px,transparent 5px 8px,#1b2430 8px 11px,transparent 11px 12px)}
+.badge .holo{position:absolute;inset:0;pointer-events:none;mix-blend-mode:color-dodge;opacity:.55;background:linear-gradient(115deg,transparent 30%,rgba(126,224,230,.5) calc(var(--mx,30%) + 2%),rgba(255,176,32,.35) calc(var(--mx,30%) + 9%),rgba(106,90,205,.35) calc(var(--mx,30%) + 16%),transparent calc(var(--mx,30%) + 26%));transition:opacity 300ms}
+.badge .scan{position:absolute;left:0;right:0;top:-20%;height:20%;pointer-events:none;background:linear-gradient(transparent,rgba(126,224,230,.55),transparent);opacity:0}
+.badge.read .scan{opacity:1;animation:scan 700ms linear 2}
+@keyframes scan{to{top:100%}}
+.lan{position:absolute;left:50%;top:0;width:18px;height:calc(56% - 168px);margin-left:-9px;background:linear-gradient(90deg,#1f6f78,#2aa1ad,#1f6f78);pointer-events:none;transition:opacity 300ms}
+.lan.off{opacity:0}
 .ask{position:absolute;left:0;right:0;bottom:clamp(30px,6vh,60px);text-align:center;color:#fff;font-size:15px;text-shadow:0 1px 8px rgba(0,0,0,.4);transition:opacity 300ms}
 .ask button{pointer-events:auto;border:0;background:none;color:#fff;text-decoration:underline;text-underline-offset:.2em;font-size:14px;opacity:.85;margin-top:6px}
 .cue{pointer-events:none;position:absolute;left:0;right:0;bottom:clamp(26px,5vh,48px);z-index:4;text-align:center;color:#fff;font-size:15px;text-shadow:0 1px 8px rgba(0,0,0,.5);opacity:0;transition:opacity 400ms}
@@ -106,7 +130,7 @@ code,.mono{font-family:var(--mono);font-size:.88em}
 body.desked .task{transform:none}
 .notifs{transition:bottom 300ms}
 body:not(.desked) .notifs{bottom:16px}
-@media (max-width:640px){.door{padding-top:10vh}.reader{top:auto;bottom:110px;transform:none;right:50%;margin-right:-60px}.badge{margin-top:-230px}.door b{writing-mode:vertical-rl;letter-spacing:.2em}}
+@media (max-width:640px){.door{padding-top:10vh}.reader{top:auto;bottom:128px;transform:none;right:50%;margin-right:-69px;width:138px}.reader .pad{height:80px}.badge{top:40%;--bs:.78}.lan{height:calc(40% - 168px)}.door b{writing-mode:vertical-rl;letter-spacing:.2em}}
 @media (prefers-reduced-motion:reduce){.intro{height:100svh}.doors,.cue{display:none}.lock{opacity:1;visibility:visible}.task{transform:none}}
 
 /* ===== bureau et fenêtres ===== */
@@ -137,6 +161,8 @@ body:not(.desked) .notifs{bottom:16px}
 .w7{grid-column:span 7}.w5{grid-column:span 5}.w6{grid-column:span 6}
 .win h2{font-size:clamp(24px,2.4vw,32px);font-weight:700;letter-spacing:-.02em;line-height:1.15}
 .win h2 em{font-style:normal;color:var(--teal-d)}
+.facts{list-style:none;margin:26px 0 0;padding:18px 0 0;border-top:1px solid var(--rule);display:grid;grid-template-columns:1fr 1fr;gap:14px 20px;color:var(--muted);font-size:15px}
+.facts b{display:block;font-size:30px;font-weight:700;letter-spacing:-.02em;color:var(--text);line-height:1.1}
 .lead{color:var(--muted);font-size:16.5px;margin-top:10px;max-width:60ch}
 
 /* lecteur */
@@ -205,22 +231,33 @@ td.n{font-family:var(--mono);font-size:13px;color:var(--muted)}
 .pipe span{color:var(--muted)}
 
 /* explorateur */
-.path{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--rule);font-size:13.5px;color:var(--muted);background:#fbfcfd}
-.path b{color:var(--text);font-weight:600}
-.files{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px;padding:clamp(12px,1.6vw,20px)}
-.file{border:0;background:none;padding:8px;border-radius:8px;text-align:left;transition:background-color 120ms}
-@media (hover:hover){.file:hover{background:#e2f2f4}}
-.file img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:6px;background:var(--paper2);box-shadow:0 1px 3px rgba(14,20,27,.18)}
-.file span{display:block;font-size:13px;margin-top:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.file small{display:block;font-size:12px;color:var(--muted)}
+/* galerie : le défilement vertical fait glisser les photos à l'horizontale */
+.gal{grid-column:1 / -1;width:100vw;margin-left:calc(50% - 50vw);height:calc(18 * 42svh + 100svh);position:relative}
+.gst{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:clamp(16px,3vh,30px);padding-bottom:58px;background:linear-gradient(rgba(5,12,22,.0),rgba(5,12,22,.55) 12%,rgba(5,12,22,.55) 88%,rgba(5,12,22,0))}
+.ghead{display:flex;justify-content:space-between;align-items:end;gap:20px;width:var(--gw);margin:0 auto;color:#fff}
+.ghead h2{font-size:clamp(26px,3vw,40px);font-weight:700;letter-spacing:-.02em}
+.gnav{display:flex;align-items:center;gap:8px}
+.gcount{font:500 14px var(--mono);color:rgba(255,255,255,.7);margin-right:8px}.gcount b{color:#fff;font-weight:600}
+.gnav button{width:42px;height:42px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;font-size:18px;transition:background-color 150ms}
+@media (hover:hover){.gnav button:hover{background:rgba(255,255,255,.18)}}
+.gal{--gw:min(72vw,1100px,calc((100svh - 250px) * 1.6))}
+.gtrack{display:flex;gap:clamp(20px,3vw,48px);padding:0 calc(50vw - var(--gw) / 2);will-change:transform}
+.shot{flex:none;width:var(--gw);margin:0;border:0;padding:0;background:none;text-align:left;cursor:zoom-in;transform:scale(calc(1 - var(--d,0) * .12));opacity:calc(1 - var(--d,0) * .6);transition:transform 200ms linear,opacity 200ms linear}
+.shot img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);background:#0e141b}
+.shot span{display:block;color:#fff;font-size:15px;margin-top:14px;opacity:calc(1 - var(--d,0) * 1.5)}
+.shot span b{font:500 13px var(--mono);color:#7ee0e6;margin-right:10px}
+.gbar{width:var(--gw);height:3px;margin:0 auto;border-radius:2px;background:rgba(255,255,255,.15);overflow:hidden}
+.gbar i{display:block;height:100%;width:0;background:var(--teal)}
+@media (max-width:640px){.gal{--gw:84vw;height:calc(18 * 36svh + 100svh)}}
+@media (prefers-reduced-motion:reduce){.gal{height:auto}.gst{position:static;height:auto;padding:40px 0}.gtrack{overflow-x:auto;scroll-snap-type:x mandatory;transform:none!important}.shot{scroll-snap-align:center}}
 
 /* base de connaissances */
 .kb{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,40px);margin-top:24px}
 .kb h3{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600;padding-bottom:10px;border-bottom:2px solid var(--teal)}
-.art{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;padding:14px 0;border-bottom:1px solid var(--rule)}
+.art{display:grid;grid-template-columns:minmax(0,1fr);gap:4px 12px;padding:14px 0;border-bottom:1px solid var(--rule)}
 .art .k{font:500 12px var(--mono);color:var(--teal-d);background:#e2f2f4;border-radius:5px;padding:2px 7px;align-self:start;margin-top:3px}
 .art b{font-weight:600}
-.art p{grid-column:2;color:var(--muted);font-size:15px}
+.art p{color:var(--muted);font-size:15px}
 
 /* notification finale */
 .toast{grid-column:4 / span 6;background:rgba(240,244,249,.94);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-radius:12px;padding:22px 24px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;box-shadow:0 30px 60px -20px rgba(4,14,34,.6);margin-top:clamp(20px,4vw,50px)}
@@ -307,7 +344,6 @@ dialog img{max-height:78vh;width:auto;margin:auto;background:#000}
   .tile strong{font-size:24px}
   .pbar{flex-wrap:wrap;gap:8px}.pbar button{white-space:nowrap}#seek{order:-1;flex-basis:100%}.pbar .time{margin-left:auto}
   .term{font-size:12.5px;min-height:300px}
-  .files{grid-template-columns:1fr 1fr}
   .tb .ctl button:not(:last-child){display:none}
   td:nth-child(n+5),th:nth-child(n+5){display:none}
 }
@@ -337,8 +373,8 @@ dialog img{max-height:78vh;width:auto;margin:auto;background:#000}
 </header>
   <div class="doors" id="doors">
     <div class="door l"><b>ORB<span>I</span>S</b></div><div class="door r"><b>CONSEIL</b></div>
-    <div class="reader" id="reader"><div class="led"></div><div class="pad">⌁</div><span id="rtxt">Présentez votre badge</span></div>
-    <button class="badge" id="badge" type="button" aria-label="Badger pour entrer"><span class="hd"><span class="start"><i></i><i></i><i></i><i></i></span>ORBIS CONSEIL</span><span class="bd"><span class="avatar">N1</span><strong>Technicien support</strong><small>Service IT · niveau 1</small><small>Premier jour</small></span><span class="bar" style="display:block"></span></button>
+    <div class="reader" id="reader"><div class="led"></div><div class="pad"><span class="ring"></span><svg class="nfc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8.5 8.5a5 5 0 0 1 0 7"/><path d="M12 5.5a9 9 0 0 1 0 13"/><path d="M15.5 2.8a13 13 0 0 1 0 18.4"/></svg></div><span id="rtxt">Présentez votre badge</span><small>ACCÈS · PORTE 2</small></div>
+    <span class="lan" id="lan" aria-hidden="true"></span><button class="badge" id="badge" type="button" aria-label="Badger pour entrer"><span class="hd"><span class="start"><i></i><i></i><i></i><i></i></span>ORBIS CONSEIL</span><span class="slot"></span><span class="bd"><span class="avatar">N1</span><strong>Technicien<br>support</strong><small>Service IT · niveau 1</small><small>Premier jour</small></span><span class="row2"><span class="chip"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8.5 8.5a5 5 0 0 1 0 7"/><path d="M12 5.5a9 9 0 0 1 0 13"/><path d="M15.5 2.8a13 13 0 0 1 0 18.4"/></svg></span><span class="id"><span>ID 0417-IT</span><span>PC-IT-01</span></span><span class="bar"></span><span class="holo"></span><span class="scan"></span></button>
     <p class="ask" id="ask">Glissez votre badge sur le lecteur<br><button type="button" id="skip">ou entrez directement</button></p>
   </div>
 </div>
@@ -355,12 +391,7 @@ dialog img{max-height:78vh;width:auto;margin:auto;background:#000}
     <div class="body">
       <h2>Pas un quiz. <em>Un vrai poste de travail.</em></h2>
       <p class="lead">On ne coche pas la bonne réponse : on agit sur un système d'information simulé, et le jeu vérifie son état réel, jamais le bouton cliqué.</p>
-      <div class="tiles">
-        <div class="tile"><strong>19</strong><span>tickets sur deux journées</span></div>
-        <div class="tile"><strong>20</strong><span>collègues dans six services</span></div>
-        <div class="tile"><strong>7</strong><span>outils d'admin sur OrbisOS</span></div>
-        <div class="tile"><strong>15</strong><span>succès à débloquer</span></div>
-      </div>
+      <ul class="facts"><li><b>19</b> tickets</li><li><b>20</b> collègues</li><li><b>7</b> outils d'admin</li><li><b>2</b> journées</li></ul>
     </div>
   </section>
 
@@ -400,10 +431,12 @@ dialog img{max-height:78vh;width:auto;margin:auto;background:#000}
     </div>
   </section>
 
-  <section class="win hidden" id="captures" aria-label="Captures">
-    <div class="tb"><span class="ico" style="background:var(--amber)"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M1.5 3.5h5l1.5 1.5h6.5v8h-13z"/></svg></span><b>Explorateur</b><span class="sub">Captures</span><span class="ctl"><button type="button" data-a="min" aria-label="Réduire">–</button><button type="button" data-a="max" aria-label="Agrandir">▢</button><button type="button" data-a="close" aria-label="Fermer">✕</button></span></div>
-    <div class="path">Ce PC › Images › <b>HelpDesk Simulator</b><span style="margin-left:auto">18 éléments</span></div>
-    <div class="files" id="files"></div>
+  <section class="gal" id="captures" aria-label="Captures du jeu">
+    <div class="gst">
+      <div class="ghead"><h2>Dans le jeu</h2><div class="gnav"><span class="gcount"><b id="gi">01</b> / 18</span><button type="button" id="gprev" aria-label="Photo précédente">←</button><button type="button" id="gnext" aria-label="Photo suivante">→</button></div></div>
+      <div class="gtrack" id="gtrack"></div>
+      <div class="gbar"><i id="gprog"></i></div>
+    </div>
   </section>
 
   <section class="win hidden" id="competences" aria-label="Compétences">
@@ -413,19 +446,19 @@ dialog img{max-height:78vh;width:auto;margin:auto;background:#000}
       <div class="kb">
         <div>
           <h3>Support et systèmes</h3>
-          <div class="art"><span class="k">KB-01</span><b>ITIL</b><p>Impact × urgence, priorités, SLA, escalade, journal</p></div>
-          <div class="art"><span class="k">KB-02</span><b>Active Directory</b><p>Déverrouillage, réinitialisation, groupes, arrivée et départ d'un salarié</p></div>
-          <div class="art"><span class="k">KB-03</span><b>PowerShell</b><p><code>Get-ADUser</code>, <code>Unlock-ADAccount</code>, <code>Enter-PSSession</code>, <code>Remove-PrintJob</code></p></div>
-          <div class="art"><span class="k">KB-04</span><b>Réseau</b><p>CLI Cisco IOS, ports err-disabled, DHCP, DNS, VPN</p></div>
-          <div class="art"><span class="k">KB-05</span><b>Sécurité</b><p>Phishing, révocation des sessions M365, fraude au président, moindre privilège</p></div>
+          <div class="art"><b>ITIL</b><p>Impact × urgence, priorités, SLA, escalade, journal</p></div>
+          <div class="art"><b>Active Directory</b><p>Déverrouillage, réinitialisation, groupes, arrivée et départ d'un salarié</p></div>
+          <div class="art"><b>PowerShell</b><p><code>Get-ADUser</code>, <code>Unlock-ADAccount</code>, <code>Enter-PSSession</code>, <code>Remove-PrintJob</code></p></div>
+          <div class="art"><b>Réseau</b><p>CLI Cisco IOS, ports err-disabled, DHCP, DNS, VPN</p></div>
+          <div class="art"><b>Sécurité</b><p>Phishing, révocation des sessions M365, fraude au président, moindre privilège</p></div>
         </div>
         <div>
           <h3>Création et développement</h3>
-          <div class="art"><span class="k">DEV-01</span><b>Blender Python</b><p>Niveau entièrement généré par script, exporté en glTF</p></div>
-          <div class="art"><span class="k">DEV-02</span><b>Three.js</b><p>Rendu temps réel, contrôleur FPS, collisions, raycast, mini-carte</p></div>
-          <div class="art"><span class="k">DEV-03</span><b>JavaScript</b><p>Moteur de simulation pur, testable sous Node, interface en DOM, Vite</p></div>
-          <div class="art"><span class="k">DEV-04</span><b>Figma</b><p>Maquettes de toutes les interfaces et guide de style</p></div>
-          <div class="art"><span class="k">DEV-05</span><b>Game design</b><p>Notation pédagogique, incidents imprévus, succès, son spatialisé</p></div>
+          <div class="art"><b>Blender Python</b><p>Niveau entièrement généré par script, exporté en glTF</p></div>
+          <div class="art"><b>Three.js</b><p>Rendu temps réel, contrôleur FPS, collisions, raycast, mini-carte</p></div>
+          <div class="art"><b>JavaScript</b><p>Moteur de simulation pur, testable sous Node, interface en DOM, Vite</p></div>
+          <div class="art"><b>Figma</b><p>Maquettes de toutes les interfaces et guide de style</p></div>
+          <div class="art"><b>Game design</b><p>Notation pédagogique, incidents imprévus, succès, son spatialisé</p></div>
         </div>
       </div>
     </div>
@@ -473,29 +506,41 @@ dialog img{max-height:78vh;width:auto;margin:auto;background:#000}
   // ---------- entrée : badge, portes, puis plongée dans l'écran du poste ----------
   const doors = $('#doors'), badge = $('#badge'), reader = $('#reader'), intro = $('#top');
   let entered = false;
+  const lan = $('#lan');
   const enter = () => {
-    if (entered) return; entered = true;
-    doors.classList.add('ok'); $('#rtxt').textContent = 'Accès autorisé. Bonjour !';
+    if (entered) return; entered = true; lan.classList.add('off');
+    doors.classList.add('ok'); reader.classList.remove('read', 'hot'); badge.classList.remove('read'); $('#rtxt').textContent = 'Accès autorisé. Bonjour !';
     setTimeout(() => { doors.classList.add('open'); setTimeout(() => $('#cue').classList.add('on'), 900); }, motion ? 650 : 0);
   };
   $('#skip').addEventListener('click', enter);
+  // petit bip de lecteur (deux notes), seulement après un geste de l'utilisateur
+  const beep = (ok) => { try { const A = beep.a ||= new AudioContext(), t = A.currentTime; [[ok ? 1320 : 880, 0], [ok ? 1760 : 880, .12]].forEach(([f, d]) => { const o = A.createOscillator(), g = A.createGain(); o.type = 'sine'; o.frequency.value = f; g.gain.setValueAtTime(.0001, t + d); g.gain.exponentialRampToValueAtTime(.08, t + d + .01); g.gain.exponentialRampToValueAtTime(.0001, t + d + .1); o.connect(g).connect(A.destination); o.start(t + d); o.stop(t + d + .12); }); } catch {} };
+  let scanning = false;
+  const scan = () => {
+    if (scanning || entered) return; scanning = true; lan.classList.add('off'); toReader(); badge.classList.add('free');
+    setTimeout(() => { reader.classList.add('read'); badge.classList.add('read'); $('#rtxt').textContent = 'Lecture du badge…'; beep(false); }, motion ? 420 : 0);
+    setTimeout(() => { beep(true); navigator.vibrate?.(60); enter(); }, motion ? 1500 : 0);
+  };
   // le badge se glisse jusqu'au lecteur (souris ou doigt) ; un simple clic l'y envoie aussi
   let bs = null;
   const toReader = () => { const b = badge.getBoundingClientRect(), r = reader.querySelector('.pad').getBoundingClientRect(); const bx = parseFloat(badge.style.getPropertyValue('--bx')) || 0, by = parseFloat(badge.style.getPropertyValue('--by')) || 0;
-    badge.style.setProperty('--bx', bx + r.left + r.width / 2 - (b.left + b.width / 2) + 'px'); badge.style.setProperty('--by', by + r.top + r.height / 2 - (b.top + b.height / 2) + 'px'); badge.style.setProperty('--br', '0deg'); };
-  badge.addEventListener('pointerdown', (e) => { if (entered) return; bs = { x: e.clientX, y: e.clientY, moved: false }; badge.setPointerCapture(e.pointerId); badge.classList.add('drag'); });
+    const sc = .5, bw = badge.offsetWidth; badge.style.setProperty('--bs', sc); badge.style.setProperty('--bx', bx + r.left - bw * sc * .35 - (b.left + b.width / 2) + 'px'); badge.style.setProperty('--by', by + r.top + r.height / 2 - (b.top + b.height / 2) + 'px'); badge.style.setProperty('--br', '0deg'); badge.style.setProperty('--rx', '0deg'); badge.style.setProperty('--ry', '0deg'); };
+  badge.addEventListener('pointerdown', (e) => { if (entered || scanning) return; bs = { x: e.clientX, y: e.clientY, lx: e.clientX, moved: false }; badge.setPointerCapture(e.pointerId); badge.classList.add('drag', 'free'); lan.classList.add('off'); });
   badge.addEventListener('pointermove', (e) => {
-    if (!bs) return; const dx = e.clientX - bs.x, dy = e.clientY - bs.y; if (Math.hypot(dx, dy) > 6) bs.moved = true;
+    const r0 = badge.getBoundingClientRect(); badge.style.setProperty('--mx', ((e.clientX - r0.left) / r0.width * 100).toFixed(0) + '%');
+    if (!bs) return; const dx = e.clientX - bs.x, dy = e.clientY - bs.y, vx = e.clientX - bs.lx; bs.lx = e.clientX; if (Math.hypot(dx, dy) > 6) bs.moved = true;
     badge.style.setProperty('--bx', dx + 'px'); badge.style.setProperty('--by', dy + 'px'); badge.style.setProperty('--br', '0deg');
-    const r = reader.getBoundingClientRect(); reader.classList.toggle('hot', e.clientX > r.left - 60 && e.clientX < r.right + 60 && e.clientY > r.top - 80 && e.clientY < r.bottom + 80);
+    badge.style.setProperty('--ry', Math.max(-25, Math.min(25, vx * 1.4)) + 'deg'); badge.style.setProperty('--rx', '8deg');
+    const r = reader.getBoundingClientRect(), hot = e.clientX > r.left - 70 && e.clientX < r.right + 70 && e.clientY > r.top - 90 && e.clientY < r.bottom + 90;
+    reader.classList.toggle('hot', hot); $('#rtxt').textContent = hot ? 'Relâchez pour badger' : 'Présentez votre badge';
   });
   badge.addEventListener('pointerup', () => {
     if (!bs) return; badge.classList.remove('drag');
-    if (!bs.moved || reader.classList.contains('hot')) { toReader(); setTimeout(enter, 450); }
-    else { badge.style.setProperty('--bx', '0px'); badge.style.setProperty('--by', '0px'); badge.style.removeProperty('--br'); }
+    if (!bs.moved || reader.classList.contains('hot')) scan();
+    else { ['--bx', '--by', '--br', '--rx', '--ry'].forEach((k) => badge.style.removeProperty(k)); badge.classList.remove('free'); lan.classList.remove('off'); $('#rtxt').textContent = 'Présentez votre badge'; }
     reader.classList.remove('hot'); bs = null;
   });
-  badge.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toReader(); setTimeout(enter, 450); } });
+  badge.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); scan(); } });
 
   // la scène suit l'écran du poste : coordonnées de la dalle dans l'image 2560 × 1440
   const IMG = [2560, 1440], MON = [1287.5, 691.7, 1541.2, 834.3];
@@ -583,9 +628,6 @@ dialog img{max-height:78vh;width:auto;margin:auto;background:#000}
     notifs.prepend(n); while (notifs.children.length > 2) notifs.lastChild.remove();
     setTimeout(bye, 7000);
   }
-  const pings = { 'bande-annonce': ['JM', 'Julie Martin', 'Comptabilité', 'Encore verrouillée… Tu peux passer me voir ?', 0], 'fabrication': ['SB', 'Sophie Bernard', 'Commercial', "L'imprimante de l'étage refait des siennes !", 1], 'captures': ['CL', 'Claire Lefèvre', 'Direction', 'Question urgente sur un virement, tu as deux minutes ?', 2] };
-  const pio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { note(pings[e.target.id]); pio.unobserve(e.target); } }), { rootMargin: '0px 0px -40% 0px' });
-  Object.keys(pings).forEach((id) => pio.observe(document.getElementById(id)));
 
   // ---------- lecteur ----------
   const v = $('#trailer'), pause = $('#pause'), snd = $('#sound');
@@ -712,9 +754,23 @@ dialog img{max-height:78vh;width:auto;margin:auto;background:#000}
     ['salle-reunion', 'La salle de réunion Atlas'], ['console-ad', 'La console Active Directory'], ['cafeteria', 'La pause café'], ['score-ticket', 'Ticket clos, score détaillé'],
     ['ecran-titre', "L'écran titre"], ['orbis-chat', 'Orbis Chat'], ['jour-2', 'Journée 2'], ['tactile', 'Jouer au doigt'], ['intro', "L'arrivée"], ['deroule-journee', 'Le déroulé de la journée'],
   ];
-  $('#files').innerHTML = shots.map(([f, c], i) => `<button class="file" type="button" data-i="${i}"><img src="img/${f}.webp" alt="${c}" loading="lazy"><span>${f}.webp</span><small>${c}</small></button>`).join('');
+  const gal = $('#captures'), gtrack = $('#gtrack'), N = shots.length;
+  gtrack.innerHTML = shots.map(([f, c], i) => `<button class="shot" type="button" data-i="${i}"><img src="img/${f}.webp" alt="${c}" loading="${i < 3 ? 'eager' : 'lazy'}"><span><b>${String(i + 1).padStart(2, '0')}</b>${c}</span></button>`).join('');
+  const shotEls = [...gtrack.children];
+  const gstep = () => shotEls[1].offsetLeft - shotEls[0].offsetLeft;
+  let gpos = -1;
+  const gframe = () => {
+    const span = gal.offsetHeight - innerHeight, q = motion ? Math.max(0, Math.min(1, (scrollY - gal.offsetTop) / span)) : 0, f = q * (N - 1);
+    if (motion) gtrack.style.transform = `translateX(${-f * gstep()}px)`;
+    shotEls.forEach((el, i) => el.style.setProperty('--d', Math.min(1, Math.abs(i - f)).toFixed(3)));
+    const k = Math.round(f); if (k !== gpos) { gpos = k; $('#gi').textContent = String(k + 1).padStart(2, '0'); }
+    $('#gprog').style.width = (q * 100) + '%';
+  };
+  const gto = (k) => { k = Math.max(0, Math.min(N - 1, k)); if (!motion) { shotEls[k].scrollIntoView({ inline: 'center', block: 'nearest' }); return; } scrollTo({ top: gal.offsetTop + k / (N - 1) * (gal.offsetHeight - innerHeight) + 1, behavior: 'smooth' }); };
+  $('#gprev').addEventListener('click', () => gto(gpos - 1)); $('#gnext').addEventListener('click', () => gto(gpos + 1));
+  let graf = 0; addEventListener('scroll', () => { if (!graf) graf = requestAnimationFrame(() => { graf = 0; gframe(); }); }, { passive: true }); addEventListener('resize', gframe); gframe();
   const view = $('#view'), vimg = $('#vimg');
-  $('#files').addEventListener('click', (e) => { const b = e.target.closest('.file'); if (!b) return; const img = b.querySelector('img'); vimg.src = img.src; vimg.alt = img.alt; $('#vcap').textContent = `${shots[b.dataset.i][0]}.webp · ${img.alt}`; view.showModal(); });
+  gtrack.addEventListener('click', (e) => { const b = e.target.closest('.shot'); if (!b) return; const img = b.querySelector('img'); vimg.src = img.src; vimg.alt = img.alt; $('#vcap').textContent = img.alt; view.showModal(); });
   $('#close').addEventListener('click', () => view.close());
   view.addEventListener('click', (e) => { if (e.target === view) view.close(); });
 }
