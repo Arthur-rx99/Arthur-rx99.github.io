@@ -1,5 +1,5 @@
 {
-  "miseAJour": "2026-12-18T11:00:39.809Z",
+  "miseAJour": "2026-12-19T10:31:17.230Z",
   "sources": [
     "CERT-FR",
     "Cybermalveillance.gouv.fr",
@@ -44,7 +44,7 @@
       "url": "https://www.lemondeinformatique.fr/flux-rss/thematique/securite/rss.xml",
       "ok": true,
       "lus": 50,
-      "gardes": 32
+      "gardes": 31
     },
     {
       "source": "BleepingComputer",
@@ -65,7 +65,7 @@
       "url": "https://www.malwarebytes.com/blog/feed/index.xml",
       "ok": true,
       "lus": 20,
-      "gardes": 7
+      "gardes": 8
     },
     {
       "source": "KnowBe4",
@@ -77,13 +77,175 @@
   ],
   "articles": [
     {
-      "titre": "Deloitte data breach exposed info of nearly 390,000 employees",
-      "lien": "https://www.bleepingcomputer.com/news/security/deloitte-breach-exposed-payroll-data-of-nearly-390-000-employees/",
+      "titre": "Google Finds New Way to Trigger Critical Linux Kernel Flaw Without Multipath TCP",
+      "lien": "https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html",
+      "source": "The Hacker News",
+      "langue": "en",
+      "date": "2026-12-19T07:23:54.000Z",
+      "axe": "Actu cyber",
+      "extrait": "A critical flaw in the Linux kernel's TCP code has been triggered over a single ordinary TCP connection, in a lab test that Google Project Zero researcher Jann Horn published yesterday. The result shows that a server is…"
+    },
+    {
+      "titre": "Five Fake Meta Muse Apps on Apple's App Store Hijack Facebook Accounts Despite 2FA",
+      "lien": "https://thehackernews.com/2026/12/five-fake-meta-muse-apps-on-apples-app.html",
+      "source": "The Hacker News",
+      "langue": "en",
+      "date": "2026-12-19T06:57:04.000Z",
+      "axe": "Actu cyber",
+      "extrait": "Meta is introducing a new optional feature called Interests to its Muse artificial intelligence (AI) agent that lets it share users' interests and shopping preferences with Facebook and Instagram. \"This will help…"
+    },
+    {
+      "titre": "Hackers Exploit Two Acronis Backup Plugin Flaws Threatening Linux Hosting Servers",
+      "lien": "https://thehackernews.com/2026/12/hackers-exploit-two-acronis-backup.html",
+      "source": "The Hacker News",
+      "langue": "en",
+      "date": "2026-12-19T06:49:06.000Z",
+      "axe": "Actu cyber",
+      "extrait": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA), on Friday, added two high-severity security vulnerabilities impacting impacting Acronis Backup plugin for cPanel and WebHost Manager (WHM) to its Known…"
+    },
+    {
+      "titre": "Quest Diagnostics breach exposes health data of 2.45 million patients",
+      "lien": "https://www.bleepingcomputer.com/news/security/quest-diagnostics-breach-exposes-health-data-of-245-million-patients/",
       "source": "BleepingComputer",
       "langue": "en",
-      "date": "2026-12-18T10:20:40.000Z",
+      "date": "2026-12-18T22:41:27.000Z",
       "axe": "Actu cyber",
-      "extrait": "Deloitte, one of the world's largest accounting firms, revealed earlier this week that attackers stole the payroll data of nearly 390,000 employees in a September hack. [...]"
+      "extrait": "Clinical laboratory giant Quest Diagnostics has confirmed that a data breach disclosed in October has exposed the personal and medical information of approximately 2.45 million individuals. [...]"
+    },
+    {
+      "titre": "FreshBooks takes accounting platform offline after security threat",
+      "lien": "https://www.bleepingcomputer.com/news/security/freshbooks-takes-accounting-platform-offline-after-security-threat/",
+      "source": "BleepingComputer",
+      "langue": "en",
+      "date": "2026-12-18T21:11:31.000Z",
+      "axe": "Actu cyber",
+      "extrait": "Cloud-based accounting and invoicing platform FreshBooks took its systems offline on Thursday after detecting a security threat, leaving customers unable to access their accounts for more than 24 hours. [...]"
+    },
+    {
+      "titre": "Polish energy giants hit by cyberattacks disrupting gas station sales",
+      "lien": "https://www.bleepingcomputer.com/news/security/polish-energy-giants-hit-by-cyberattacks-disrupting-gas-station-sales/",
+      "source": "BleepingComputer",
+      "langue": "en",
+      "date": "2026-12-18T20:12:09.000Z",
+      "axe": "Actu cyber",
+      "extrait": "Two major Polish energy firms, Orlen and Tauron, have been hit by cyberattacks that disrupted operations and may have compromised data. [...]"
+    },
+    {
+      "titre": "Side-channel attack could leak 1Password vault data to any site",
+      "lien": "https://www.bleepingcomputer.com/news/security/side-channel-attack-could-leak-1password-vault-data-to-any-site/",
+      "source": "BleepingComputer",
+      "langue": "en",
+      "date": "2026-12-18T19:54:51.000Z",
+      "axe": "Actu cyber",
+      "extrait": "A vulnerability in the 1Password browser extension, in its default configuration, could leak email addresses, users' names, and credit card data to any website users visit with their password vault is unlocked. [...]"
+    },
+    {
+      "titre": "New Rust-Based SUOMIRAT Backdoor With Worming Capabilities Deployed via ClickFix Attacks",
+      "lien": "https://thehackernews.com/2026/12/new-rust-based-suomirat-backdoor-with.html",
+      "source": "The Hacker News",
+      "langue": "en",
+      "date": "2026-12-18T17:45:31.000Z",
+      "axe": "Actu cyber",
+      "extrait": "ClickFix social engineering lures served on compromised WordPress sites and delivered via the KongTuke traffic distribution system (TDS) are being used to deploy a new Rust-based backdoor called SUOMIRAT. \"SUOMIRAT is…"
+    },
+    {
+      "titre": "Hackers Exploit Eight Mitel MiCollab and MiVoice Flaws, Including Critical RCE Bugs",
+      "lien": "https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html",
+      "source": "The Hacker News",
+      "langue": "en",
+      "date": "2026-12-18T17:44:35.000Z",
+      "axe": "Actu cyber",
+      "extrait": "Mitel on Thursday confirmed that threat actors are exploiting eight vulnerabilities in MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI), days after it released an updated hardening script to help…"
+    },
+    {
+      "titre": "Booking.com : alerte sur les données d’identité",
+      "lien": "https://www.zataz.com/booking-com-alerte-sur-les-donnees-didentite/",
+      "source": "ZATAZ",
+      "langue": "fr",
+      "date": "2026-12-18T15:25:28.000Z",
+      "axe": "Actu cyber",
+      "extrait": "Booking.com alerte sur une fuite d’identités. Quels risques pour les voyageurs et comment se protéger ? Cet article Booking.com : alerte sur les données d’identité est apparu en premier sur ZATAZ.COM ."
+    },
+    {
+      "titre": "Alerte ZATAZ : attention à la fausse mise à jour Ledger",
+      "lien": "https://www.zataz.com/alerte-zataz-attention-a-la-fausse-mise-a-jour-ledger/",
+      "source": "ZATAZ",
+      "langue": "fr",
+      "date": "2026-12-18T15:10:38.000Z",
+      "axe": "Actu cyber",
+      "extrait": "ZATAZ alerte sur une fausse mise à jour Ledger destinée à piéger les détenteurs de cryptomonnaies. Cet article Alerte ZATAZ : attention à la fausse mise à jour Ledger est apparu en premier sur ZATAZ.COM ."
+    },
+    {
+      "titre": "Booking.com data breach puts customers’ passports and IDs at risk",
+      "lien": "https://www.malwarebytes.com/blog/data-breaches/2026/12/booking-com-data-breach-puts-customers-passports-and-ids-at-risk",
+      "source": "Malwarebytes",
+      "langue": "en",
+      "date": "2026-12-18T15:02:26.000Z",
+      "axe": "Actu cyber",
+      "extrait": "A breach at an identity verification provider used by Booking.com may have exposed customers’ identity documents and photos."
+    },
+    {
+      "titre": "Chatbots Are Your Frontline and Your Biggest Risk",
+      "lien": "https://www.bleepingcomputer.com/news/security/chatbots-are-your-frontline-and-your-biggest-risk/",
+      "source": "BleepingComputer",
+      "langue": "en",
+      "date": "2026-12-18T15:00:10.000Z",
+      "axe": "Actu cyber",
+      "extrait": "AI chatbots can violate company policies, disclose sensitive information, and create regulatory risks even when interacting with well-intentioned users. Anaconda explains why organizations need automated security testing…"
+    },
+    {
+      "titre": "Paiement en ligne : cloisonner pour mieux se protéger",
+      "lien": "https://www.zataz.com/paiement-en-ligne-cloisonner-pour-mieux-se-proteger/",
+      "source": "ZATAZ",
+      "langue": "fr",
+      "date": "2026-12-18T13:31:00.000Z",
+      "axe": "Actu cyber",
+      "extrait": "Carte prépayée : cloisonnez vos paiements en ligne pour limiter votre exposition aux risques de fraude. Cet article Paiement en ligne : cloisonner pour mieux se protéger est apparu en premier sur ZATAZ.COM ."
+    },
+    {
+      "titre": "TOAD Attacks: How Callback Phishing Weaponizes The Phone Number",
+      "lien": "https://blog.knowbe4.com/toad-attacks-callback-phishing-phone-number",
+      "source": "KnowBe4",
+      "langue": "en",
+      "date": "2026-12-18T13:00:02.000Z",
+      "axe": "Phishing",
+      "extrait": ""
+    },
+    {
+      "titre": "Critical LiteLLM Proxy Flaws Enable Admin Takeover and AI Provider API Key Theft",
+      "lien": "https://thehackernews.com/2026/12/critical-litellm-proxy-flaws-enable.html",
+      "source": "The Hacker News",
+      "langue": "en",
+      "date": "2026-12-18T12:02:23.000Z",
+      "axe": "Actu cyber",
+      "extrait": "Flaws in the LiteLLM proxy could let a caller with any valid key take full administrative control of the gateway and read the secrets it holds, including AI provider keys and its master key, the project's maintainers…"
+    },
+    {
+      "titre": "Suspected Iranian Hackers Use Fake Atlantic Council and CBS News Sites to Deliver Backdoors",
+      "lien": "https://thehackernews.com/2026/12/suspected-iranian-hackers-use-fake.html",
+      "source": "The Hacker News",
+      "langue": "en",
+      "date": "2026-12-18T11:37:38.000Z",
+      "axe": "Actu cyber",
+      "extrait": "A suspected Iranian cyber espionage campaign has leveraged fake Atlantic Council and CBS News pages to host macOS and Windows backdoors, according to new findings from Iru. It's assessed that the goal of the campaign is…"
+    },
+    {
+      "titre": "How to Prove Your AI Guardrails Stop Real Attacks",
+      "lien": "https://thehackernews.com/2026/12/how-to-prove-your-ai-guardrails-stop.html",
+      "source": "The Hacker News",
+      "langue": "en",
+      "date": "2026-12-18T11:25:19.000Z",
+      "axe": "Actu cyber",
+      "extrait": "Security teams test their firewalls, EDR systems, and email gateways on a schedule, because experience has taught them that a configured control is not necessarily an effective one. The controls around AI applications…"
+    },
+    {
+      "titre": "New Barracuda ESG vulnerability exploited in zero-day attacks",
+      "lien": "https://www.bleepingcomputer.com/news/security/barracuda-patches-security-gateway-zero-day-exploited-in-attacks/",
+      "source": "BleepingComputer",
+      "langue": "en",
+      "date": "2026-12-18T11:24:48.000Z",
+      "axe": "Actu cyber",
+      "extrait": "Barracuda Networks has released security patches to fix an Email Security Gateway (ESG) vulnerability exploited in command injection attacks. [...]"
     },
     {
       "titre": "Cormeilles-en-Parisis : Majin diffuse 225 979 documents",
@@ -93,123 +255,6 @@
       "date": "2026-12-18T10:06:09.000Z",
       "axe": "Actu cyber",
       "extrait": "Cyberattaque à Cormeilles-en-Parisis : Majin revendique la diffusion de 225 979 documents dérobés à la mairie. Cet article Cormeilles-en-Parisis : Majin diffuse 225 979 documents est apparu en premier sur ZATAZ.COM ."
-    },
-    {
-      "titre": "SonicWall warns of critical SMA1000 flaw targeted in attacks",
-      "lien": "https://www.bleepingcomputer.com/news/security/sonicwall-warns-of-critical-sma1000-flaw-targeted-in-attacks/",
-      "source": "BleepingComputer",
-      "langue": "en",
-      "date": "2026-12-18T09:16:32.000Z",
-      "axe": "Actu cyber",
-      "extrait": "SonicWall warned customers that attackers are targeting a critical SMA1000 authentication bypass vulnerability patched on Thursday. [...]"
-    },
-    {
-      "titre": "CISA Flags 21 Flaws Under Active Attack, Including PingAM, Barracuda ESG, and Drupal",
-      "lien": "https://thehackernews.com/2026/12/cisa-flags-21-flaws-under-active-attack.html",
-      "source": "The Hacker News",
-      "langue": "en",
-      "date": "2026-12-18T08:56:08.000Z",
-      "axe": "Actu cyber",
-      "extrait": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) has added three security flaws impacting Ping Identity PingAM, Barracuda Email Security Gateway (ESG), and Drupal Core to its Known Exploited…"
-    },
-    {
-      "titre": "1Password links November security breach to fake job interview",
-      "lien": "https://www.bleepingcomputer.com/news/security/1password-links-november-security-breach-to-fake-job-interview/",
-      "source": "BleepingComputer",
-      "langue": "en",
-      "date": "2026-12-18T08:13:51.000Z",
-      "axe": "Actu cyber",
-      "extrait": "1Password says that attackers who stole customer data in a November breach first infected a 1Password developer's personal computer with malware in a fake job interview. [...]"
-    },
-    {
-      "titre": "1Password Hack Began With a Fake Job Interview and Led to Customer Account Data Theft",
-      "lien": "https://thehackernews.com/2026/12/1password-hack-began-with-fake-job.html",
-      "source": "The Hacker News",
-      "langue": "en",
-      "date": "2026-12-18T06:04:58.000Z",
-      "axe": "Actu cyber",
-      "extrait": "An attacker used a stolen developer token to push unreviewed code to one of 1Password's production services and download customer account records before responders rolled the service back, the password manager said in…"
-    },
-    {
-      "titre": "Hackers Exploit Two More Acronis Backup Flaws in cPanel Privilege Escalation Attacks",
-      "lien": "https://thehackernews.com/2026/12/hackers-exploit-two-more-acronis-backup.html",
-      "source": "The Hacker News",
-      "langue": "en",
-      "date": "2026-12-18T06:00:54.000Z",
-      "axe": "Actu cyber",
-      "extrait": "Attackers have used two more flaws in the Acronis Backup plugin for cPanel & WHM in \"limited, targeted attacks,\" Acronis, the backup and data protection company, said this week. Both are high-severity privilege…"
-    },
-    {
-      "titre": "Critical ServiceNow AI Platform Bug Exploited in Attacks Allows Unauthenticated Code Execution",
-      "lien": "https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html",
-      "source": "The Hacker News",
-      "langue": "en",
-      "date": "2026-12-18T05:21:43.000Z",
-      "axe": "Actu cyber",
-      "extrait": "ServiceNow has shipped updates to fix three security flaws in the ServiceNow AI Platform, including one critical-rated flaw that could allow arbitrary code execution on an affected instance. Tracked as CVE-2026-138442…"
-    },
-    {
-      "titre": "SonicWall Warns of Suspected Exploitation Attempts Targeting Critical SMA 1000 Vulnerability",
-      "lien": "https://thehackernews.com/2026/12/sonicwall-warns-of-suspected.html",
-      "source": "The Hacker News",
-      "langue": "en",
-      "date": "2026-12-18T05:21:26.000Z",
-      "axe": "Actu cyber",
-      "extrait": "SonicWall has released security fixes to address a critical vulnerability impacting SMA 1000 Series appliances that's believed to have witnessed exploitation attempts in the wild. The vulnerability, tracked as…"
-    },
-    {
-      "titre": "Four Critical VMware Flaws Could Enable VM Escape and Arbitrary Code Execution on Hosts",
-      "lien": "https://thehackernews.com/2026/12/four-critical-vmware-flaws-could-enable.html",
-      "source": "The Hacker News",
-      "langue": "en",
-      "date": "2026-12-18T05:18:19.000Z",
-      "axe": "Actu cyber",
-      "extrait": "Broadcom on Thursday released updates to address 13 security vulnerabilities impacting VMware ESX, vCenter, Workstation, Fusion, and Remote Console, including four critical issues that could be exploited to execute…"
-    },
-    {
-      "titre": "Booking.com warns of third-party breach exposing ID verification data",
-      "lien": "https://www.bleepingcomputer.com/news/security/bookingcom-warns-of-third-party-breach-exposing-id-verification-data/",
-      "source": "BleepingComputer",
-      "langue": "en",
-      "date": "2026-12-17T20:19:23.000Z",
-      "axe": "Actu cyber",
-      "extrait": "Booking.com is warning about a data breach at a third-party identity verification service provider that exposed potentially sensitive personal information, including identification document data. [...]"
-    },
-    {
-      "titre": "Critical Node.js 26 JSON.parse Flaw Could Allow Unauthenticated Remote Code Execution",
-      "lien": "https://thehackernews.com/2026/12/critical-nodejs-26-jsonparse-flaw-could.html",
-      "source": "The Hacker News",
-      "langue": "en",
-      "date": "2026-12-17T19:48:21.000Z",
-      "axe": "Actu cyber",
-      "extrait": "A critical flaw in the JSON.parse() function built into Node.js 26 lets a remote attacker who can send JSON to an application crash it, no login needed. One privately reported exploit, reproduced by the Node.js project's…"
-    },
-    {
-      "titre": "Redis suffers security breach exposing customer database backups",
-      "lien": "https://www.bleepingcomputer.com/news/security/redis-suffers-security-breach-exposing-customer-database-backups/",
-      "source": "BleepingComputer",
-      "langue": "en",
-      "date": "2026-12-17T19:24:00.000Z",
-      "axe": "Actu cyber",
-      "extrait": "Redis has disclosed a security incident in which attackers gained unauthorized access to its development and software release infrastructure. [...]"
-    },
-    {
-      "titre": "ThreatsDay: 18-Second Account Hijack, AI-Powered Bank Hacks, 100+ Critical Flaws and 17 More Stories",
-      "lien": "https://thehackernews.com/2026/12/threatsday-18-second-account-hijack-ai.html",
-      "source": "The Hacker News",
-      "langue": "en",
-      "date": "2026-12-17T18:55:47.000Z",
-      "axe": "Actu cyber",
-      "extrait": "How much work does a hacker actually have to do these days? Less than you might think. Taking over an account can be a matter of seconds. Finding vulnerable servers has become a numbers game. And AI is getting rather…"
-    },
-    {
-      "titre": "Germany sends Android device alerts to Keenadu malware victims",
-      "lien": "https://www.bleepingcomputer.com/news/security/germany-sends-android-device-alerts-to-keenadu-malware-victims/",
-      "source": "BleepingComputer",
-      "langue": "en",
-      "date": "2026-12-17T17:32:37.000Z",
-      "axe": "Actu cyber",
-      "extrait": "Germany's Federal Office for Information Security (BSI) has sinkholed the Keenadu Android backdoor communications and is using the malware itself to display pop-up warnings to users with infected devices. [...]"
     },
     {
       "titre": "Belgique : Cloudflare et OpenDNS arrêtent leurs DNS publics",
@@ -228,15 +273,6 @@
       "date": "2026-12-17T16:53:48.000Z",
       "axe": "Actu cyber",
       "extrait": "L'équipe de développement de PHP a publié ce 17 décembre les correctifs de sécurité annoncés la veille. Parmi les vulnérabilités corrigées, plusieurs peuvent conduire à l'exécution de code à distance ou à des injections…"
-    },
-    {
-      "titre": "PHP fixes two critical RCE flaws in Apache mod_php",
-      "lien": "https://www.bleepingcomputer.com/news/security/php-fixes-two-critical-rce-flaws-in-apache-mod-php/",
-      "source": "BleepingComputer",
-      "langue": "en",
-      "date": "2026-12-17T16:38:25.000Z",
-      "axe": "Actu cyber",
-      "extrait": "The PHP development team has released security updates for multiple vulnerabilities, including two critical flaws that could allow unauthenticated attackers to remotely execute code on Apache web servers. [...]"
     },
     {
       "titre": "NIS 2 : ce qui va changer pour les victimes de cyberattaques. Questions à la Députée Marie-Agnès Poussier-Winsback",
@@ -518,15 +554,6 @@
       "extrait": "Main Square d’Arras, gare aux arnaques. ZATAZ vous décortique la conversation entre un escroc et une maman qui souhaite des billets. Cet article Main Square d’Arras, gare aux arnaques est apparu en premier sur ZATAZ.COM…"
     },
     {
-      "titre": "Réseaux sociaux avant 15 ans : le projet français relancé",
-      "lien": "https://www.zataz.com/reseaux-sociaux-avant-15-ans-le-projet-francais-relance/",
-      "source": "ZATAZ",
-      "langue": "fr",
-      "date": "2026-12-14T13:18:49.000Z",
-      "axe": "Actu cyber",
-      "extrait": "Bruxelles laisse la France poursuivre son projet de restriction des réseaux sociaux avant 15 ans. Cet article Réseaux sociaux avant 15 ans : le projet français relancé est apparu en premier sur ZATAZ.COM ."
-    },
-    {
       "titre": "Our First Office Day in Utrecht: Securing the Whole Workforce, Humans and AI Agents",
       "lien": "https://blog.knowbe4.com/office-day-utrecht-securing-humans-ai-agents",
       "source": "KnowBe4",
@@ -534,24 +561,6 @@
       "date": "2026-12-14T13:00:00.000Z",
       "axe": "Phishing",
       "extrait": "Phishing is on the rise, and almost half of phishing attempts avoid Secure Email Gateways (SEGs). At the same time, AI agents now send emails, access systems, and make decisions alongside employees; and attackers are…"
-    },
-    {
-      "titre": "Des jeux vidéo pour ralentir les cyberattaques par agent IA",
-      "lien": "https://www.zataz.com/agent-ia-jeu-video/",
-      "source": "ZATAZ",
-      "langue": "fr",
-      "date": "2026-12-14T11:14:17.000Z",
-      "axe": "Actu cyber",
-      "extrait": "Cyberattaque : un agent IA consacre 104 de ses 120 minutes à un jeu vidéo. Au fond du donjon l’attendait une fausse clé admin. Cet article Des jeux vidéo pour ralentir les cyberattaques par agent IA est apparu en premier…"
-    },
-    {
-      "titre": "Piratage de l’OM et du RN : le pirate était déjà en prison !",
-      "lien": "https://www.zataz.com/piratage-de-lom-et-du-rn-le-pirate-etait-deja-en-prison/",
-      "source": "ZATAZ",
-      "langue": "fr",
-      "date": "2026-12-14T09:27:11.000Z",
-      "axe": "Actu cyber",
-      "extrait": "Affaire 84city : un suspect interpellé, un agent IA au cœur de l’enquête et des ventes de données revendiquées. Cet article Piratage de l’OM et du RN : le pirate était déjà en prison ! est apparu en premier sur ZATAZ.COM…"
     },
     {
       "titre": "China-Linked Hackers Use Nepal-Tibet Flood Lures in Sliver Phishing Campaign Targeting Over 200",
@@ -588,15 +597,6 @@
       "date": "2026-12-10T21:00:00.000Z",
       "axe": "Vishing",
       "extrait": "Researchers at ReversingLabs are tracking a new extortion group called “Inception” that’s using voice phishing (vishing) attacks to trick users into handing over single sign-on (SSO) credentials."
-    },
-    {
-      "titre": "Cybercriminals Weaponize NVIDIA Headlines for Phishing Campaign",
-      "lien": "https://blog.knowbe4.com/weaponize-nvidia-headlines-phishing-campaign",
-      "source": "KnowBe4",
-      "langue": "en",
-      "date": "2026-12-08T13:00:04.000Z",
-      "axe": "Phishing",
-      "extrait": "Cybercriminals never miss an opportunity to capitalize on a multiday developing story that dominates the news. When high-profile companies and leaders are in the spotlight, threat actors quickly pivot to take advantage…"
     },
     {
       "titre": "Microsoft 365 : une campagne de phishing compromet 305 organisations",
