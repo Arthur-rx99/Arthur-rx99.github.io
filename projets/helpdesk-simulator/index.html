@@ -345,7 +345,7 @@ footer a{color:#fff;text-decoration:underline;text-underline-offset:.2em}
 @media (hover:hover){.tabs a:not(.on):hover{color:var(--text);background:rgba(255,255,255,.45)}}
 .tabs a .ico{width:22px;height:22px;border-radius:6px}
 .tabs a .ico svg{width:14px;height:14px}
-.tabs a.mini .ico{opacity:.45}
+.tabs a.shut .ico{opacity:.45}
 .task .relock{flex:none;height:40px;padding:0 12px;border:0;border-radius:10px;display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.6);color:var(--text);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
 .task .relock svg{width:16px;height:16px}
 @media (hover:hover){.task .relock:hover{background:#fff}}
@@ -469,7 +469,7 @@ dialog img{max-height:78vh;width:auto;margin:auto;background:#000}
 
   <section class="gal" id="captures" aria-label="Captures du jeu">
     <div class="gst">
-      <div class="ghead"><h2>Captures</h2><div class="gnav"><span class="gcount"><b id="gi">01</b> / 18</span><button type="button" id="gprev" aria-label="Photo précédente">←</button><button type="button" id="gnext" aria-label="Photo suivante">→</button></div></div>
+      <div class="ghead"><h2>Captures</h2><div class="gnav"><span class="gcount"><b id="gi">01</b> / 17</span><button type="button" id="gprev" aria-label="Photo précédente">←</button><button type="button" id="gnext" aria-label="Photo suivante">→</button></div></div>
       <div class="dragger" id="dragger" tabindex="0" aria-roledescription="carrousel" aria-label="Captures du jeu : faites glisser pour parcourir"><div class="dtrack" id="dtrack"></div></div>
       <div class="dbar"><i id="dbar"></i></div>
     </div>
@@ -663,7 +663,7 @@ dialog img{max-height:78vh;width:auto;margin:auto;background:#000}
   addEventListener('keydown', (e) => { if (e.key === 'Escape') unmax(); });
   const taskOf = (w) => links.find((a) => a.dataset.s === w.id);
   const hide = (w) => {
-    w.classList.add('min'); const a = taskOf(w); if (a) a.classList.add('mini');
+    w.classList.add('min'); const a = taskOf(w); if (a) a.classList.add('shut');
     setTimeout(() => { if (w.classList.contains('min')) w.classList.add('gone'); }, motion ? 480 : 0);
     if (!a && !w.previousElementSibling?.classList.contains('reopen')) { // fenêtre sans onglet : un bouton reste à sa place pour la rouvrir
       const r = document.createElement('button'); r.type = 'button'; r.className = 'reopen ' + [...w.classList].filter((c) => /^w\d$/.test(c)).join(' ');
@@ -672,7 +672,7 @@ dialog img{max-height:78vh;width:auto;margin:auto;background:#000}
       w.before(r);
     }
   };
-  const restore = (w) => { w.classList.remove('gone'); requestAnimationFrame(() => requestAnimationFrame(() => w.classList.remove('min'))); const a = taskOf(w); if (a) a.classList.remove('mini'); };
+  const restore = (w) => { w.classList.remove('gone'); requestAnimationFrame(() => requestAnimationFrame(() => w.classList.remove('min'))); const a = taskOf(w); if (a) a.classList.remove('shut'); };
   document.querySelectorAll('.win .ctl').forEach((c) => c.addEventListener('click', (e) => {
     const b = e.target.closest('button'), w = c.closest('.win'); if (!b) return;
     if (b.dataset.a === 'max') { const on = !w.classList.contains('max'); unmax(); if (on) { w.style.translate = ''; w.classList.add('max'); shade.classList.add('on'); } }
@@ -822,20 +822,23 @@ dialog img{max-height:78vh;width:auto;margin:auto;background:#000}
 
   // ---------- explorateur ----------
   const shots = [
-    ['openspace', "L'openspace d'Orbis Conseil"], ['servicedesk', 'Un ticket dans ServiceDesk'], ['dialogue-collegue', 'Interroger un collègue'], ['powershell', 'Le terminal PowerShell'],
-    ['incident-imprimante', "L'imprimante fume"], ['cisco', 'Le switch en Cisco IOS'], ['appel-telephonique', 'Un appel pressé'], ['succes', 'Quinze succès'],
-    ['salle-reunion', 'La salle de réunion Atlas'], ['console-ad', 'La console Active Directory'], ['cafeteria', 'La pause café'], ['score-ticket', 'Ticket clos, score détaillé'],
-    ['ecran-titre', "L'écran titre"], ['orbis-chat', 'Orbis Chat'], ['jour-2', 'Journée 2'], ['tactile', 'Jouer au doigt'], ['intro', "L'arrivée"], ['deroule-journee', 'Le déroulé de la journée'],
+    ['openspace', "L'openspace d'Orbis Conseil"], ['servicedesk', 'Un ticket dans ServiceDesk'], ['ilots', 'Les îlots de la compta'], ['dialogue-collegue', 'Interroger un collègue'],
+    ['salle-reunion', 'La salle de réunion'], ['powershell', 'Le terminal PowerShell'], ['coin-detente', 'Le coin détente'], ['incident-imprimante', "L'imprimante fume"],
+    ['cafeteria', "La cafét'"], ['console-ad', 'La console Active Directory'], ['service-it', 'Le bureau du service IT'], ['appel-telephonique', 'Un appel pressé'],
+    ['mur-vegetal', 'Le mur végétal'], ['orbis-chat', 'Orbis Chat'], ['score-ticket', 'Ticket clos, score détaillé'], ['succes', 'Quinze succès'], ['ecran-titre', "L'écran titre"],
   ];
   // galerie à glisser : inertie, inclinaison selon la vitesse, parallaxe des images, curseur « Glisser »
   const gal = $('#captures'), drg = $('#dragger'), dtrack = $('#dtrack'), N = shots.length;
-  dtrack.innerHTML = shots.map(([f, c], i) => `<figure class="dcard" data-i="${i}"><div class="ph"><img src="img/${f}.webp" alt="${c}" loading="${i < 4 ? 'eager' : 'lazy'}" draggable="false"></div><figcaption><b>${String(i + 1).padStart(2, '0')}</b>${c}</figcaption></figure>`).join('');
+  // le ruban est rendu deux fois : arrivé au bout du premier, on recale d'une longueur, sans saut visible
+  dtrack.innerHTML = [0, 1].map((copy) => shots.map(([f, c], i) => `<figure class="dcard" data-i="${i}"${copy ? ' aria-hidden="true"' : ''}><div class="ph"><img src="img/${f}.webp" alt="${c}" loading="${i < 4 ? 'eager' : 'lazy'}" draggable="false"></div><figcaption><b>${String(i + 1).padStart(2, '0')}</b>${c}</figcaption></figure>`).join('')).join('');
   const cards = [...dtrack.children], imgs = cards.map((c) => c.querySelector('img'));
-  let x = 0, tx = 0, maxX = 0, step = 0, dd = null, running = false, lastK = -1;
-  const measure = () => { maxX = Math.max(0, dtrack.scrollWidth - drg.clientWidth); step = cards[1].offsetLeft - cards[0].offsetLeft; tx = Math.min(maxX, Math.max(0, tx)); };
+  let x = 0, tx = 0, maxX = 0, L = 0, step = 0, dd = null, running = false, lastK = -1;
+  const measure = () => { step = cards[1].offsetLeft - cards[0].offsetLeft; L = maxX = N * step; };
+  const wrap = () => { if (!L) return; const o = x >= L ? -L : x < 0 ? L : 0; if (o) { x += o; tx += o; if (dd) dd.t += o; } };
   const loop = () => {
     const prev = x; x += (tx - x) * (motion ? .09 : 1); const v = x - prev;
     if (Math.abs(tx - x) < .1) x = tx;
+    wrap();
     dtrack.style.transform = `translateX(${-x}px)`;
     const sk = Math.max(-6, Math.min(6, v * .25));
     const vw = innerWidth;
@@ -844,41 +847,39 @@ dialog img{max-height:78vh;width:auto;margin:auto;background:#000}
       c.style.transform = `skewX(${-sk}deg) scale(${1 - Math.min(.06, Math.abs(v) * .002)})`;
       imgs[i].style.transform = `translateX(${(-r / vw * 7).toFixed(2)}%)`;
     });
-    const k = Math.min(N - 1, Math.round(x / step)); if (k !== lastK) { lastK = k; $('#gi').textContent = String(k + 1).padStart(2, '0'); }
-    $('#dbar').style.width = (maxX ? x / maxX * 100 : 0) + '%';
+    const k = ((Math.round(x / step) % N) + N) % N; if (k !== lastK) { lastK = k; $('#gi').textContent = String(k + 1).padStart(2, '0'); }
+    $('#dbar').style.width = (L ? (x / L * 100) : 0) + '%';
     if (x !== tx || dd) requestAnimationFrame(loop); else running = false;
   };
   const kick = () => { if (!running) { running = true; requestAnimationFrame(loop); } };
-  const goTo = (k) => { tx = Math.max(0, Math.min(maxX, k * step)); kick(); };
+  const goTo = (k) => { tx = k * step; kick(); };
   $('#gprev').addEventListener('click', () => goTo(Math.round(tx / step) - 1)); $('#gnext').addEventListener('click', () => goTo(Math.round(tx / step) + 1));
   drg.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') goTo(Math.round(tx / step) - 1); if (e.key === 'ArrowRight') goTo(Math.round(tx / step) + 1); });
   drg.addEventListener('pointerdown', (e) => { dd = { x: e.clientX, t: tx, lx: e.clientX, v: 0, moved: false }; drg.setPointerCapture(e.pointerId); drg.classList.add('down'); kick(); });
   drg.addEventListener('pointermove', (e) => {
     if (!dd) return; const dx = e.clientX - dd.x; if (Math.abs(dx) > 5) dd.moved = true;
     dd.v = e.clientX - dd.lx; dd.lx = e.clientX;
-    // un peu d'élastique au-delà des bords
-    let t = dd.t - dx; if (t < 0) t *= .35; if (t > maxX) t = maxX + (t - maxX) * .35; tx = t;
+    tx = dd.t - dx;
   });
   drg.addEventListener('pointerup', (e) => {
     if (!dd) return; const { moved, v } = dd; dd = null; drg.classList.remove('down');
-    tx = Math.max(0, Math.min(maxX, tx - v * 14)); kick();
+    tx -= v * 14; kick();
     if (moved) return;
     const c = document.elementFromPoint(e.clientX, e.clientY)?.closest('.dcard'); if (!c) return;
     const img = c.querySelector('img'); vimg.src = img.src; vimg.alt = img.alt; $('#vcap').textContent = img.alt; view.showModal();
   });
-  drg.addEventListener('pointercancel', () => { dd = null; drg.classList.remove('down'); tx = Math.max(0, Math.min(maxX, tx)); kick(); });
+  drg.addEventListener('pointercancel', () => { dd = null; drg.classList.remove('down'); kick(); });
   // la molette horizontale (pavé tactile) fait aussi défiler
-  drg.addEventListener('wheel', (e) => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { e.preventDefault(); tx = Math.max(0, Math.min(maxX, tx + e.deltaX)); kick(); } }, { passive: false });
+  drg.addEventListener('wheel', (e) => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { e.preventDefault(); tx += e.deltaX; kick(); } }, { passive: false });
   addEventListener('resize', () => { measure(); kick(); }); addEventListener('load', () => { measure(); kick(); }); measure(); kick();
-  // défilement automatique : le ruban avance doucement, revient au début en fin de course,
+  // défilement automatique : le ruban avance doucement en boucle,
   // et s'arrête au survol, pendant un glisser, et quand la galerie n'est pas à l'écran
   let seen = false, hover = false, dl = 0;
   drg.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hover = true; }); drg.addEventListener('pointerleave', () => { hover = false; });
   const drift = (t) => {
     const dt = Math.min(50, t - (dl || t)); dl = t;
     if (seen && !hover && !dd && maxX > 0) {
-      if (tx >= maxX - .5) tx = 0; // fin du ruban : retour direct au début
-      else tx = Math.min(maxX, tx + dt * .13);
+      tx += dt * .13;
       kick();
     }
     if (seen) requestAnimationFrame(drift); else dl = 0;
