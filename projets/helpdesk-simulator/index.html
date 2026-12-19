@@ -570,7 +570,7 @@ dialog img{max-height:78vh;width:auto;margin:auto;background:#000}
 
   // la scène suit l'écran du poste : coordonnées de la dalle dans l'image 2560 × 1440
   // coins de la dalle de l'écran dans l'image 2560 × 1440 (haut-gauche, haut-droit, bas-droit, bas-gauche), projetés depuis la caméra du jeu
-  const IMG = [2560, 1440], Q = [[1187, 626], [1688, 626], [1678, 904], [1189, 904]], FG = [1170, 605, 540, 320];
+  const IMG = [2560, 1440], Q = [[1192.5, 623.5], [1686, 627.5], [1676, 901.5], [1194.5, 886.5]], FG = [1170, 605, 540, 320];
   // homographie : place un bloc 1280 × 720 exactement sur le quadrilatère de l'écran
   const homo = (w, h, [[x0, y0], [x1, y1], [x2, y2], [x3, y3]]) => {
     const dx1 = x1 - x2, dx2 = x3 - x2, dx3 = x0 - x1 + x2 - x3, dy1 = y1 - y2, dy2 = y3 - y2, dy3 = y0 - y1 + y2 - y3, den = dx1 * dy2 - dx2 * dy1;
