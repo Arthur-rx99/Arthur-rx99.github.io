@@ -175,6 +175,9 @@ body:not(.desked) .notifs{bottom:16px}
 .ico{width:20px;height:20px;border-radius:5px;display:grid;place-items:center;flex:none;color:#fff}
 .ico svg{width:13px;height:13px}
 .body{padding:clamp(20px,2.6vw,34px)}
+.reopen{grid-column:span 12;align-self:start;display:flex;align-items:center;gap:10px;height:46px;padding:0 16px;border:1px dashed rgba(255,255,255,.35);border-radius:10px;background:rgba(255,255,255,.1);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#fff;font:inherit;font-size:14px;cursor:pointer;animation:rise 400ms var(--ease) both}
+.reopen b{font-weight:600}
+@media (hover:hover){.reopen:hover{background:rgba(255,255,255,.2)}}
 .w7{grid-column:span 7}.w5{grid-column:span 5}.w6{grid-column:span 6}
 .win h2{font-size:clamp(24px,2.4vw,32px);font-weight:700;letter-spacing:-.02em;line-height:1.15}
 .win h2 em{font-style:normal;color:var(--teal-d)}
@@ -662,7 +665,12 @@ dialog img{max-height:78vh;width:auto;margin:auto;background:#000}
   const hide = (w) => {
     w.classList.add('min'); const a = taskOf(w); if (a) a.classList.add('mini');
     setTimeout(() => { if (w.classList.contains('min')) w.classList.add('gone'); }, motion ? 480 : 0);
-    if (!a) note(['OS', 'OrbisOS', 'Système', 'Fenêtre fermée. Rechargez la page pour la rouvrir.', null]);
+    if (!a && !w.previousElementSibling?.classList.contains('reopen')) { // fenêtre sans onglet : un bouton reste à sa place pour la rouvrir
+      const r = document.createElement('button'); r.type = 'button'; r.className = 'reopen ' + [...w.classList].filter((c) => /^w\d$/.test(c)).join(' ');
+      r.innerHTML = w.querySelector('.tb .ico').outerHTML + `<span>Rouvrir <b>${w.querySelector('.tb b').textContent}</b></span>`;
+      r.addEventListener('click', () => { r.remove(); restore(w); });
+      w.before(r);
+    }
   };
   const restore = (w) => { w.classList.remove('gone'); requestAnimationFrame(() => requestAnimationFrame(() => w.classList.remove('min'))); const a = taskOf(w); if (a) a.classList.remove('mini'); };
   document.querySelectorAll('.win .ctl').forEach((c) => c.addEventListener('click', (e) => {
