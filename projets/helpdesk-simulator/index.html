@@ -264,6 +264,26 @@ td.n{font-family:var(--mono);font-size:13px;color:var(--muted)}
 .gnav button{width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;font-size:18px;transition:background-color 150ms,transform 120ms var(--ease)}
 .gnav button:active{transform:scale(.94)}
 @media (hover:hover){.gnav button:hover{background:rgba(255,255,255,.18)}}
+.gmode{display:inline-flex;padding:3px;border-radius:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);margin-right:10px}
+.gmode button{width:auto!important;height:34px!important;padding:0 14px;border:0!important;border-radius:9px!important;background:none!important;color:rgba(255,255,255,.7)!important;font-size:13.5px!important;font-weight:600}
+.gmode button.on{background:#fff!important;color:var(--text)!important}
+.gal[data-m=tornade] .cine,.gal[data-m=tornade] .thumbs,.gal[data-m=tornade] .gcount,.gal[data-m=tornade] #gprev,.gal[data-m=tornade] #gnext{display:none}
+.gal[data-m=diapo] .tornado{display:none}
+/* tornade : les captures montent en spirale autour d'un axe, de plus en plus larges vers le haut */
+.tornado{position:relative;height:min(86svh,820px);perspective:1500px;perspective-origin:50% 40%;touch-action:pan-y;cursor:grab;user-select:none;overflow:hidden;
+  -webkit-mask-image:linear-gradient(transparent,#000 8%,#000 90%,transparent);mask-image:linear-gradient(transparent,#000 8%,#000 90%,transparent)}
+.tornado.drag{cursor:grabbing}
+.tornado{background:radial-gradient(60% 70% at 50% 55%,rgba(5,12,22,.55),rgba(5,12,22,.82))}
+.swirl{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;pointer-events:none}
+.swirl i{position:absolute;left:0;top:0;--s:calc(60px + var(--k) * var(--k) * 9px);width:var(--s);height:var(--s);margin:calc(var(--s) / -2) 0 0 calc(var(--s) / -2);border-radius:50%;
+  border:1.5px solid rgba(126,224,230,calc(.32 - var(--k) * .025));border-left-color:transparent;border-bottom-color:transparent;transform:translateY(calc((4 - var(--k)) * 7.5%)) translateY(calc(var(--k) * -42px + 150px)) rotateX(90deg) rotateZ(calc(var(--k) * 47deg))}
+.helix{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+.tw{position:absolute;left:0;top:0;width:var(--cw);margin:calc(var(--cw) * -.28) 0 0 calc(var(--cw) / -2);border:0;padding:0;background:none;cursor:zoom-in;backface-visibility:visible}
+.tw img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;box-shadow:0 20px 40px -14px rgba(0,0,0,.7);pointer-events:none;-webkit-user-drag:none;transition:outline-color 200ms;outline:2px solid transparent;outline-offset:3px}
+@media (hover:hover){.tw:hover img{outline-color:#7ee0e6}}
+.tw span{position:absolute;left:8px;bottom:6px;font:600 11px var(--mono);color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.8)}
+.thint{position:absolute;left:0;right:0;bottom:18px;text-align:center;color:rgba(255,255,255,.7);font-size:14px;pointer-events:none}
+.tornado::before{content:"";position:absolute;left:50%;top:8%;bottom:6%;width:min(60vw,700px);transform:translateX(-50%);background:radial-gradient(50% 50% at 50% 50%,rgba(42,161,173,.28),transparent 70%);filter:blur(30px);pointer-events:none}
 .cine{position:relative;width:min(1180px,calc(100vw - 40px),calc((100svh - 260px) * 16 / 9));aspect-ratio:16/9;margin:0 auto;border-radius:16px;overflow:hidden;background:#0e141b;box-shadow:0 50px 100px -30px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.08);touch-action:pan-y;cursor:zoom-in}
 .cine img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1100ms ease;transform-origin:var(--ox,50%) var(--oy,50%)}
 .cine img.on{opacity:1;animation:kb var(--auto,6s) linear forwards}
@@ -478,7 +498,8 @@ dialog img{max-height:78vh;width:auto;margin:auto;background:#000}
 
   <section class="gal" id="captures" aria-label="Captures du jeu">
     <div class="gst">
-      <div class="ghead"><h2>Dans le jeu, <em>en images.</em></h2><div class="gnav"><span class="gcount"><b id="gi">01</b> / 18</span><button type="button" id="gprev" aria-label="Photo précédente">←</button><button type="button" id="gnext" aria-label="Photo suivante">→</button></div></div>
+      <div class="ghead"><h2>Dans le jeu, <em>en images.</em></h2><div class="gnav"><span class="gmode" role="tablist"><button type="button" class="on" data-m="tornade">Tornade</button><button type="button" data-m="diapo">Diaporama</button></span><span class="gcount"><b id="gi">01</b> / 18</span><button type="button" id="gprev" aria-label="Photo précédente">←</button><button type="button" id="gnext" aria-label="Photo suivante">→</button></div></div>
+      <div class="tornado" id="tornado" aria-label="Captures en tornade : faites glisser pour tourner, cliquez pour agrandir"><div class="helix" id="helix"></div><p class="thint">Faites tourner la tornade · cliquez une capture</p></div>
       <div class="cine" id="cine" role="img" aria-roledescription="diaporama" tabindex="0"><img id="ca" alt=""><img id="cb" alt=""><div class="cprog"><i id="cprog"></i></div><button class="cplay" id="cplay" type="button" aria-label="Pause">❚❚</button><p class="cap" id="cap"><b id="capn">01</b><span id="capt"></span></p></div>
       <div class="thumbs" id="thumbs" aria-label="Choisir une photo"></div>
     </div>
@@ -870,6 +891,46 @@ dialog img{max-height:78vh;width:auto;margin:auto;background:#000}
   });
   const view = $('#view'), vimg = $('#vimg');
   go(0);
+
+  // ---------- tornade ----------
+  const helix = $('#helix'), tor = $('#tornado'), TN = shots.length, PER = 6.5; // environ 6 captures par tour, près de 3 tours
+  helix.innerHTML = shots.map(([f, c], i) => `<button class="tw" type="button" data-i="${i}" aria-label="Agrandir : ${c}"><img src="img/${f}.webp" alt="${c}" loading="lazy" draggable="false"><span>${String(i + 1).padStart(2, '0')}</span></button>`).join('');
+  const tws = [...helix.children], swirl = document.createElement('div'); swirl.className = 'swirl'; tor.prepend(swirl);
+  // anneaux de vent : des ellipses qui s'élargissent vers le haut
+  swirl.innerHTML = Array.from({ length: 9 }, (_, k) => `<i style="--k:${k}"></i>`).join('');
+  let tang = 0, tvel = 0, tdrag = null, tlast = 0, tvisible = false;
+  const tlayout = () => {
+    const W = tor.clientWidth, H = tor.clientHeight, cw = Math.max(130, Math.min(250, W * .17));
+    tor.style.setProperty('--cw', cw + 'px');
+    tws.forEach((el, i) => {
+      const u = i / (TN - 1), a = i * 360 / PER, y = (0.5 - u) * H * .66 + H * .04, r = (W < 700 ? .1 : .05) * W + u * u * (W < 700 ? .26 : .3) * W;
+      el._a = a; el.style.transform = `rotateY(${a}deg) translateZ(${r}px) translateY(${y}px) scale(${(.55 + .6 * u).toFixed(3)})`;
+    });
+  };
+  const tframe = (t) => {
+    const dt = Math.min(50, t - (tlast || t)); tlast = t;
+    if (!tdrag) { tvel += ((motion ? 16 : 0) - tvel) * .02; tang += tvel * dt / 1000; }
+    // la tornade se balance légèrement, comme prise dans le vent
+    helix.style.transform = `rotateX(-8deg) rotateZ(${Math.sin(t / 2400) * 2.5}deg) rotateY(${tang}deg)`;
+    swirl.style.transform = `rotateX(-8deg) rotateZ(${Math.sin(t / 2400) * 2.5}deg) rotateY(${tang * 2.2}deg)`;
+    tws.forEach((el) => { const c = Math.cos((el._a + tang) * Math.PI / 180); el.style.opacity = (.35 + .65 * (c + 1) / 2).toFixed(2); el.style.filter = `brightness(${(.45 + .55 * (c + 1) / 2).toFixed(2)})`; el.style.zIndex = Math.round(c * 50 + 50); });
+    if (tvisible) requestAnimationFrame(tframe); else tlast = 0;
+  };
+  new IntersectionObserver(([e]) => { const was = tvisible; tvisible = e.isIntersecting; if (tvisible && !was) requestAnimationFrame(tframe); }).observe(tor);
+  tor.addEventListener('pointerdown', (e) => { tdrag = { x: e.clientX, a: tang, moved: false, lx: e.clientX, lt: performance.now() }; tor.setPointerCapture(e.pointerId); tor.classList.add('drag'); });
+  tor.addEventListener('pointermove', (e) => { if (!tdrag) return; const dx = e.clientX - tdrag.x; if (Math.abs(dx) > 5) tdrag.moved = true; tang = tdrag.a + dx * .35; const now = performance.now(); tvel = (e.clientX - tdrag.lx) * .35 / Math.max(1, now - tdrag.lt) * 1000; tdrag.lx = e.clientX; tdrag.lt = now; });
+  tor.addEventListener('pointerup', (e) => {
+    if (!tdrag) return; const moved = tdrag.moved; tdrag = null; tor.classList.remove('drag');
+    tvel = Math.max(-400, Math.min(400, tvel));
+    if (moved) return;
+    const el = document.elementFromPoint(e.clientX, e.clientY)?.closest('.tw'); if (!el) return;
+    const img = el.querySelector('img'); vimg.src = img.src; vimg.alt = img.alt; $('#vcap').textContent = img.alt; view.showModal();
+  });
+  tor.addEventListener('pointercancel', () => { tdrag = null; tor.classList.remove('drag'); });
+  addEventListener('resize', tlayout); tlayout();
+  // bascule tornade / diaporama
+  gal.dataset.m = 'tornade';
+  gal.querySelectorAll('.gmode button').forEach((b) => b.addEventListener('click', () => { gal.dataset.m = b.dataset.m; gal.querySelectorAll('.gmode button').forEach((x) => x.classList.toggle('on', x === b)); if (b.dataset.m === 'tornade') tlayout(); }));
   $('#close').addEventListener('click', () => view.close());
   view.addEventListener('click', (e) => { if (e.target === view) view.close(); });
 }
