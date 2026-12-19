@@ -277,9 +277,11 @@ td.n{font-family:var(--mono);font-size:13px;color:var(--muted)}
 /* base de connaissances */
 .kb{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,40px);margin-top:24px}
 .kb h3{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600;padding-bottom:10px;border-bottom:2px solid var(--teal)}
-.art{display:grid;grid-template-columns:minmax(0,1fr);gap:4px 12px;padding:14px 0;border-bottom:1px solid var(--rule)}
+.art{display:grid;grid-template-columns:40px minmax(0,1fr);gap:2px 14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--rule)}
 .art .k{font:500 12px var(--mono);color:var(--teal-d);background:#e2f2f4;border-radius:5px;padding:2px 7px;align-self:start;margin-top:3px}
+.art .lg{grid-row:span 2;align-self:start;border-radius:10px;box-shadow:0 2px 6px -2px rgba(10,30,60,.25)}
 .art b{font-weight:600}
+.art p{grid-column:2}
 .art p{color:var(--muted);font-size:15px}
 
 /* notification finale */
@@ -477,19 +479,19 @@ dialog img{max-height:78vh;width:auto;margin:auto;background:#000}
       <div class="kb">
         <div>
           <h3>Support et systèmes</h3>
-          <div class="art"><b>ITIL</b><p>Impact × urgence, priorités, SLA, escalade, journal</p></div>
-          <div class="art"><b>Active Directory</b><p>Déverrouillage, réinitialisation, groupes, arrivée et départ d'un salarié</p></div>
-          <div class="art"><b>PowerShell</b><p><code>Get-ADUser</code>, <code>Unlock-ADAccount</code>, <code>Enter-PSSession</code>, <code>Remove-PrintJob</code></p></div>
-          <div class="art"><b>Réseau</b><p>CLI Cisco IOS, ports err-disabled, DHCP, DNS, VPN</p></div>
-          <div class="art"><b>Sécurité</b><p>Phishing, révocation des sessions M365, fraude au président, moindre privilège</p></div>
+          <div class="art"><img class="lg" src="img/logos/itil.svg" alt="" width="40" height="40"><b>ITIL</b><p>Impact × urgence, priorités, SLA, escalade, journal</p></div>
+          <div class="art"><img class="lg" src="img/logos/ad.svg" alt="" width="40" height="40"><b>Active Directory</b><p>Déverrouillage, réinitialisation, groupes, arrivée et départ d'un salarié</p></div>
+          <div class="art"><img class="lg" src="img/logos/powershell.svg" alt="" width="40" height="40"><b>PowerShell</b><p><code>Get-ADUser</code>, <code>Unlock-ADAccount</code>, <code>Enter-PSSession</code>, <code>Remove-PrintJob</code></p></div>
+          <div class="art"><img class="lg" src="img/logos/reseau.svg" alt="" width="40" height="40"><b>Réseau</b><p>CLI Cisco IOS, ports err-disabled, DHCP, DNS, VPN</p></div>
+          <div class="art"><img class="lg" src="img/logos/securite.svg" alt="" width="40" height="40"><b>Sécurité</b><p>Phishing, révocation des sessions M365, fraude au président, moindre privilège</p></div>
         </div>
         <div>
           <h3>Création et développement</h3>
-          <div class="art"><b>Blender Python</b><p>Niveau entièrement généré par script, exporté en glTF</p></div>
-          <div class="art"><b>Three.js</b><p>Rendu temps réel, contrôleur FPS, collisions, raycast, mini-carte</p></div>
-          <div class="art"><b>JavaScript</b><p>Moteur de simulation pur, testable sous Node, interface en DOM, Vite</p></div>
-          <div class="art"><b>Figma</b><p>Maquettes de toutes les interfaces et guide de style</p></div>
-          <div class="art"><b>Game design</b><p>Notation pédagogique, incidents imprévus, succès, son spatialisé</p></div>
+          <div class="art"><img class="lg" src="img/logos/blender.svg" alt="" width="40" height="40"><b>Blender Python</b><p>Niveau entièrement généré par script, exporté en glTF</p></div>
+          <div class="art"><img class="lg" src="img/logos/threejs.svg" alt="" width="40" height="40"><b>Three.js</b><p>Rendu temps réel, contrôleur FPS, collisions, raycast, mini-carte</p></div>
+          <div class="art"><img class="lg" src="img/logos/javascript.svg" alt="" width="40" height="40"><b>JavaScript</b><p>Moteur de simulation pur, testable sous Node, interface en DOM, Vite</p></div>
+          <div class="art"><img class="lg" src="img/logos/figma.svg" alt="" width="40" height="40"><b>Figma</b><p>Maquettes de toutes les interfaces et guide de style</p></div>
+          <div class="art"><img class="lg" src="img/logos/gamedesign.svg" alt="" width="40" height="40"><b>Game design</b><p>Notation pédagogique, incidents imprévus, succès, son spatialisé</p></div>
         </div>
       </div>
     </div>
