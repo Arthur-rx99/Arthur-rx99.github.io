@@ -864,6 +864,23 @@ dialog img{max-height:78vh;width:auto;margin:auto;background:#000}
   // la molette horizontale (pavé tactile) fait aussi défiler
   drg.addEventListener('wheel', (e) => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { e.preventDefault(); tx = Math.max(0, Math.min(maxX, tx + e.deltaX)); kick(); } }, { passive: false });
   addEventListener('resize', () => { measure(); kick(); }); addEventListener('load', () => { measure(); kick(); }); measure(); kick();
+  // défilement automatique : le ruban avance doucement, revient au début en fin de course,
+  // et s'arrête au survol, pendant un glisser, et quand la galerie n'est pas à l'écran
+  let hold = 0, seen = false, hover = false, dl = 0;
+  const touch = () => { hold = performance.now() + 3000; };
+  ['pointerdown', 'wheel', 'keydown'].forEach((ev) => drg.addEventListener(ev, touch, { passive: true }));
+  [$('#gprev'), $('#gnext')].forEach((b) => b.addEventListener('click', touch));
+  drg.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hover = true; }); drg.addEventListener('pointerleave', () => { hover = false; touch(); });
+  const drift = (t) => {
+    const dt = Math.min(50, t - (dl || t)); dl = t;
+    if (seen && !hover && !dd && t > hold && maxX > 0) {
+      if (tx >= maxX - .5) { hold = t + 1800; tx = 0; } // fin du ruban : petite pause puis retour au début
+      else tx = Math.min(maxX, tx + dt * .06);
+      kick();
+    }
+    if (seen) requestAnimationFrame(drift); else dl = 0;
+  };
+  if (motion) new IntersectionObserver(([e]) => { const was = seen; seen = e.isIntersecting; if (seen && !was) { hold = performance.now() + 800; requestAnimationFrame(drift); } }, { threshold: .3 }).observe(drg);
   $('#close').addEventListener('click', () => view.close());
   view.addEventListener('click', (e) => { if (e.target === view) view.close(); });
 }
