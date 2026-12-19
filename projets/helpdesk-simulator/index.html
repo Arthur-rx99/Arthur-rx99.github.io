@@ -5,319 +5,349 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HelpDesk Simulator</title>
 <meta name="description" content="HelpDesk Simulator : un jeu à la première personne, jouable dans le navigateur, sur le premier jour d'un technicien de support informatique.">
-<link rel="stylesheet" href="font.css">
 <style>
+/* Figtree, police libre (OFL.txt) */
+@font-face{font-family:"Figtree";font-weight:300 900;font-style:normal;font-display:swap;src:url("figtree.woff2") format("woff2")}
 :root{
-  --paper:#eceee8; --ink:#101a1b; --ink-2:#4a5755; --teal:#1f6f78; --teal-deep:#163f44; --amber:#f2b134; --night:#0d1516;
-  --ease:cubic-bezier(.23,1,.32,1); --pad:clamp(20px,4vw,64px); --max:1320px;
-  color-scheme:light;
+  --yellow:#ffff50; --pink:#ffb8f9; --blue:#b8e4ff; --grey:#afafaf; --black:#000; --white:#fff;
+  --ease:cubic-bezier(.23,1,.32,1); --pad:clamp(18px,2.2vw,36px);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.55 "Public Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-::selection{background:var(--amber);color:var(--ink)}
+html{scroll-behavior:smooth;scroll-padding-top:56px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--yellow);color:var(--black);font:400 18px/1.45 "Figtree",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--black);color:var(--yellow)}
 img,video{display:block;max-width:100%}
-a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
-:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
-code{font:500 .9em ui-monospace,SFMono-Regular,Menlo,monospace;background:rgba(16,26,27,.07);padding:.08em .35em;border-radius:4px}
-h1,h2,h3,.display{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:740;letter-spacing:-.025em;line-height:1.02;margin:0;text-wrap:balance}
-h2{font-size:clamp(2.2rem,5.2vw,4.6rem)}
-h3{font-size:1.25rem;letter-spacing:-.01em;line-height:1.2}
-p{margin:0;text-wrap:pretty}
-.wrap{width:min(100% - 2*var(--pad),var(--max));margin-inline:auto}
-.lead{font-size:clamp(1.1rem,1.5vw,1.3rem);max-width:56ch;color:var(--ink-2)}
-section{padding-block:clamp(72px,11vw,160px)}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+p{margin:0}
+h1,h2,h3{margin:0;font-weight:800}
+code{font:600 .88em ui-monospace,SFMono-Regular,Menlo,monospace}
+section{padding:0 var(--pad)}
+.giant{font-size:clamp(4.5rem,15vw,15rem);font-weight:800;letter-spacing:-.045em;line-height:.9;padding-top:clamp(60px,8vw,120px)}
+.rule{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:10px 20px;border-bottom:1.5px solid currentColor;padding:clamp(70px,10vw,150px) 0 16px;font-size:clamp(1.05rem,1.4vw,1.3rem)}
+.more{display:inline-flex;align-items:center;gap:.45em;font-size:clamp(1.05rem,1.4vw,1.3rem);font-weight:500}
+.more svg{width:1em;height:1em;stroke:currentColor;stroke-width:2.2;fill:none;transition:transform 220ms var(--ease)}
+@media (hover:hover){.more:hover svg{transform:translateX(5px)}}
 
-/* bouton : un trait qui bouge, pas une pilule */
-.play{display:inline-flex;align-items:center;gap:.6em;font:650 clamp(1.05rem,1.3vw,1.25rem)/1 "Public Sans",sans-serif;text-decoration:none;padding:.95em 1.3em;background:var(--amber);color:var(--ink);border-radius:2px;transition:transform 160ms var(--ease),background-color 200ms var(--ease)}
-.play svg{width:.9em;height:.9em;fill:currentColor}
-.play:active{transform:scale(.97)}
-@media (hover:hover) and (pointer:fine){.play:hover{background:#ffc552}}
+/* ===== barre du haut ===== */
+.nav{position:sticky;top:0;z-index:20;background:var(--yellow);display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px var(--pad)}
+.logo{font-weight:800;font-size:19px;letter-spacing:-.01em;white-space:nowrap}
+.logo i{display:inline-block;font-style:normal}
+.logo i:nth-child(1){transform:translateY(-4px) rotate(-8deg)}
+.logo i:nth-child(2){transform:translateY(-6px)}
+.logo i:nth-child(3){transform:translateY(-4px) rotate(8deg)}
+.nav nav{display:flex;gap:clamp(14px,2.4vw,36px);font-weight:800;font-size:15px;text-transform:uppercase;letter-spacing:.01em}
+.nav nav a{position:relative}
+.nav nav a::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:2px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform 220ms var(--ease)}
+@media (hover:hover){.nav nav a:hover::after{transform:scaleX(1)}}
 
-/* ===== Ouverture : un champ teal, une fenêtre sur le jeu ===== */
-.open{background:var(--teal);color:#f4f1e8;padding:0;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;position:relative}
-.menu{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px var(--pad)}
-.brand{font:740 clamp(1.25rem,1.6vw,1.6rem)/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.025em;text-decoration:none}
-.brand span{color:var(--amber)}
-.menu nav{display:flex;gap:clamp(14px,2.2vw,32px);font-weight:500;font-size:16px}
-.menu nav a{text-decoration:none;opacity:.82;transition:opacity 160ms}
-.menu nav a:hover{opacity:1}
-.open-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(24px,4vw,64px);align-items:center;padding:clamp(16px,3vw,40px) var(--pad) clamp(28px,4vw,56px)}
-.open h1{font-size:clamp(2.6rem,5.2vw,6.4rem);max-width:8em}
-.open .sub{margin-top:28px;font-size:clamp(1.05rem,1.3vw,1.2rem);max-width:34ch;color:#d9e6e3}
-.open .act{margin-top:36px;display:flex;flex-wrap:wrap;align-items:center;gap:22px}
-.open .act a.more{font-weight:500;color:#f4f1e8}
-.window{position:relative;align-self:center;background:var(--night);box-shadow:0 30px 60px -30px rgba(0,0,0,.55)}
-.window video{width:100%;aspect-ratio:16/9;object-fit:cover}
-.sound{position:absolute;right:16px;top:16px;display:flex;align-items:center;gap:8px;border:0;cursor:pointer;font:600 15px/1 "Public Sans",sans-serif;color:#f4f1e8;background:rgba(13,21,22,.72);backdrop-filter:blur(8px);padding:11px 14px;border-radius:2px;transition:transform 160ms var(--ease)}
-.sound:active{transform:scale(.96)}
-.sound svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
-/* le moment animé : en défilant, la fenêtre s'ouvre jusqu'aux bords */
-@supports (animation-timeline:view()){
-  @media (prefers-reduced-motion:no-preference) and (min-width:900px){
-    .window{animation:widen linear both;animation-timeline:view();animation-range:exit 0% exit 70%;transform-origin:70% 100%}
-    @keyframes widen{to{transform:scale(1.08) translateY(-4%);filter:saturate(1.15)}}
-  }
-}
+/* ===== ouverture ===== */
+.mark{background:var(--black);color:var(--white);padding:clamp(40px,6vw,90px) var(--pad) 0;overflow:hidden}
+.mark h1{font-size:clamp(3.6rem,17.6vw,22rem);letter-spacing:-.05em;line-height:.8;white-space:nowrap;display:flex}
+.mark h1 span{display:inline-block;animation:rise 900ms var(--ease) both;animation-delay:calc(var(--i)*45ms)}
+.mark h1 span.hop{animation:rise 900ms var(--ease) both,ring 2.6s ease-in-out infinite;animation-delay:calc(var(--i)*45ms),calc(1.4s + var(--i)*80ms)}
+@keyframes rise{from{transform:translateY(105%)}}
+@keyframes ring{0%,80%,100%{transform:none}84%{transform:translateY(-10%) rotate(-6deg)}88%{transform:translateY(-10%) rotate(6deg)}92%{transform:translateY(-6%) rotate(-3deg)}}
+.claim{background:var(--blue);padding:clamp(30px,5vw,70px) var(--pad) 18px;display:grid;grid-template-columns:1fr auto;align-items:end;gap:20px}
+.claim p{font-size:clamp(2.6rem,7.6vw,8.2rem);line-height:.98;letter-spacing:-.035em;font-weight:450;max-width:11.5em}
+.claim a{font-size:clamp(1.05rem,1.4vw,1.3rem);white-space:nowrap}
+.band{height:clamp(14px,1.6vw,24px);background:var(--pink)}
 
-/* ===== Ce que c'est ===== */
-.what+.cases{padding-top:0}
-.what .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:start}
-.what h2{font-size:clamp(2rem,4.2vw,3.8rem)}
-.what h2 em{font-style:normal;color:var(--teal)}
-.what .txt{display:grid;gap:22px;padding-top:.5em}
-.count{font:740 clamp(1.4rem,2vw,1.8rem)/1.25 "Bricolage Grotesque",sans-serif;letter-spacing:-.015em}
-.count b{color:var(--teal)}
+/* ===== le jeu ===== */
+.game{background:var(--black);color:var(--white);padding-bottom:clamp(70px,9vw,140px)}
+.game .giant{color:var(--grey)}
+.game .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,4vw,64px);margin-top:clamp(50px,7vw,110px);align-items:start}
+.game .row p{font-size:clamp(1.3rem,2vw,1.9rem);line-height:1.2;color:#ddd}
+.game .row .more{margin-top:28px;color:var(--yellow)}
+.screen{position:relative}
+.screen video{width:100%;aspect-ratio:16/9;object-fit:cover;background:#111}
+.sound{position:absolute;right:14px;top:14px;border:0;border-radius:99px;background:var(--yellow);color:var(--black);font:700 15px/1 "Figtree",sans-serif;padding:11px 16px 11px 13px;display:flex;align-items:center;gap:8px;cursor:pointer;transition:transform 160ms var(--ease)}
+.sound:active{transform:scale(.95)}
+.sound svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 
-/* ===== Les tickets : une liste, pas des cartes ===== */
-.cases h2{max-width:14em}
-.cases .lead{margin-top:24px}
-.itil{display:flex;flex-wrap:wrap;gap:6px 0;margin:44px 0 8px;padding:0;list-style:none;font-weight:600;font-size:15px}
-.itil li{padding:8px 16px 8px 0;margin-right:16px;border-right:1px solid rgba(16,26,27,.2)}
-.itil li:last-child{border:0}
-.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(32px,5vw,80px);margin-top:40px}
-.list div{padding:26px 0 28px;border-top:1px solid rgba(16,26,27,.18);display:grid;grid-template-columns:minmax(0,13rem) minmax(0,1fr);gap:20px}
-.list b{font:740 1.25rem/1.2 "Bricolage Grotesque",sans-serif;letter-spacing:-.01em}
-.list p{color:var(--ink-2);font-size:17px}
+/* ===== listes qui s'allument ===== */
+.pick{list-style:none;margin:0;padding:0}
+.pick button{all:unset;cursor:pointer;display:flex;align-items:center;gap:.35em;font-size:clamp(1.6rem,3.3vw,3.1rem);line-height:1.12;letter-spacing:-.02em;color:rgba(0,0,0,.28);transition:color 200ms var(--ease)}
+.pick button::before{content:"";width:.42em;height:.42em;border-radius:50%;background:currentColor;margin-right:.08em;transform:scale(0);transition:transform 240ms var(--ease);flex:none}
+.pick button[aria-pressed="true"]{color:var(--black)}
+.pick button[aria-pressed="true"]::before{transform:none}
+@media (hover:hover){.pick button:hover{color:rgba(0,0,0,.6)}}
+.pick button:focus-visible{outline:3px solid #000;outline-offset:4px}
 
-/* ===== Galeries ===== */
-.gal .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end;margin-bottom:clamp(36px,5vw,64px)}
-.shots{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(10px,1.2vw,18px)}
-.shots figure{margin:0;grid-column:span 2;cursor:zoom-in}
-.shots figure.big{grid-column:span 4;grid-row:span 2}
-.shots figure.big img{height:100%}
-.shots img{width:100%;aspect-ratio:16/10;object-fit:cover;background:#cfd5d0;transition:transform 400ms var(--ease)}
-.shots .frame{overflow:hidden;height:calc(100% - 2.4em)}
-.shots figcaption{font-size:14.5px;color:var(--ink-2);padding-top:10px;line-height:1.35}
-@media (hover:hover) and (pointer:fine){.shots figure:hover img{transform:scale(1.025)}}
-.poste{background:var(--night);color:#e9eeeb}
-.poste .lead,.poste .shots figcaption{color:#a9b8b5}
-.poste .shots img{background:#1b2526}
-.tools{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:26px;font-size:16px;color:#c9d6d3;list-style:none;padding:0}
-.tools b{color:#fff;font-weight:650}
+.tickets{background:var(--pink);padding-bottom:clamp(70px,9vw,140px)}
+.tickets .grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);margin-top:clamp(28px,3vw,44px)}
+.detail{font-size:clamp(1.3rem,2.1vw,2rem);line-height:1.22;letter-spacing:-.01em;min-height:6em}
+.detail p{animation:swap 380ms var(--ease)}
+@keyframes swap{from{opacity:0;transform:translateY(12px)}}
+.detail small{display:block;margin-top:28px;font-size:16px;line-height:1.5;opacity:.75;max-width:40ch}
 
-/* ===== Compétences ===== */
-.skills .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,6vw,96px);margin-top:clamp(36px,5vw,64px)}
-.skills h3{padding-bottom:16px;color:var(--teal)}
-.skills dl{margin:0}
-.skills dl div{display:grid;grid-template-columns:minmax(0,10rem) minmax(0,1fr);gap:20px;padding:18px 0;border-top:1px solid rgba(16,26,27,.18)}
-.skills dt{font-weight:650}
-.skills dd{margin:0;color:var(--ink-2);font-size:17px}
+/* ===== chiffres ===== */
+.stats{background:var(--yellow);padding-bottom:clamp(70px,9vw,140px)}
+.stats .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:20px;align-items:center;margin-top:clamp(24px,3vw,40px)}
+.stats .pick button{font-size:clamp(1.4rem,2.6vw,2.4rem)}
+.big{font-size:clamp(6rem,21vw,21rem);font-weight:800;letter-spacing:-.06em;line-height:.85;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.big small{display:block;font-size:clamp(1rem,1.4vw,1.3rem);letter-spacing:0;font-weight:500;line-height:1.3;margin-top:14px}
 
-/* ===== Fabrication ===== */
-.make{background:#dfe3dc}
-.make .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end}
-.chain{list-style:none;padding:0;margin:clamp(40px,5vw,72px) 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));counter-reset:c}
-.chain li{padding:22px 20px 0 0;border-top:2px solid var(--ink);position:relative}
-.chain li+li{padding-left:0}
-.chain b{display:block;font:740 1.5rem/1.1 "Bricolage Grotesque",sans-serif;letter-spacing:-.02em;margin-bottom:8px}
-.chain p{font-size:16px;color:var(--ink-2);max-width:22ch}
-.make figure{margin:clamp(48px,6vw,88px) 0 0}
-.make figure img{width:100%;aspect-ratio:21/9;object-fit:cover}
-.make figcaption{margin-top:14px;font-size:16px;color:var(--ink-2);max-width:70ch}
+/* ===== captures ===== */
+.shots{background:var(--black);color:var(--white);padding-bottom:clamp(70px,9vw,140px)}
+.shots .giant{color:var(--grey)}
+.tabs{display:flex;flex-wrap:wrap;gap:4px 26px;margin:0;padding:0;list-style:none}
+.tabs button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;font-size:clamp(1.4rem,2.6vw,2.4rem);letter-spacing:-.02em;color:#5a5a5a;transition:color 200ms var(--ease)}
+.tabs button b{font-weight:400}
+.tabs button::before{content:"";width:.4em;height:.4em;border-radius:50%;background:currentColor;transform:scale(0);transition:transform 240ms var(--ease)}
+.tabs button[aria-selected="true"]{color:var(--white)}
+.tabs button[aria-selected="true"]::before{transform:none}
+.tabs button:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.shots .rule{border-color:#555}
+.viewer{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:clamp(14px,2vw,28px);margin-top:clamp(24px,3vw,40px)}
+.viewer figure{margin:0}
+.viewer .main img{width:100%;aspect-ratio:16/9;object-fit:cover;background:#111;animation:swap 420ms var(--ease)}
+.viewer figcaption{margin-top:14px;font-size:clamp(1.05rem,1.4vw,1.3rem);color:#ccc}
+.thumbs{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:start}
+.thumbs button{all:unset;cursor:pointer;position:relative;display:block}
+.thumbs img{width:100%;aspect-ratio:16/10;object-fit:cover;opacity:.45;transition:opacity 220ms var(--ease),transform 220ms var(--ease)}
+.thumbs button[aria-pressed="true"] img{opacity:1}
+@media (hover:hover){.thumbs button:hover img{opacity:.85}}
+.thumbs button:active img{transform:scale(.97)}
+.thumbs button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.tools{margin:clamp(36px,5vw,64px) 0 0;display:flex;flex-wrap:wrap;gap:12px;list-style:none;padding:0}
+.tools li{border:1.5px solid #555;border-radius:99px;padding:9px 18px;font-size:16px;color:#ddd}
+.tools b{color:var(--white)}
 
-/* ===== Jouer ===== */
-.end{background:var(--amber);color:var(--ink)}
-.end h2{font-size:clamp(3rem,7.5vw,8rem);line-height:.95}
-.end .row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end}
-.end p{font-size:clamp(1.05rem,1.4vw,1.25rem);max-width:40ch}
-.end .play{background:var(--ink);color:#f4f1e8;margin-top:28px}
-@media (hover:hover) and (pointer:fine){.end .play:hover{background:#24312f}}
-footer{background:var(--ink);color:#9fb0ad;font-size:15px;padding:28px 0}
-footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-footer a{color:#e9eeeb}
+/* ===== compétences ===== */
+.skills{background:var(--white);padding:clamp(80px,10vw,160px) var(--pad)}
+.skills .grid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,5vw,80px)}
+.skills .lead{display:flex;align-items:center;gap:22px;font-size:clamp(1.6rem,3vw,2.8rem);letter-spacing:-.02em;position:sticky;top:42vh;align-self:start}
+.skills .lead img{width:clamp(110px,13vw,200px);aspect-ratio:3/2;object-fit:cover}
+.skills ul{list-style:none;margin:0;padding:0}
+.skills li{padding:.18em 0;font-size:clamp(1.6rem,3.3vw,3.1rem);line-height:1.12;letter-spacing:-.02em;color:#c4c4c4;transition:color 260ms var(--ease)}
+.skills li span{display:block;font-size:clamp(1rem,1.3vw,1.2rem);letter-spacing:0;line-height:1.4;max-height:0;overflow:hidden;opacity:0;transition:max-height 360ms var(--ease),opacity 260ms var(--ease),margin 360ms var(--ease)}
+.skills li.on{color:var(--black)}
+.skills li.on span{max-height:4em;opacity:.7;margin:.3em 0 .4em}
 
-/* visionneuse */
-dialog{border:0;padding:0;background:transparent;max-width:min(94vw,1500px);max-height:94vh;color:#e9eeeb;opacity:1;transform:none;transition:opacity 220ms var(--ease),transform 260ms var(--ease),overlay 260ms allow-discrete,display 260ms allow-discrete}
-@starting-style{dialog[open]{opacity:0;transform:scale(.96)}}
-dialog::backdrop{background:rgba(8,13,14,.9)}
-dialog img{max-height:84vh;width:auto;margin:auto}
-dialog p{padding-top:12px;font-size:15px;text-align:center}
-dialog button{position:fixed;top:16px;right:16px;width:44px;height:44px;border:0;border-radius:2px;background:#f4f1e8;color:var(--ink);cursor:pointer;display:grid;place-items:center}
-dialog button svg{width:18px;height:18px;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+/* ===== fabrication ===== */
+.make{background:var(--grey);padding-bottom:clamp(70px,9vw,140px)}
+.chain{list-style:none;margin:0;padding:0}
+.chain li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:20px;align-items:baseline;border-bottom:1.5px solid #000;padding:18px 0}
+.chain b{font-size:clamp(1.8rem,4vw,3.8rem);letter-spacing:-.035em;line-height:1}
+.chain span{font-size:clamp(1.05rem,1.5vw,1.4rem)}
+.make figure{margin:clamp(40px,5vw,72px) 0 0}
+.make img{width:100%;aspect-ratio:21/9;object-fit:cover}
+.make figcaption{margin-top:12px;font-size:16px}
 
-@media (max-width:900px){
-  .open-grid,.what .wrap,.gal .head,.make .head,.end .row,.skills .cols{grid-template-columns:1fr}
-  .open-grid{align-items:start}
-  .sound{font-size:13px;padding:8px 10px;right:10px;top:10px}
-  .window{order:-1}
-  .menu nav a:not(:last-child){display:none}
-  .list{grid-template-columns:1fr}
-  .list div{grid-template-columns:1fr;gap:8px}
-  .shots{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .shots figure,.shots figure.big{grid-column:span 2;grid-row:auto}
-  .shots figure:not(.big){grid-column:span 1}
-  .chain{grid-template-columns:1fr 1fr;row-gap:32px}
-  .skills dl div{grid-template-columns:1fr;gap:4px}
+/* ===== jouer ===== */
+.play{overflow:hidden;background:var(--yellow);padding:clamp(80px,10vw,150px) var(--pad);display:grid;grid-template-columns:minmax(0,1.2fr) auto;gap:clamp(30px,5vw,80px);align-items:center}
+.play h2{font-size:clamp(2.6rem,6vw,6.4rem);line-height:.98;letter-spacing:-.04em}
+.play p{margin-top:24px;font-size:clamp(1.1rem,1.5vw,1.4rem);max-width:36ch}
+.wheel{width:clamp(200px,24vw,320px);aspect-ratio:1;border-radius:50%;background:var(--white);display:grid;place-items:center;position:relative;transition:transform 300ms var(--ease)}
+.wheel::before{content:"";position:absolute;inset:24%;border-radius:50%;border:1.5px solid #000}
+.wheel b{font-size:clamp(1.6rem,2.6vw,2.6rem);letter-spacing:-.02em;position:relative}
+.wheel svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 16s linear infinite}
+.wheel text{font:600 11px "Figtree",sans-serif;letter-spacing:.2em;text-transform:uppercase}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (hover:hover){.wheel:hover{transform:scale(1.04)}}
+.wheel:active{transform:scale(.97)}
+
+footer{background:var(--black);color:var(--white);padding:clamp(50px,6vw,90px) var(--pad) 26px}
+footer .tag{font-size:clamp(2rem,5vw,4.6rem);font-weight:800;letter-spacing:-.04em;line-height:1}
+footer .tag em{font-style:normal;color:var(--yellow)}
+footer .meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:clamp(40px,6vw,90px);font-size:15px;color:#aaa}
+footer .meta a{color:var(--white);text-decoration:underline;text-underline-offset:.2em}
+
+@media (max-width:860px){
+  .nav nav a:not(:last-child){display:none}
+  .claim{grid-template-columns:1fr}
+  .claim a{justify-self:end}
+  .game .row,.tickets .grid,.viewer,.skills .grid,.play,.stats .grid{grid-template-columns:1fr}
+  .big{text-align:left}
+  .thumbs{grid-template-columns:repeat(3,1fr)}
+  .skills .lead{position:static}
+  .chain li{grid-template-columns:1fr;gap:6px}
+  .detail{min-height:0}
 }
 </style>
 </head>
 <body>
 
-<section class="open" id="accueil">
-  <div class="menu">
-    <a class="brand" href="#accueil" rel="home">HelpDesk <span>Simulator</span></a>
-    <nav aria-label="Sections"><a href="#le-jeu">Le jeu</a><a href="#captures">Captures</a><a href="#fabrication">Fabrication</a><a href="jeu/">Jouer</a></nav>
-  </div>
-  <div class="open-grid">
+<header class="nav">
+  <a class="logo" href="#top" aria-label="HelpDesk Simulator, haut de page">HELPDESK SIMUL<i>A</i><i>T</i><i>O</i>R</a>
+  <nav aria-label="Sections"><a href="#le-jeu">Le jeu</a><a href="#tickets">Tickets</a><a href="#captures">Captures</a><a href="#fabrication">Fabrication</a><a href="jeu/">Jouer</a></nav>
+</header>
+
+<div id="top" class="mark"><h1 aria-label="HelpDesk"></h1></div>
+<div class="claim">
+  <p>Votre premier jour au support informatique</p>
+  <a href="#le-jeu">Défiler ↓</a>
+</div>
+<div class="band"></div>
+
+<section class="game" id="le-jeu">
+  <h2 class="giant">Le jeu</h2>
+  <div class="row">
     <div>
-      <h1>Votre premier jour au support informatique.</h1>
-      <p class="sub">Un jeu à la première personne, jouable dans le navigateur. Vous arrivez chez Orbis Conseil, vous parlez aux collègues et vous réparez leurs pannes depuis votre poste.</p>
-      <div class="act">
-        <a class="play" href="jeu/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>Jouer maintenant</a>
-        <a class="more" href="#le-jeu">Découvrir le projet</a>
-      </div>
+      <p>Un jeu à la première personne, jouable dans le navigateur. Vous arrivez chez Orbis Conseil, vous parlez aux collègues et vous réparez leurs pannes depuis votre poste. Le jeu vérifie l'état réel du système, jamais le bouton cliqué.</p>
+      <a class="more" href="jeu/">Jouer maintenant <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
     </div>
-    <div class="window">
+    <div class="screen">
       <video id="trailer" src="bande-annonce.mp4" poster="img/poster.jpg" muted loop playsinline preload="metadata" aria-label="Bande-annonce de 30 secondes"></video>
-      <button class="sound" id="sound" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg><span>Regarder avec le son</span></button>
+      <button class="sound" id="sound" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>Avec le son</button>
     </div>
   </div>
 </section>
 
-<section class="what" id="le-jeu">
-  <div class="wrap">
-    <h2>Une simulation de support N1 où le jeu vérifie <em>l'état réel du système</em>, jamais le bouton cliqué.</h2>
-    <div class="txt">
-      <p class="count"><b>19</b> tickets sur deux journées, <b>20</b> collègues dans six services, <b>7</b> outils d'admin et <b>15</b> succès.</p>
-      <p class="lead">Chaque panne vit dans un système d'information simulé : Active Directory, postes, serveurs, switch Cisco, imprimantes, DNS. On répare par l'interface, en PowerShell ou en allant sur place, et les mauvaises pistes se paient.</p>
-    </div>
+<section class="tickets" id="tickets">
+  <h2 class="giant">Tickets</h2>
+  <div class="rule"><span>Six pannes parmi dix-neuf.</span><span>Prise en charge, qualification, diagnostic, résolution</span></div>
+  <div class="grid">
+    <ul class="pick" id="cases"></ul>
+    <div class="detail" id="case-detail" aria-live="polite"></div>
   </div>
 </section>
 
-<section class="cases">
-  <div class="wrap">
-    <h2>Six pannes parmi dix-neuf.</h2>
-    <p class="lead">Chaque ticket suit le cycle ITIL et finit par un bilan noté.</p>
-    <ol class="itil" aria-label="Cycle du ticket"><li>Prise en charge</li><li>Qualification P1 à P4</li><li>Diagnostic</li><li>Résolution ou escalade</li><li>Bilan noté</li></ol>
-    <div class="list">
-      <div><b>Compte verrouillé</b><p>Le smartphone garde l'ancien mot de passe. Sans traiter la cause, le compte se reverrouille et le ticket est réouvert.</p></div>
-      <div><b>Mot de passe oublié</b><p>Réinitialiser sans vérifier l'identité est une faute de sécurité, et le score le montre.</p></div>
-      <div><b>Impression bloquée</b><p>Un travail corrompu fait planter le spouleur. Le redémarrer sans purger la file, et il replante.</p></div>
-      <div><b>Mini-switch personnel</b><p>BPDU Guard met le port en <code>err-disabled</code>. Un <code>no shutdown</code> trop tôt, et il se recoupe.</p></div>
-      <div><b>Intranet inaccessible</b><p>Cache DNS obsolète : comparer <code>nslookup</code> et <code>ipconfig /displaydns</code>, puis vider le cache.</p></div>
-      <div><b>Fraude au président</b><p>Une demande urgente depuis une adresse Gmail : refuser, vérifier auprès du vrai directeur, rejeter.</p></div>
-    </div>
+<section class="stats">
+  <h2 class="giant">Chiffres</h2>
+  <div class="rule"><span>Une journée bien remplie.</span></div>
+  <div class="grid">
+    <ul class="pick" id="stats"></ul>
+    <div class="big" id="big" aria-live="polite"></div>
   </div>
 </section>
 
-<section class="gal" id="captures">
-  <div class="wrap">
-    <div class="head">
-      <h2>Un bureau vivant, modélisé dans Blender.</h2>
-      <p class="lead">Les collègues travaillent, se réunissent, prennent un café et vous appellent. On va les voir pour poser des questions, vérifier un badge, rebrancher un câble, et parfois gérer une imprimante qui fume.</p>
-    </div>
-    <div class="shots" data-shots="openspace|L'openspace d'Orbis Conseil, six services sur un plateau|1;dialogue-collegue|Interroger un collègue et vérifier son badge;incident-imprimante|Incident imprévu : l'imprimante fume;appel-telephonique|Appel d'un collègue pressé, réponses à choix;salle-reunion|La salle de réunion Atlas, occupée;cafeteria|La cafétéria, pour la pause entre deux tickets"></div>
+<section class="shots" id="captures">
+  <h2 class="giant">Captures</h2>
+  <div class="rule"><ul class="tabs" role="tablist" id="tabs"></ul></div>
+  <div class="viewer">
+    <figure class="main"><img id="main-img" alt=""><figcaption id="main-cap"></figcaption></figure>
+    <div class="thumbs" id="thumbs"></div>
   </div>
-</section>
-
-<section class="gal poste">
-  <div class="wrap">
-    <div class="head">
-      <h2>OrbisOS, un vrai poste de technicien.</h2>
-      <div>
-        <p class="lead">L'ordinateur du joueur fait tourner un bureau virtuel avec sept applications, conçues dans Figma puis codées en JavaScript.</p>
-        <ul class="tools"><li><b>ServiceDesk</b> tickets ITIL</li><li><b>Console AD</b> comptes et groupes</li><li><b>Orbis RMM</b> postes à distance</li><li><b>Supervision</b> alertes et switch cœur</li><li><b>Terminal</b> PowerShell et Cisco IOS</li><li><b>Orbis Chat</b> questions aux collègues</li><li><b>Base de connaissances</b> 15 procédures</li></ul>
-      </div>
-    </div>
-    <div class="shots" data-shots="servicedesk|Ticket qualifié dans ServiceDesk (catégorie, priorité, SLA)|1;powershell|Terminal PowerShell simulé : Get-ADUser, Unlock-ADAccount;cisco|CLI Cisco IOS sur le switch cœur;console-ad|Console Active Directory;orbis-chat|Orbis Chat : diagnostic avec l'utilisatrice;score-ticket|Ticket clos : score détaillé et satisfaction"></div>
-  </div>
-</section>
-
-<section class="gal">
-  <div class="wrap">
-    <div class="head">
-      <h2>Sur ordinateur comme sur téléphone.</h2>
-      <p class="lead">Sauvegardes, 15 succès, classement, une seconde journée plus exigeante avec promotion N2, ambiance sonore et commandes tactiles.</p>
-    </div>
-    <div class="shots" data-shots="ecran-titre|Écran titre, l'openspace en fond|1;succes|15 succès à débloquer et classement local;jour-2|Journée 2 : tickets plus durs, sans tutoriel;tactile|Commandes tactiles pour jouer sur téléphone;intro|Cinématique d'arrivée dans l'openspace;deroule-journee|Déroulé de la journée, étape par étape"></div>
-  </div>
+  <ul class="tools" aria-label="Les sept applications d'OrbisOS"><li><b>ServiceDesk</b> tickets ITIL</li><li><b>Console AD</b> comptes et groupes</li><li><b>Orbis RMM</b> postes à distance</li><li><b>Supervision</b> alertes et switch cœur</li><li><b>Terminal</b> PowerShell et Cisco IOS</li><li><b>Orbis Chat</b> questions aux collègues</li><li><b>Base de connaissances</b> 15 procédures</li></ul>
 </section>
 
 <section class="skills" id="competences">
-  <div class="wrap">
-    <h2>Ce que le projet m'a fait pratiquer.</h2>
-    <div class="cols">
-      <div>
-        <h3>Support et systèmes</h3>
-        <dl>
-          <div><dt>ITIL</dt><dd>Qualification impact × urgence, priorités, SLA, escalade, journal</dd></div>
-          <div><dt>Active Directory</dt><dd>Déverrouillage, réinitialisation, groupes, départ et arrivée d'un salarié</dd></div>
-          <div><dt>PowerShell</dt><dd><code>Get-ADUser</code>, <code>Unlock-ADAccount</code>, <code>Enter-PSSession</code>, <code>Remove-PrintJob</code></dd></div>
-          <div><dt>Réseau</dt><dd>CLI Cisco IOS, ports err-disabled, DHCP, DNS, VPN</dd></div>
-          <div><dt>Sécurité</dt><dd>Phishing, révocation des sessions M365, fraude au président, moindre privilège</dd></div>
-        </dl>
-      </div>
-      <div>
-        <h3>Création et développement</h3>
-        <dl>
-          <div><dt>Blender Python</dt><dd>Niveau entièrement généré par script, exporté en glTF</dd></div>
-          <div><dt>Three.js</dt><dd>Rendu temps réel, contrôleur FPS, collisions, raycast, mini-carte</dd></div>
-          <div><dt>JavaScript</dt><dd>Moteur de simulation pur, testable sous Node, interface en DOM, Vite</dd></div>
-          <div><dt>Figma</dt><dd>Maquettes de toutes les interfaces et guide de style</dd></div>
-          <div><dt>Game design</dt><dd>Notation pédagogique, incidents imprévus, succès, ambiance sonore spatialisée</dd></div>
-        </dl>
-      </div>
-    </div>
+  <div class="grid">
+    <div class="lead">On pratique <img src="img/dialogue-collegue.webp" alt="" loading="lazy"></div>
+    <ul id="skills">
+      <li>ITIL<span>Qualification impact × urgence, priorités, SLA, escalade, journal</span></li>
+      <li>Active Directory<span>Déverrouillage, réinitialisation, groupes, départ et arrivée d'un salarié</span></li>
+      <li>PowerShell<span><code>Get-ADUser</code>, <code>Unlock-ADAccount</code>, <code>Enter-PSSession</code>, <code>Remove-PrintJob</code></span></li>
+      <li>Réseau Cisco<span>CLI Cisco IOS, ports err-disabled, DHCP, DNS, VPN</span></li>
+      <li>Sécurité<span>Phishing, révocation des sessions M365, fraude au président, moindre privilège</span></li>
+      <li>Blender Python<span>Niveau entièrement généré par script, exporté en glTF</span></li>
+      <li>Three.js<span>Rendu temps réel, contrôleur FPS, collisions, raycast, mini-carte</span></li>
+      <li>JavaScript<span>Moteur de simulation pur, testable sous Node, interface en DOM, Vite</span></li>
+      <li>Figma<span>Maquettes de toutes les interfaces et guide de style</span></li>
+      <li>Game design<span>Notation pédagogique, incidents imprévus, succès, ambiance sonore spatialisée</span></li>
+    </ul>
   </div>
 </section>
 
 <section class="make" id="fabrication">
-  <div class="wrap">
-    <div class="head">
-      <h2>Comment il est fabriqué.</h2>
-      <p class="lead">Une chaîne entièrement scriptée, du décor 3D jusqu'aux tests des scénarios : environ 5&nbsp;100 lignes de Python pour Blender, 8&nbsp;700 lignes de JavaScript et 17 tests automatisés.</p>
-    </div>
-    <ol class="chain">
-      <li><b>Figma</b><p>Maquettes d'OrbisOS et guide de style</p></li>
-      <li><b>Blender</b><p>Openspace, personnages et objets générés en Python</p></li>
-      <li><b>glTF</b><p>Collisions et objets interactifs passés en propriétés</p></li>
-      <li><b>Three.js</b><p>Scène, déplacement, interactions, écrans dessinés en direct</p></li>
-      <li><b>Moteur ITIL</b><p>Système d'information simulé, scénarios rejoués par les tests</p></li>
-    </ol>
-    <figure><img src="img/vue-openspace.webp" alt="L'openspace en temps réel dans Three.js" loading="lazy"><figcaption>L'openspace en temps réel dans Three.js : environ 250 objets, tous générés par script.</figcaption></figure>
-  </div>
+  <h2 class="giant">Fabrication</h2>
+  <div class="rule"><span>Une chaîne entièrement scriptée, du décor 3D jusqu'aux tests.</span></div>
+  <ol class="chain">
+    <li><b>Figma</b><span>Maquettes d'OrbisOS et guide de style</span></li>
+    <li><b>Blender</b><span>Openspace, personnages et objets générés en Python</span></li>
+    <li><b>glTF</b><span>Collisions et objets interactifs passés en propriétés</span></li>
+    <li><b>Three.js</b><span>Scène, déplacement, interactions, écrans dessinés en direct</span></li>
+    <li><b>Moteur ITIL</b><span>Système d'information simulé, scénarios rejoués par 17 tests</span></li>
+  </ol>
+  <figure><img src="img/vue-openspace.webp" alt="L'openspace en temps réel dans Three.js" loading="lazy"><figcaption>L'openspace en temps réel dans Three.js : environ 250 objets, tous générés par script.</figcaption></figure>
 </section>
 
-<section class="end" id="jouer">
-  <div class="wrap row">
-    <h2>Prenez votre poste.</h2>
-    <div>
-      <p>Au clavier et à la souris (ZQSD pour se déplacer, E pour interagir, Tab pour la liste des tickets), ou au doigt sur téléphone et tablette.</p>
-      <a class="play" href="jeu/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>Jouer dans le navigateur</a>
-    </div>
+<section class="play" id="jouer">
+  <div>
+    <h2>Pas sûr de par où commencer ? Prenez votre poste.</h2>
+    <p>ZQSD pour se déplacer, E pour interagir, Tab pour la liste des tickets. Ou au doigt, sur téléphone et tablette.</p>
   </div>
+  <a class="wheel" href="jeu/" aria-label="Jouer dans le navigateur">
+    <svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="c" d="M100,100 m-82,0 a82,82 0 1,1 164,0 a82,82 0 1,1 -164,0"/></defs><text><textPath href="#c">Jouer dans le navigateur · Jouer dans le navigateur · </textPath></text></svg>
+    <b>Jouer</b>
+  </a>
 </section>
-<footer><div class="wrap"><span>Conçu et développé par <a href="https://arthur-rx99.github.io/">Arthur</a>, avec l'aide de Claude (Anthropic)</span><span>Projet de portfolio : entreprise, personnes et incidents fictifs.</span></div></footer>
 
-<dialog id="view"><button id="close" type="button" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><img id="vimg" alt=""><p id="vcap"></p></dialog>
+<footer>
+  <p class="tag">Tant qu'il reste des tickets, <em>on décroche.</em></p>
+  <div class="meta"><span>Conçu et développé par <a href="https://arthur-rx99.github.io/">Arthur</a>, avec l'aide de Claude (Anthropic)</span><span>Projet de portfolio : entreprise, personnes et incidents fictifs.</span></div>
+</footer>
 
 <script>
 {
-  for (const box of document.querySelectorAll('[data-shots]')) {
-    box.innerHTML = box.dataset.shots.split(';').map((s) => {
-      const [f, c, big] = s.split('|');
-      return `<figure${big ? ' class="big"' : ''}><div class="frame"><img src="img/${f}.webp" alt="${c}" loading="lazy"></div><figcaption>${c}</figcaption></figure>`;
-    }).join('');
-  }
+  const $ = (s) => document.querySelector(s);
+  const motion = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hover = matchMedia('(hover: hover)').matches;
 
-  const view = document.getElementById('view'), vimg = document.getElementById('vimg'), vcap = document.getElementById('vcap');
-  document.addEventListener('click', (e) => {
-    const img = e.target.closest('.shots img');
-    if (!img) return;
-    vimg.src = img.src; vimg.alt = img.alt; vcap.textContent = img.alt;
-    view.showModal();
-  });
-  document.getElementById('close').addEventListener('click', () => view.close());
-  view.addEventListener('click', (e) => { if (e.target === view) view.close(); });
+  // mot-symbole : chaque lettre monte, « DESK » sonne comme un téléphone
+  $('.mark h1').innerHTML = [...'HELPDESK'].map((c, i) => `<span aria-hidden="true" class="${i > 3 ? 'hop' : ''}" style="--i:${i}">${c}</span>`).join('');
 
-  // la bande-annonce tourne en silence ; le bouton la relance depuis le début avec le son
-  const v = document.getElementById('trailer'), snd = document.getElementById('sound');
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) v.play().catch(() => {});
-  snd.addEventListener('click', () => {
-    if (v.muted) { v.muted = false; v.loop = false; v.currentTime = 0; v.controls = true; v.play(); snd.hidden = true; }
+  // liste qui s'allume : un seul élément actif à la fois
+  const pickList = (ul, items, label, show) => {
+    ul.innerHTML = items.map((it, i) => `<li><button type="button" aria-pressed="${i === 0}">${label(it)}</button></li>`).join('');
+    const btns = [...ul.querySelectorAll('button')];
+    const set = (i) => { btns.forEach((b, k) => b.setAttribute('aria-pressed', k === i)); show(items[i]); };
+    btns.forEach((b, i) => { b.addEventListener('click', () => set(i)); if (hover) b.addEventListener('mouseenter', () => set(i)); });
+    set(0);
+    return { set, btns };
+  };
+
+  const cases = [
+    ['Compte verrouillé', "Le smartphone garde l'ancien mot de passe. Sans traiter la cause, le compte se reverrouille et le ticket est réouvert."],
+    ['Mot de passe oublié', "Réinitialiser sans vérifier l'identité est une faute de sécurité, et le score le montre."],
+    ['Impression bloquée', 'Un travail corrompu fait planter le spouleur. Le redémarrer sans purger la file, et il replante.'],
+    ['Mini-switch personnel', 'BPDU Guard met le port en <code>err-disabled</code>. Un <code>no shutdown</code> trop tôt, et il se recoupe.'],
+    ['Intranet inaccessible', 'Cache DNS obsolète : comparer <code>nslookup</code> et <code>ipconfig /displaydns</code>, puis vider le cache.'],
+    ['Fraude au président', 'Une demande urgente depuis une adresse Gmail : refuser, vérifier auprès du vrai directeur, rejeter.'],
+  ];
+  pickList($('#cases'), cases, (c) => c[0], (c) => {
+    $('#case-detail').innerHTML = `<p>${c[1]}</p><small>Chaque ticket suit le cycle ITIL et finit par un bilan noté. Les mauvaises pistes se paient.</small>`;
   });
+
+  const stats = [['Tickets', 19, 'sur deux journées'], ['Collègues', 20, 'dans six services'], ['Outils', 7, "d'admin sur le poste"], ['Succès', 15, 'à débloquer'], ['Lignes de JS', 8700, 'pour le moteur et le rendu']];
+  let tick;
+  const big = $('#big');
+  const st = pickList($('#stats'), stats, (s) => s[0], (s) => {
+    cancelAnimationFrame(tick);
+    const end = s[1], t0 = performance.now(), d = motion ? 700 : 0;
+    const step = (t) => {
+      const u = d ? Math.min(1, (t - t0) / d) : 1, n = Math.round(end * (1 - Math.pow(1 - u, 4)));
+      big.innerHTML = `${n.toLocaleString('fr-FR')}<small>${s[2]}</small>`;
+      if (u < 1) tick = requestAnimationFrame(step);
+    };
+    tick = requestAnimationFrame(step);
+  });
+  // les chiffres défilent seuls tant que personne n'y touche
+  let auto = 0;
+  const timer = setInterval(() => st.set(auto = (auto + 1) % stats.length), 2600);
+  st.btns.forEach((b) => ['click', 'mouseenter', 'focus'].forEach((e) => b.addEventListener(e, () => clearInterval(timer))));
+
+  const sets = [
+    ['Openspace', [['openspace', "L'openspace d'Orbis Conseil, six services sur un plateau"], ['dialogue-collegue', 'Interroger un collègue et vérifier son badge'], ['incident-imprimante', "Incident imprévu : l'imprimante fume"], ['appel-telephonique', "Appel d'un collègue pressé, réponses à choix"], ['salle-reunion', 'La salle de réunion Atlas, occupée'], ['cafeteria', 'La cafétéria, pour la pause entre deux tickets']]],
+    ['OrbisOS', [['servicedesk', 'Ticket qualifié dans ServiceDesk (catégorie, priorité, SLA)'], ['powershell', 'Terminal PowerShell simulé : Get-ADUser, Unlock-ADAccount'], ['cisco', 'CLI Cisco IOS sur le switch cœur'], ['console-ad', 'Console Active Directory'], ['orbis-chat', "Orbis Chat : diagnostic avec l'utilisatrice"], ['score-ticket', 'Ticket clos : score détaillé et satisfaction']]],
+    ['Progression', [['ecran-titre', "Écran titre, l'openspace en fond"], ['succes', '15 succès à débloquer et classement local'], ['jour-2', 'Journée 2 : tickets plus durs, sans tutoriel'], ['tactile', 'Commandes tactiles pour jouer sur téléphone'], ['intro', "Cinématique d'arrivée dans l'openspace"], ['deroule-journee', 'Déroulé de la journée, étape par étape']]],
+  ];
+  const mainImg = $('#main-img'), mainCap = $('#main-cap'), thumbs = $('#thumbs'), tabs = $('#tabs');
+  const showShot = ([f, c]) => { mainImg.src = `img/${f}.webp`; mainImg.alt = c; mainCap.textContent = c; mainImg.style.animation = 'none'; mainImg.offsetWidth; mainImg.style.animation = ''; };
+  const showSet = (k) => {
+    tabs.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-selected', i === k));
+    const shots = sets[k][1];
+    thumbs.innerHTML = shots.map(([f, c], i) => `<button type="button" aria-pressed="${i === 0}" aria-label="${c}"><img src="img/${f}.webp" alt="" loading="lazy"></button>`).join('');
+    [...thumbs.children].forEach((b, i) => b.addEventListener('click', () => { [...thumbs.children].forEach((x) => x.setAttribute('aria-pressed', x === b)); showShot(shots[i]); }));
+    showShot(shots[0]);
+  };
+  tabs.innerHTML = sets.map(([n], i) => `<li><button type="button" role="tab">0${i + 1} <b>${n}</b></button></li>`).join('');
+  tabs.querySelectorAll('button').forEach((b, i) => b.addEventListener('click', () => showSet(i)));
+  showSet(0);
+
+  // compétences : la ligne au centre de l'écran s'allume
+  const lines = [...document.querySelectorAll('#skills li')];
+  const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && lines.forEach((l) => l.classList.toggle('on', l === e.target))), { rootMargin: '-45% 0px -45% 0px' });
+  lines.forEach((l) => io.observe(l));
+  lines[0].classList.add('on');
+
+  // bande-annonce muette en boucle ; le bouton la relance avec le son
+  const v = $('#trailer'), snd = $('#sound');
+  if (motion) v.play().catch(() => {});
+  snd.addEventListener('click', () => { v.muted = false; v.loop = false; v.currentTime = 0; v.controls = true; v.play(); snd.hidden = true; });
 }
 </script>
 </body>
