@@ -114,7 +114,8 @@ code,.mono{font-family:var(--mono);font-size:.88em}
 /* le badge : carte au format CB, reflet holographique qui suit la souris, inclinaison en 3D quand on le déplace */
 .badge{position:absolute;left:50%;top:56%;width:216px;height:340px;margin:-170px 0 0 -108px;border:0;padding:0;border-radius:14px;background:#fbfcfd;color:var(--text);text-align:left;box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 30px 60px -12px rgba(0,0,0,.6);pointer-events:auto;cursor:grab;touch-action:none;overflow:hidden;
   transform:perspective(900px) translate(var(--bx,0px),var(--by,0px)) rotate(var(--br,-4deg)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--bs,1));transition:transform 600ms var(--ease),opacity 400ms;animation:sway 3.6s ease-in-out infinite}
-.badge.drag{cursor:grabbing;transition:transform 80ms linear;animation:none}
+.badge.drag{cursor:grabbing;transition:opacity 400ms;animation-play-state:paused;will-change:transform}
+.badge.drag .holo{transition:none}
 @keyframes sway{50%{rotate:3deg}}
 .badge .hd{display:flex;align-items:center;gap:8px;height:64px;padding:18px 16px 0;background:linear-gradient(135deg,#2aa1ad,#0f7ad8);color:#fff;font-weight:800;letter-spacing:.12em;font-size:12.5px;clip-path:polygon(0 0,100% 0,100% 78%,0 100%)}
 .badge .slot{position:absolute;left:50%;top:7px;width:40px;height:7px;margin-left:-20px;border-radius:4px;background:rgba(14,20,27,.35)}
@@ -246,8 +247,8 @@ td.n{font-family:var(--mono);font-size:13px;color:var(--muted)}
 .tile span{font-size:13px;color:var(--muted)}
 .tile.ok strong{color:var(--green)}
 .pipe{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:2px}
-.pipe li{display:grid;grid-template-columns:auto 7.5em minmax(0,1fr);gap:12px;align-items:baseline;padding:9px 0;border-bottom:1px dashed var(--rule);font-size:14.5px}
-.pipe li::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(48,164,108,.18)}
+.pipe li{display:grid;grid-template-columns:28px 7.5em minmax(0,1fr);gap:12px;align-items:center;padding:9px 0;border-bottom:1px dashed var(--rule);font-size:14.5px}
+.pipe li img{width:28px;height:28px;border-radius:7px;display:block}
 .pipe b{font-weight:600}
 .pipe span{color:var(--muted)}
 
@@ -461,12 +462,12 @@ dialog img{max-height:78vh;width:auto;margin:auto;background:#000}
     <div class="body">
       <h2>Fabrication</h2>
       <ul class="pipe">
-        <li><b>Figma</b><span>Maquettes d'OrbisOS et guide de style</span></li>
-        <li><b>Blender</b><span>Niveau généré en Python, sans modélisation à la main</span></li>
-        <li><b>glTF</b><span>Collisions et objets interactifs exportés</span></li>
-        <li><b>Three.js</b><span>Rendu temps réel, écrans dessinés en direct</span></li>
-        <li><b>Moteur ITIL</b><span>Simulation pure, scénarios rejoués par les tests</span></li>
-        <li><b>GitHub Actions</b><span>40 tests et build à chaque modification</span></li>
+        <li><img src="img/logos/figma.svg" alt="" width="28" height="28"><b>Figma</b><span>Maquettes d'OrbisOS et guide de style</span></li>
+        <li><img src="img/logos/blender.svg" alt="" width="28" height="28"><b>Blender</b><span>Niveau généré en Python, sans modélisation à la main</span></li>
+        <li><img src="img/logos/gltf.svg" alt="" width="28" height="28"><b>glTF</b><span>Collisions et objets interactifs exportés</span></li>
+        <li><img src="img/logos/threejs.svg" alt="" width="28" height="28"><b>Three.js</b><span>Rendu temps réel, écrans dessinés en direct</span></li>
+        <li><img src="img/logos/itil.svg" alt="" width="28" height="28"><b>Moteur ITIL</b><span>Simulation pure, scénarios rejoués par les tests</span></li>
+        <li><img src="img/logos/github-actions.svg" alt="" width="28" height="28"><b>GitHub Actions</b><span>40 tests et build à chaque modification</span></li>
       </ul>
       <div class="tiles">
         <div class="tile"><strong>5&nbsp;100</strong><span>lignes de Python</span></div>
@@ -572,21 +573,41 @@ dialog img{max-height:78vh;width:auto;margin:auto;background:#000}
   let bs = null;
   const toReader = () => { const b = badge.getBoundingClientRect(), r = reader.querySelector('.pad').getBoundingClientRect(); const bx = parseFloat(badge.style.getPropertyValue('--bx')) || 0, by = parseFloat(badge.style.getPropertyValue('--by')) || 0;
     const sc = .5, bw = badge.offsetWidth; badge.style.setProperty('--bs', sc); badge.style.setProperty('--bx', bx + r.left - bw * sc * .35 - (b.left + b.width / 2) + 'px'); badge.style.setProperty('--by', by + r.top + r.height / 2 - (b.top + b.height / 2) + 'px'); badge.style.setProperty('--br', '0deg'); badge.style.setProperty('--rx', '0deg'); badge.style.setProperty('--ry', '0deg'); };
-  badge.addEventListener('pointerdown', (e) => { if (entered || scanning) return; bs = { x: e.clientX, y: e.clientY, lx: e.clientX, moved: false }; badge.setPointerCapture(e.pointerId); badge.classList.add('drag', 'free'); lan.classList.add('off'); });
-  badge.addEventListener('pointermove', (e) => {
-    const r0 = badge.getBoundingClientRect(); badge.style.setProperty('--mx', ((e.clientX - r0.left) / r0.width * 100).toFixed(0) + '%');
-    if (!bs) return; const dx = e.clientX - bs.x, dy = e.clientY - bs.y, vx = e.clientX - bs.lx; bs.lx = e.clientX; if (Math.hypot(dx, dy) > 6) bs.moved = true;
+  // glisser fluide au doigt : une seule mise à jour par image, pas de transition pendant le geste, lecteur mesuré une fois
+  let braf = 0, rr = null, wasHot = false;
+  const paintBadge = () => {
+    braf = 0; if (!bs) return;
+    const dx = bs.cx - bs.x, dy = bs.cy - bs.y;
+    bs.ry += (Math.max(-25, Math.min(25, bs.vx * 1.4)) - bs.ry) * .35; bs.vx *= .6;
     badge.style.setProperty('--bx', dx + 'px'); badge.style.setProperty('--by', dy + 'px'); badge.style.setProperty('--br', '0deg');
-    badge.style.setProperty('--ry', Math.max(-25, Math.min(25, vx * 1.4)) + 'deg'); badge.style.setProperty('--rx', '8deg');
-    const r = reader.getBoundingClientRect(), hot = e.clientX > r.left - 70 && e.clientX < r.right + 70 && e.clientY > r.top - 90 && e.clientY < r.bottom + 90;
-    reader.classList.toggle('hot', hot); $('#rtxt').textContent = hot ? 'Relâchez pour badger' : 'Présentez votre badge';
+    badge.style.setProperty('--ry', bs.ry.toFixed(1) + 'deg'); badge.style.setProperty('--rx', '8deg');
+    const hot = bs.cx > rr.left - 70 && bs.cx < rr.right + 70 && bs.cy > rr.top - 90 && bs.cy < rr.bottom + 90;
+    if (hot !== wasHot) { wasHot = hot; reader.classList.toggle('hot', hot); $('#rtxt').textContent = hot ? 'Relâchez pour badger' : 'Présentez votre badge'; }
+    if (Math.abs(bs.ry) > .2) braf = requestAnimationFrame(paintBadge);
+  };
+  badge.addEventListener('pointerdown', (e) => {
+    if (entered || scanning || bs) return; e.preventDefault();
+    rr = reader.getBoundingClientRect(); wasHot = false;
+    bs = { x: e.clientX, y: e.clientY, cx: e.clientX, cy: e.clientY, lx: e.clientX, vx: 0, ry: 0, moved: false, id: e.pointerId };
+    badge.setPointerCapture(e.pointerId); badge.classList.add('drag', 'free'); lan.classList.add('off');
   });
-  badge.addEventListener('pointerup', () => {
-    if (!bs) return; badge.classList.remove('drag');
-    if (!bs.moved || reader.classList.contains('hot')) scan();
+  badge.addEventListener('pointermove', (e) => {
+    if (e.pointerType === 'mouse' && !bs) { const r0 = badge.getBoundingClientRect(); badge.style.setProperty('--mx', ((e.clientX - r0.left) / r0.width * 100).toFixed(0) + '%'); }
+    if (!bs || e.pointerId !== bs.id) return;
+    bs.vx += e.clientX - bs.lx; bs.lx = e.clientX; bs.cx = e.clientX; bs.cy = e.clientY;
+    if (Math.hypot(bs.cx - bs.x, bs.cy - bs.y) > 6) bs.moved = true;
+    if (!braf) braf = requestAnimationFrame(paintBadge);
+  });
+  const release = (e, cancel) => {
+    if (!bs || e.pointerId !== bs.id) return;
+    cancelAnimationFrame(braf); braf = 0; badge.classList.remove('drag');
+    if (!cancel && (!bs.moved || reader.classList.contains('hot'))) scan();
     else { ['--bx', '--by', '--br', '--rx', '--ry'].forEach((k) => badge.style.removeProperty(k)); badge.classList.remove('free'); lan.classList.remove('off'); $('#rtxt').textContent = 'Présentez votre badge'; }
-    reader.classList.remove('hot'); bs = null;
-  });
+    reader.classList.remove('hot'); wasHot = false; bs = null;
+  };
+  badge.addEventListener('pointerup', (e) => release(e, false));
+  badge.addEventListener('pointercancel', (e) => release(e, true));
+  badge.addEventListener('lostpointercapture', (e) => release(e, true));
   // retour au badge : on remonte en haut et on referme les portes
   $('#relock').addEventListener('click', () => {
     scrollTo({ top: 0, behavior: 'instant' }); entered = scanning = false;
