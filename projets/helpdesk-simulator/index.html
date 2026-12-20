@@ -435,7 +435,8 @@ dialog img{max-height:78vh;width:auto;margin:auto;background:#000}
       <h2>Le principe</h2>
       <p class="lead">Chaque ticket est validé sur l'état réel du système simulé.</p>
       <p class="goal">Projet personnel pour progresser en support informatique.</p>
-      <ul class="facts"><li><b>19</b> tickets</li><li><b>20</b> collègues</li><li><b>7</b> outils d'admin</li><li><b>2</b> journées</li></ul>
+      <ul class="facts"><li><b>25</b> tickets</li><li><b>3</b> journées</li><li><b>3</b> difficultés</li><li><b>7</b> outils d'admin</li></ul>
+      <p class="goal">Version 9.0 : Jour 3 « l'audit », garde libre sans fin, difficulté Stagiaire / Normal / Senior, indice « Pas à pas », version anglaise, mode daltonien et réglages graphiques.</p>
     </div>
   </section>
 
@@ -465,19 +466,20 @@ dialog img{max-height:78vh;width:auto;margin:auto;background:#000}
         <li><b>glTF</b><span>Collisions et objets interactifs exportés</span></li>
         <li><b>Three.js</b><span>Rendu temps réel, écrans dessinés en direct</span></li>
         <li><b>Moteur ITIL</b><span>Simulation pure, scénarios rejoués par les tests</span></li>
+        <li><b>GitHub Actions</b><span>40 tests et build à chaque modification</span></li>
       </ul>
       <div class="tiles">
         <div class="tile"><strong>5&nbsp;100</strong><span>lignes de Python</span></div>
-        <div class="tile"><strong>8&nbsp;700</strong><span>lignes de JavaScript</span></div>
+        <div class="tile"><strong>13&nbsp;500</strong><span>lignes de JavaScript</span></div>
         <div class="tile"><strong>≈&nbsp;250</strong><span>objets dans le niveau</span></div>
-        <div class="tile ok"><strong>17/17</strong><span>tests au vert</span></div>
+        <div class="tile ok"><strong>40/40</strong><span>tests au vert</span></div>
       </div>
     </div>
   </section>
 
   <section class="gal" id="captures" aria-label="Captures du jeu">
     <div class="gst">
-      <div class="ghead"><h2>Captures</h2><div class="gnav"><span class="gcount"><b id="gi">01</b> / 19</span><button type="button" id="gprev" aria-label="Photo précédente">←</button><button type="button" id="gnext" aria-label="Photo suivante">→</button></div></div>
+      <div class="ghead"><h2>Captures</h2><div class="gnav"><span class="gcount"><b id="gi">01</b> / 20</span><button type="button" id="gprev" aria-label="Photo précédente">←</button><button type="button" id="gnext" aria-label="Photo suivante">→</button></div></div>
       <div class="dragger" id="dragger" tabindex="0" aria-roledescription="carrousel" aria-label="Captures du jeu : faites glisser pour parcourir"><div class="dtrack" id="dtrack"></div></div>
       <div class="dbar"><i id="dbar"></i></div>
     </div>
@@ -502,7 +504,7 @@ dialog img{max-height:78vh;width:auto;margin:auto;background:#000}
           <div class="art"><img class="lg" src="img/logos/threejs.svg" alt="" width="40" height="40"><b>Three.js</b><p>Rendu temps réel, contrôleur FPS, collisions, raycast, mini-carte</p></div>
           <div class="art"><img class="lg" src="img/logos/javascript.svg" alt="" width="40" height="40"><b>JavaScript</b><p>Moteur de simulation pur, testable sous Node, interface en DOM, Vite</p></div>
           <div class="art"><img class="lg" src="img/logos/figma.svg" alt="" width="40" height="40"><b>Figma</b><p>Maquettes de toutes les interfaces et guide de style</p></div>
-          <div class="art"><img class="lg" src="img/logos/gamedesign.svg" alt="" width="40" height="40"><b>Game design</b><p>Notation pédagogique, incidents imprévus, succès, son spatialisé</p></div>
+          <div class="art"><img class="lg" src="img/logos/gamedesign.svg" alt="" width="40" height="40"><b>Game design</b><p>Notation pédagogique, trois difficultés, garde libre, incidents imprévus, succès, accessibilité</p></div>
         </div>
       </div>
     </div>
@@ -518,7 +520,7 @@ dialog img{max-height:78vh;width:auto;margin:auto;background:#000}
 </main>
 <div class="shade" id="shade"></div>
 <div class="notifs" id="notifs" aria-live="polite"></div>
-<footer><span>Conçu et développé par <a href="https://arthur-rx99.github.io/">Arthur</a>, avec l'aide de Claude (Anthropic), pour progresser en support informatique</span><span>Projet de portfolio : entreprise, personnes et incidents fictifs.</span></footer>
+<footer><span>Conçu et développé par <a href="https://arthur-rx99.github.io/">Arthur</a>, avec l'aide de Claude (Anthropic), pour progresser en support informatique</span><span>Projet de portfolio : entreprise, personnes et incidents fictifs. © 2026 Arthur Roux, tous droits réservés.</span></footer>
 
 <nav class="task" aria-label="Sections">
   <svg class="start" viewBox="0 0 64 64" aria-hidden="true"><use href="#orbis"/></svg>
@@ -830,11 +832,11 @@ dialog img{max-height:78vh;width:auto;margin:auto;background:#000}
 
   // ---------- explorateur ----------
   const shots = [
-    ['entree', "L'entrée d'Orbis Conseil"], ['openspace', "L'openspace"], ['prise-de-fonction', 'OrbisOS, la prise de fonction'], ['ilots', 'Les îlots de la compta'],
-    ['servicedesk', 'Un ticket dans ServiceDesk'], ['dialogue-collegue', 'Interroger un collègue'], ['console-ad', 'La console Active Directory'], ['salle-reunion', 'La salle de réunion'],
-    ['powershell', 'Le terminal PowerShell'], ['coin-detente', 'Le coin détente'], ['incident-imprimante', "L'imprimante fume"], ['score-ticket', 'Ticket clos, score détaillé'],
-    ['cafeteria', "La cafét'"], ['orbis-chat', 'Orbis Chat'], ['service-it', 'Le bureau du service IT'], ['appel-telephonique', 'Un appel pressé'],
-    ['mur-vegetal', 'Le mur végétal'], ['succes', 'Quinze succès'], ['ecran-titre', "L'écran titre"],
+    ['entree', "L'entrée du service IT"], ['openspace', "L'openspace"], ['nouvelle-partie', 'Trois journées, garde libre et difficulté'], ['ilots', 'Les îlots'],
+    ['indice-pas-a-pas', "Jour 3 : l'indice « Pas à pas »"], ['dialogue-collegue', 'Interroger un collègue'], ['console-ad', 'La console Active Directory'], ['powershell', 'Le terminal PowerShell'],
+    ['cisco', 'La CLI Cisco du switch cœur'], ['orbis-chat', 'Orbis Chat'], ['score-ticket', 'Ticket clos, score détaillé'], ['verdict-audit', "Le verdict de l'audit"],
+    ['salle-serveurs', 'La salle serveurs'], ['salle-reunion', 'La salle de réunion'], ['cafeteria', "La cafét'"], ['incident-imprimante', "L'imprimante fume"],
+    ['appel-telephonique', 'Un appel pressé'], ['reglages', 'Graphismes et accessibilité'], ['version-anglaise', 'Aussi en anglais'], ['ecran-titre', "L'écran titre"],
   ];
   // galerie à glisser : inertie, inclinaison selon la vitesse, parallaxe des images, curseur « Glisser »
   const gal = $('#captures'), drg = $('#dragger'), dtrack = $('#dtrack'), N = shots.length;
