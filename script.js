@@ -74,14 +74,27 @@ function initFond() {
   }
 }
 
-function dessinerFond(t) {
-  // pendant l'intro, le fond est caché : on ne dessine pas (l'intro reste fluide)
-  if (document.documentElement.classList.contains("intro-on")) { requestAnimationFrame(dessinerFond); return; }
-  ctx.clearRect(0, 0, largeur, hauteur);
-  // le fond suit le thème : vert phosphore sur la nuit, vert encre sur le papier
+// le fond suit le thème : vert phosphore sur la nuit, vert encre sur le papier
+function lireTheme() {
   const sombre = document.documentElement.getAttribute("data-theme") === "sombre";
   VERT = sombre ? "52, 211, 153" : "8, 112, 74";
   TEXTE = sombre ? "240, 247, 243" : "15, 26, 21";
+}
+lireTheme();
+
+// Le fond ne tourne que s'il se voit : haut de page à l'écran et onglet ouvert.
+// Avant, il se redessinait 60 fois par seconde même quand on lisait le bas de la page.
+let heroVisible = true, boucle = 0;
+function lancerFond() {
+  if (!boucle && heroVisible && !document.hidden) boucle = requestAnimationFrame(dessinerFond);
+}
+
+function dessinerFond(t) {
+  boucle = 0;
+  // pendant l'intro, le fond est caché : on ne dessine pas (l'intro reste fluide)
+  if (document.documentElement.classList.contains("intro-on")) { if (!calme) lancerFond(); return; }
+  if (!heroVisible || document.hidden) return;
+  ctx.clearRect(0, 0, largeur, hauteur);
 
   // Sans souris, le scanner suit une boucle lente
   if (!sourisActive) {
@@ -178,7 +191,7 @@ function dessinerFond(t) {
   ctx.moveTo(scanner.x, scanner.y + 3); ctx.lineTo(scanner.x, scanner.y + 8);
   ctx.stroke();
 
-  if (!calme) requestAnimationFrame(dessinerFond);
+  if (!calme) lancerFond();
 }
 
 hero.addEventListener("pointermove", (e) => {
@@ -207,9 +220,14 @@ if ("ResizeObserver" in window) {
   }).observe(hero);
 }
 // sans animation, le fond n'est dessiné qu'une fois : on le redessine au changement de thème
-document.addEventListener("changement-theme", () => { if (calme) requestAnimationFrame(dessinerFond); });
+document.addEventListener("changement-theme", () => { lireTheme(); if (calme) requestAnimationFrame(dessinerFond); });
+new IntersectionObserver(([e]) => {
+  heroVisible = e.isIntersecting;
+  if (!calme) lancerFond(); else if (heroVisible) requestAnimationFrame(dessinerFond);
+}).observe(hero);
+document.addEventListener("visibilitychange", () => { if (!calme) lancerFond(); });
 initFond();
-requestAnimationFrame(dessinerFond);
+if (!calme) lancerFond();
 
 // ===== Atouts : un petit terminal à onglets =====
 const atouts = document.getElementById("atouts");
@@ -263,7 +281,13 @@ const burger = document.getElementById("burger");
 const menu = document.getElementById("menu");
 const liens = menu.querySelectorAll("a");
 
-window.addEventListener("scroll", () => nav.classList.toggle("scrolled", window.scrollY > 50));
+let navDefilee = null;
+const majNav = () => {
+  const d = window.scrollY > 50;
+  if (d !== navDefilee) { navDefilee = d; nav.classList.toggle("scrolled", d); }
+};
+window.addEventListener("scroll", majNav, { passive: true });
+majNav();
 
 burger.addEventListener("click", () => {
   burger.classList.toggle("open");
@@ -296,8 +320,17 @@ const obsReveal = new IntersectionObserver((entries) => {
 document.querySelectorAll(".reveal").forEach((el) => obsReveal.observe(el));
 
 // ===== Vidéo de Mon Frigo Chef : pas de lecture automatique si l'utilisateur préfère moins d'animations =====
+// Ailleurs, elles ne tournent que quand on les voit (deux vidéos décodées en continu hors écran faisaient ramer le défilement).
+const obsVideo = new IntersectionObserver((entries) => {
+  entries.forEach((e) => {
+    if (e.isIntersecting) e.target.play().catch(() => {}); else e.target.pause();
+  });
+}, { rootMargin: "100px 0px" });
 document.querySelectorAll(".project-video video").forEach((v) => {
-  if (calme) { v.removeAttribute("autoplay"); v.pause(); v.controls = true; }
+  if (calme) { v.removeAttribute("autoplay"); v.pause(); v.controls = true; return; }
+  v.removeAttribute("autoplay");
+  v.pause();
+  obsVideo.observe(v);
 });
 
 // ===== Filtres des projets =====
@@ -436,11 +469,22 @@ document.querySelectorAll(".recit").forEach((recit) => {
   // la scène fixe seulement sur grand écran ; sur téléphone, défilement classique
   const grand = matchMedia("(min-width: 821px)");
   recit.style.setProperty("--n", n);
+  const barreP = document.createElement("span");
+  barreP.className = "recit-barre";
+  barreP.setAttribute("aria-hidden", "true");
+  scene.appendChild(barreP);
+  // ce qui zoome ou pivote dans chaque étape : on lui donne --t directement
+  const mobiles = etapes.map((e) => [...e.querySelectorAll(".etape-fond > img, .fond-carte, .fond-portrait, .medaille-maf")]);
+  let tPrec = -1, pPrec = "";
   let actuelle = -1, prevu = false;
   const appliquer = () => {
     document.documentElement.classList.toggle("recit-on", grand.matches);
     actuelle = -1;
-    if (!grand.matches) etapes.forEach((e) => { e.classList.remove("on"); e.style.removeProperty("--t"); });
+    if (!grand.matches) {
+      etapes.forEach((e) => e.classList.remove("on", "proche"));
+      mobiles.flat().forEach((m) => m.style.removeProperty("--t"));
+      tPrec = -1;
+    }
     demander();
   };
   const maj = () => {
@@ -451,11 +495,17 @@ document.querySelectorAll(".recit").forEach((recit) => {
     const p = Math.min(1, Math.max(0, -r.top / course));
     const pos = Math.min(n - 0.001, p * n);
     const i = Math.floor(pos);
-    scene.style.setProperty("--p", p.toFixed(4));
-    etapes[i].style.setProperty("--t", (pos - i).toFixed(3));
+    const pTxt = p.toFixed(4);
+    if (pTxt !== pPrec) { pPrec = pTxt; barreP.style.transform = `scaleX(${pTxt})`; }
+    const t = (pos - i).toFixed(3);
+    if (i !== actuelle || t !== tPrec) { tPrec = t; mobiles[i].forEach((m) => m.style.setProperty("--t", t)); }
     if (i !== actuelle) {
       actuelle = i;
-      etapes.forEach((e, k) => e.classList.toggle("on", k === i));
+      etapes.forEach((e, k) => {
+        e.classList.toggle("on", k === i);
+        // seules l'étape affichée et ses voisines restent peintes (fondu d'entrée et de sortie)
+        e.classList.toggle("proche", Math.abs(k - i) <= 1);
+      });
       boutons.forEach((b) => b.classList.toggle("on", +b.dataset.etape === i));
       if (num) num.textContent = String(i + 1).padStart(2, "0");
     }
