@@ -152,8 +152,7 @@ p { text-wrap: pretty; }
   border-radius: var(--rayon);
   font: 500 0.92rem/1 var(--mono);
   color: var(--texte);
-  background: rgba(15, 26, 21, 0.55);
-  backdrop-filter: blur(6px);
+  background: rgba(15, 26, 21, 0.78);
   transition: border-color 200ms var(--ease-out), color 200ms var(--ease-out), transform 160ms var(--ease-out);
 }
 .btn-cmd .prompt { color: var(--vert); }
@@ -213,8 +212,7 @@ kbd {
   padding-top: 10px;
   padding-bottom: 10px;
   color: var(--encre);
-  background: rgba(231, 235, 228, 0.9);
-  backdrop-filter: blur(12px) saturate(1.2);
+  background: rgba(231, 235, 228, 0.96);
   box-shadow: 0 1px 0 var(--filet);
 }
 .logo { font: 600 1.25rem var(--mono); color: inherit; letter-spacing: -0.02em; }
@@ -737,8 +735,10 @@ kbd {
 }
 .fond-bts .fond-mot { -webkit-text-stroke-color: rgba(52, 211, 153, 0.45); }
 .etape-actuelle .etape-chap span { position: relative; }
-.etape-actuelle .etape-chap::before { content: ""; order: 1; width: 8px; height: 8px; border-radius: 50%; background: var(--vert); box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.25); animation: pouls 2.4s var(--ease-out) infinite; }
-@keyframes pouls { 50% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); } }
+.etape-actuelle .etape-chap::before { content: ""; order: 1; width: 8px; height: 8px; border-radius: 50%; background: var(--vert); box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.25); }
+/* le pouls : un anneau qui grandit et s'efface (transform + opacity, sans repeindre la scène) */
+.etape-actuelle .etape-chap::after { content: ""; order: 2; flex: none; width: 8px; height: 8px; margin-left: -22px; border-radius: 50%; box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.5); opacity: 0; pointer-events: none; animation: pouls 2.4s var(--ease-out) infinite; }
+@keyframes pouls { 0% { opacity: 1; transform: scale(1); } 50%, 100% { opacity: 0; transform: scale(1.9); } }
 
 .recit-rail, .recit-compteur { display: none; }
 
@@ -749,6 +749,9 @@ kbd {
 .recit-on .etape-fond { opacity: 0; transition: opacity 900ms var(--ease-out); }
 .recit-on .etape.on .etape-fond { opacity: 1; }
 .recit-on .etape.on { pointer-events: auto; }
+/* chaque fond qui zoome ou pivote au défilement est déplacé par la carte graphique, sans repeindre la photo */
+.recit-on .etape-fond, .recit-on .etape-fond > img, .recit-on .fond-carte, .recit-on .fond-portrait, .recit-on .medaille-maf { will-change: transform, opacity; }
+.recit-on .etape:not(.on):not(.proche) .etape-fond { visibility: hidden; }
 /* le texte : chaque ligne monte, l'une après l'autre */
 .recit-on .etape-texte > * { opacity: 0; transform: translateY(34px); transition: opacity 500ms ease, transform 700ms var(--ease-out); }
 .recit-on .etape.on .etape-texte > * { opacity: 1; transform: none; }
@@ -796,15 +799,17 @@ kbd {
 }
 .recit-num { color: #f2f4ef; font-size: 1.6rem; }
 /* fine barre de progression en haut de la scène */
-.recit-on .recit-scene::after {
-  content: "";
+.recit-barre { display: none; }
+.recit-on .recit-barre {
+  display: block;
   position: absolute;
   left: 0; bottom: 0;
   z-index: 2;
   width: 100%; height: 3px;
   background: var(--vert);
   transform-origin: left;
-  transform: scaleX(var(--p, 0));
+  transform: scaleX(0);
+  will-change: transform;
 }
 
 .recit + .cv-banner { margin-top: 72px; }
@@ -834,7 +839,7 @@ kbd {
   .fond-carte { right: calc(var(--bord) + 150px); width: clamp(260px, 32vw, 400px); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .etape-actuelle .etape-chap::before { animation: none; }
+  .etape-actuelle .etape-chap::after { animation: none; display: none; }
 }
 
 /* Bandeau CV : un retour à l'écran */
@@ -1704,7 +1709,7 @@ html[data-theme="sombre"] .btn { background: var(--vert); color: var(--nuit); }
 html[data-theme="sombre"] .btn::before { background: var(--titre); }
 html[data-theme="sombre"] .filter.active { background: var(--vert); color: var(--nuit); box-shadow: 0 0 14px -4px rgba(52, 211, 153, 0.7); }
 html[data-theme="sombre"] .filter:hover { background: rgba(52, 211, 153, 0.08); }
-html[data-theme="sombre"] .nav.scrolled { background: rgba(7, 13, 10, 0.86); box-shadow: 0 1px 0 var(--filet); }
+html[data-theme="sombre"] .nav.scrolled { background: rgba(7, 13, 10, 0.95); box-shadow: 0 1px 0 var(--filet); }
 /* cartes blanches → cartes de nuit */
 html[data-theme="sombre"] .form input,
 html[data-theme="sombre"] .form textarea { background: var(--papier); border-color: rgba(52, 211, 153, 0.22); }
@@ -1747,7 +1752,7 @@ html:not([data-theme="sombre"]) .fiche > div + div { border-color: var(--filet);
 /* bouton principal de l'accueil : encre, surligné en vert phosphore au survol */
 html:not([data-theme="sombre"]) .hero .btn-clair { background: var(--encre); color: var(--papier-3); }
 html:not([data-theme="sombre"]) .hero .btn-clair::before { background: #34d399; }
-html:not([data-theme="sombre"]) .btn-cmd { background: rgba(255, 255, 255, 0.55); border-color: var(--filet-fort); }
+html:not([data-theme="sombre"]) .btn-cmd { background: rgba(255, 255, 255, 0.82); border-color: var(--filet-fort); }
 html:not([data-theme="sombre"]) .nav-term:hover,
 html:not([data-theme="sombre"]) .nav-term:hover .nav-term-icone,
 html:not([data-theme="sombre"]) .atout-tab[aria-selected="true"],
