@@ -613,7 +613,7 @@ dialog img{max-height:78vh;width:auto;margin:auto;background:#000}
     scrollTo({ top: 0, behavior: 'instant' }); entered = scanning = false;
     doors.classList.remove('ok', 'open'); reader.classList.remove('read', 'hot'); badge.classList.remove('read', 'free', 'drag'); lan.classList.remove('off');
     ['--bx', '--by', '--bs', '--br', '--rx', '--ry'].forEach((k) => badge.style.removeProperty(k));
-    $('#cue').classList.remove('on'); hero.classList.remove('in'); $('#rtxt').textContent = 'Présentez votre badge'; frame(); badge.focus({ preventScroll: true });
+    $('#cue').classList.remove('on'); hero.classList.remove('in'); $('#rtxt').textContent = 'Présentez votre badge'; frame(true); badge.focus({ preventScroll: true });
   });
   badge.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); scan(); } });
 
@@ -639,31 +639,45 @@ dialog img{max-height:78vh;width:auto;margin:auto;background:#000}
     const sw = Math.max(...xs) - Math.min(...xs), sh = Math.max(...ys) - Math.min(...ys);
     mon.style.transform = homo(1280, 720, q);
     Object.assign($('#fg').style, { left: FG[0] * k0 + 'px', top: FG[1] * k0 + 'px', width: FG[2] * k0 + 'px', height: FG[3] * k0 + 'px' });
-    G = { c: [ox + mx, oy + my], v: [vw / 2, vh / 2], k: Math.max(vw / sw, vh / sh) * 1.04 };
+    G = { c: [ox + mx, oy + my], v: [vw / 2, vh / 2], k: Math.max(vw / sw, vh / sh) * 1.04, span: Math.max(1, intro.offsetHeight - vh), w: vw, h: vh };
   };
   const ease = (t) => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-  const frame = () => {
-    const span = intro.offsetHeight - innerHeight, q = Math.max(0, Math.min(1, scrollY / span));
+  // la plongée suit le défilement avec un léger amorti : sur iPhone, les à-coups du défilement ne se voient plus
+  let qs = 0, qt = 0, last = 0, moving = false;
+  const mtxt = $('#mtxt');
+  const target = () => Math.max(0, Math.min(1, scrollY / G.span));
+  const frame = (snap) => {
+    qt = target(); if (snap === true) qs = qt;
     if (scrollY > 8 && !entered) enter();
+    const q = qs;
     const e = ease(Math.min(1, q / .78)), k = Math.pow(G.k, e);
     const tx = G.c[0] + (G.v[0] - G.c[0]) * e, ty = G.c[1] + (G.v[1] - G.c[1]) * e;
     zoom.style.transform = `translate(${tx + par[0] * (1 - e)}px,${ty + par[1] * (1 - e)}px) scale(${k}) translate(${-G.c[0]}px,${-G.c[1]}px)`;
     const hf = Math.max(0, 1 - q / .12); hero.style.opacity = entered ? hf : 0; hero.style.transform = `translateY(${-q * 300}px)`; fx.style.opacity = 1 - Math.min(1, e * 1.6);
-    $('#mtxt').style.opacity = 1 - Math.max(0, Math.min(1, (e - .55) / .3));
+    mtxt.style.opacity = 1 - Math.max(0, Math.min(1, (e - .55) / .3)); fx.style.visibility = e > .62 ? 'hidden' : '';
     const l = Math.max(0, Math.min(1, (q - .72) / .18));
     lockEl.style.opacity = l; lockEl.style.visibility = l > 0 ? 'visible' : 'hidden'; zoom.style.opacity = 1 - l;
     cue.style.opacity = q > .04 ? 0 : '';
     document.body.classList.toggle('desked', q >= .9);
   };
   let raf = 0;
-  const onScroll = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; frame(); }); };
+  const diveTick = (t) => {
+    raf = 0; const dt = last ? Math.min(64, t - last) : 16; last = t;
+    qt = target(); const d = qt - qs;
+    qs = Math.abs(d) < .0004 ? qt : qs + d * (1 - Math.pow(.78, dt / 16.7));
+    frame();
+    if (qs !== qt) raf = requestAnimationFrame(diveTick);
+    else { last = 0; if (moving) { moving = false; zoom.style.willChange = ''; } } // à l'arrêt : l'image est redessinée nette
+  };
+  const onScroll = () => { if (!moving) { moving = true; zoom.style.willChange = 'transform'; } if (!raf) raf = requestAnimationFrame(diveTick); };
   // légère parallaxe à la souris : la scène bouge à l'opposé du pointeur, la lumière dans le même sens
   addEventListener('pointermove', (ev) => { if (ev.pointerType !== 'mouse' || !motion || scrollY > innerHeight) return; par[0] = (innerWidth / 2 - ev.clientX) * .018; par[1] = (innerHeight / 2 - ev.clientY) * .018; fx.style.translate = `${-par[0] * .8}px ${-par[1] * .8}px`; onScroll(); });
   // poussière dans les rayons de soleil
   const dust = $('#dust'), dc = dust.getContext('2d'), motes = Array.from({ length: 70 }, () => [Math.random(), Math.random(), .4 + Math.random() * 1.6, Math.random() * 6.28]);
   const drawDust = (t) => {
-    if (scrollY < innerHeight * 1.2 && motion) {
-      const w = dust.width = dust.clientWidth, h = dust.height = dust.clientHeight; dc.clearRect(0, 0, w, h);
+    if (scrollY < innerHeight * .25 && motion) {
+      if (dust.width !== dust.clientWidth || dust.height !== dust.clientHeight) { dust.width = dust.clientWidth; dust.height = dust.clientHeight; }
+      const w = dust.width, h = dust.height; dc.clearRect(0, 0, w, h);
       for (const m of motes) { m[0] += .00012 * m[2]; m[1] -= .00006 * m[2]; if (m[0] > 1) m[0] = 0; if (m[1] < 0) m[1] = 1;
         const x = m[0] * w, y = m[1] * h + Math.sin(t / 1600 + m[3]) * 8, a = .25 + .35 * Math.sin(t / 900 + m[3]) ** 2;
         dc.fillStyle = `rgba(255,244,214,${a})`; dc.beginPath(); dc.arc(x, y, m[2], 0, 6.28); dc.fill(); }
@@ -671,7 +685,7 @@ dialog img{max-height:78vh;width:auto;margin:auto;background:#000}
     requestAnimationFrame(drawDust);
   };
   if (motion) requestAnimationFrame(drawDust);
-  if (motion) { layout(); frame(); addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', () => { layout(); frame(); }); }
+  if (motion) { layout(); frame(true); addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', () => { const vh = intro.querySelector('.stage').clientHeight; if (innerWidth !== G.w || Math.abs(vh - G.h) > 1) { layout(); frame(true); } }); }
   else { entered = true; layout(); zoom.style.opacity = 0; document.body.classList.add('desked'); }
   const wall = $('#wall'); if (motion) wall.play().catch(() => {});
 
