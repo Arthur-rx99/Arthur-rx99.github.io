@@ -1,246 +1,61 @@
 /* =========================================================
-   INTRO : survol en diagonale → arrivée face au grand écran → plongée dedans.
-   La vitre affiche une copie de l'accueil, réduite à l'échelle ;
-   en fin de plongée la vitre recouvre la page et la copie tombe
-   exactement sur la vraie page, qui prend le relais sans raccord.
+   INTRO 3D : la caméra tourne autour du bureau puis plonge dans l'écran.
+   La scène (intro3d/) est modélisée et éclairée dans Blender : la lumière est
+   déjà calculée dans les textures, il ne reste qu'à les afficher en WebGL.
+   Le canvas est posé AU-DESSUS d'une vraie copie de l'accueil et laisse un trou
+   à la place de la dalle : la page est donc réellement dans l'écran, et la fin
+   de la plongée la dépose pile sur la vraie page.
    Passer : clic, touche, molette, glisser, ou le bouton « Passer ».
+   Pour refaire la scène : scripts/intro-3d/.
    ========================================================= */
 (() => {
   const racine = document.documentElement;
   if (!racine.classList.contains("intro-on")) return;
   const intro = document.getElementById("intro");
-  if (!intro || !intro.animate) { terminer(); return; }
+  if (!intro || !intro.animate || !window.introScene) { terminer(); return; }
   intro.classList.add("intro-js");
+  const sombre = racine.dataset.theme === "sombre";
+
+  /* ----- repères de la scène, en mètres (mêmes valeurs que scripts/intro-3d/scene.py) ----- */
+  const DALLE = { l: 0.8, h: 0.5, y: 0.06, z: 1.145 };
+  const TASSE = [-0.6, -0.02, 0.825];
+  const ECHELLE = 6000;
 
   const cw = intro.clientWidth, H = intro.clientHeight;
   const portrait = cw / H < 1.15;
-
-  /* ----- géométrie -----
-     Ordinateur : la vitre a les proportions de la fenêtre (copie exacte).
-     Téléphone : vraie dalle 16:10 ; la page du téléphone est la bande centrale
-     de la vitre, que la plongée finit par remplir. */
-  let sw, sh;
-  if (portrait) { sw = Math.min(cw * 0.88, H * 0.55); sh = sw * 0.625; }
-  else { const s0 = 0.5; sw = cw * s0; sh = H * s0; }
-  const Z = Math.max(cw / sw, H / sh);           // zoom final de la plongée
-  const p = 1 / Z;                                // échelle de la page dans la vitre
-  const sx = (cw - sw) / 2, sy = (H - sh) / 2;   // vitre centrée
-  const b = Math.max(4, sw * 0.014);              // bordure fine
-  const menton = Math.max(11, sw * 0.045);         // menton avec <AR/> et voyant
-  const piedH = sh * 0.15, piedL = sw * 0.1;
-  const socleL = sw * 0.36, socleH = Math.max(4, sh * 0.022);
-  const bas = sy + sh + b + menton + piedH;       // haut du socle = surface du bureau
-  const clavierL = sw * 0.62, clavierH = sh * 0.13, clavierY = bas + socleH + sh * 0.06;
-  const horizon = sy + sh + b + menton + piedH * 0.15;
-  const decalage = ((sy - b) + clavierY + clavierH * 0.5) / 2 - H / 2;
-
-  /* ----- objets du bureau, dessinés en vectoriel (nets à tous les zooms) ----- */
-  // grande monstera dans un pot en céramique mate
-  const SVG_PLANTE = `<svg viewBox="0 0 220 300" aria-hidden="true">
-  <defs>
-    <linearGradient id="ip-pot" x1="0" x2="1"><stop offset="0" stop-color="#9aa39d"/><stop offset=".35" stop-color="#e9ece8"/><stop offset=".6" stop-color="#d3d8d4"/><stop offset="1" stop-color="#7d8781"/></linearGradient>
-    <linearGradient id="ip-bord" x1="0" x2="1"><stop offset="0" stop-color="#b9c0bb"/><stop offset=".4" stop-color="#f6f8f6"/><stop offset="1" stop-color="#9aa39d"/></linearGradient>
-    <radialGradient id="ip-terre" cx=".5" cy=".4" r=".6"><stop offset="0" stop-color="#3b2a1e"/><stop offset="1" stop-color="#1c130d"/></radialGradient>
-    <linearGradient id="ip-f1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fbf7d"/><stop offset=".55" stop-color="#23824e"/><stop offset="1" stop-color="#135a33"/></linearGradient>
-    <linearGradient id="ip-f2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fa86b"/><stop offset=".6" stop-color="#1c6d40"/><stop offset="1" stop-color="#0e4627"/></linearGradient>
-    <linearGradient id="ip-f3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e9058"/><stop offset="1" stop-color="#0b3a20"/></linearGradient>
-    <mask id="ip-trous" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
-      <rect width="100" height="100" fill="#fff"/>
-      <g fill="#000">
-        <path d="M2 34 L44 44 L4 40Z"/><path d="M4 55 L45 58 L8 62Z"/><path d="M12 74 L46 70 L17 80Z"/><path d="M9 18 L42 32 L14 14Z"/>
-        <path d="M98 34 L56 44 L96 40Z"/><path d="M96 55 L55 58 L92 62Z"/><path d="M88 74 L54 70 L83 80Z"/><path d="M91 18 L58 32 L86 14Z"/>
-        <ellipse cx="38" cy="50" rx="3" ry="1.6" transform="rotate(10 38 50)"/><ellipse cx="62" cy="50" rx="3" ry="1.6" transform="rotate(-10 62 50)"/>
-        <ellipse cx="39" cy="66" rx="2.6" ry="1.4"/><ellipse cx="61" cy="66" rx="2.6" ry="1.4"/>
-      </g>
-    </mask>
-    <g id="ip-feuille">
-      <path mask="url(#ip-trous)" d="M50 99 C26 96 4 80 2 52 C0 26 20 4 46 3 C48 3 49 6 50 9 C51 6 52 3 54 3 C80 4 100 26 98 52 C96 80 74 96 50 99Z"/>
-      <path d="M50 97 C49 70 50 35 50 9" fill="none" stroke="#9ee0b8" stroke-opacity=".55" stroke-width="1.3"/>
-      <g fill="none" stroke="#9ee0b8" stroke-opacity=".22" stroke-width=".8">
-        <path d="M50 28 C40 26 26 20 14 15"/><path d="M50 28 C60 26 74 20 86 15"/>
-        <path d="M50 45 C38 42 24 40 6 37"/><path d="M50 45 C62 42 76 40 94 37"/>
-        <path d="M50 62 C38 60 24 60 7 59"/><path d="M50 62 C62 60 76 60 93 59"/>
-        <path d="M50 78 C40 77 28 78 16 78"/><path d="M50 78 C60 77 72 78 84 78"/>
-      </g>
-    </g>
-  </defs>
-  <g fill="none" stroke-linecap="round">
-    <path d="M110 214 C104 170 70 140 44 104" stroke="#2f7a4c" stroke-width="3.2"/>
-    <path d="M110 214 C114 168 140 128 170 96" stroke="#2a6e44" stroke-width="3.2"/>
-    <path d="M110 214 C108 160 104 110 112 58" stroke="#348552" stroke-width="3.4"/>
-    <path d="M110 214 C98 186 70 176 30 170" stroke="#2a6e44" stroke-width="2.8"/>
-    <path d="M110 214 C124 188 158 178 194 172" stroke="#2f7a4c" stroke-width="2.8"/>
-  </g>
-  <use href="#ip-feuille" fill="url(#ip-f3)" transform="translate(-6 128) rotate(-62 50 50) scale(.78)"/>
-  <use href="#ip-feuille" fill="url(#ip-f2)" transform="translate(148 126) rotate(58 50 50) scale(.74)"/>
-  <use href="#ip-feuille" fill="url(#ip-f1)" transform="translate(-4 48) rotate(-34 50 50) scale(.95)"/>
-  <use href="#ip-feuille" fill="url(#ip-f2)" transform="translate(124 40) rotate(30 50 50) scale(.9)"/>
-  <use href="#ip-feuille" fill="url(#ip-f1)" transform="translate(58 -4) rotate(-6 50 50) scale(1.05)"/>
-  <ellipse cx="110" cy="296" rx="62" ry="5" fill="#000" opacity=".45"/>
-  <path d="M58 212 L162 212 L152 292 Q110 298 68 292Z" fill="url(#ip-pot)"/>
-  <path d="M60 222 L160 222" stroke="#000" stroke-opacity=".08" stroke-width="2"/>
-  <ellipse cx="110" cy="212" rx="54" ry="9" fill="url(#ip-bord)"/>
-  <ellipse cx="110" cy="213" rx="47" ry="6.5" fill="url(#ip-terre)"/>
-</svg>`;
-
-  // tasse en céramique : café, crème, anse, logo, soucoupe
-  const SVG_TASSE = `<svg viewBox="0 0 130 120" aria-hidden="true">
-  <defs>
-    <linearGradient id="ip-cer" x1="0" x2="1"><stop offset="0" stop-color="#8e9893"/><stop offset=".18" stop-color="#dfe5e1"/><stop offset=".42" stop-color="#ffffff"/><stop offset=".7" stop-color="#d6ddd8"/><stop offset="1" stop-color="#7c8681"/></linearGradient>
-    <radialGradient id="ip-cafe" cx=".45" cy=".45" r=".6"><stop offset="0" stop-color="#c79a6a"/><stop offset=".35" stop-color="#8a5a33"/><stop offset=".7" stop-color="#4a2c17"/><stop offset="1" stop-color="#2a170b"/></radialGradient>
-    <linearGradient id="ip-sou" x1="0" x2="1"><stop offset="0" stop-color="#9aa39d"/><stop offset=".45" stop-color="#f3f6f4"/><stop offset="1" stop-color="#8c9690"/></linearGradient>
-  </defs>
-  <ellipse cx="58" cy="108" rx="54" ry="9" fill="#000" opacity=".45"/>
-  <ellipse cx="58" cy="104" rx="52" ry="10" fill="url(#ip-sou)"/>
-  <ellipse cx="58" cy="102" rx="34" ry="5.5" fill="#000" opacity=".12"/>
-  <path d="M92 36 C120 34 122 74 92 78" fill="none" stroke="url(#ip-cer)" stroke-width="9" stroke-linecap="round"/>
-  <path d="M92 40 C113 40 114 70 92 73" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="2"/>
-  <path d="M22 26 L94 26 L90 86 Q88 102 58 102 Q28 102 26 86Z" fill="url(#ip-cer)"/>
-  <ellipse cx="58" cy="26" rx="36" ry="8.5" fill="#f4f7f5"/>
-  <ellipse cx="58" cy="27" rx="32" ry="6.6" fill="url(#ip-cafe)"/>
-  <ellipse cx="54" cy="26" rx="9" ry="2.2" fill="#e9c89c" opacity=".55"/>
-  <text x="58" y="66" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#08704a">&lt;AR/&gt;</text>
-  <path d="M32 34 Q30 60 34 86" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/>
-</svg>`;
-
-  // fumée du café : trois volutes qui montent (animées à part)
-  const SVG_VOLUTE = `<svg viewBox="0 0 20 60" aria-hidden="true"><path d="M10 58 C2 48 18 40 10 30 C2 20 16 12 10 2" fill="none" stroke="#e8f2ec" stroke-width="3.2" stroke-linecap="round" opacity=".55"/></svg>`;
-
-  // téléphone posé à plat, écran allumé (écran verrouillé)
-  const SVG_TEL = `<svg viewBox="0 0 80 164" aria-hidden="true">
-  <defs>
-    <linearGradient id="ip-cadre" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c3cbc6"/><stop offset=".3" stop-color="#4b5450"/><stop offset=".7" stop-color="#2a302d"/><stop offset="1" stop-color="#9aa39d"/></linearGradient>
-    <linearGradient id="ip-fond" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#0f3b29"/><stop offset=".5" stop-color="#071a12"/><stop offset="1" stop-color="#030a07"/></linearGradient>
-    <radialGradient id="ip-aura" cx=".7" cy=".25" r=".6"><stop offset="0" stop-color="#34d399" stop-opacity=".45"/><stop offset="1" stop-color="#34d399" stop-opacity="0"/></radialGradient>
-  </defs>
-  <rect x="1" y="1" width="78" height="162" rx="13" fill="url(#ip-cadre)"/>
-  <rect x="3" y="3" width="74" height="158" rx="11.5" fill="#050706"/>
-  <rect x="5.5" y="5.5" width="69" height="153" rx="9.5" fill="url(#ip-fond)"/>
-  <rect x="5.5" y="5.5" width="69" height="153" rx="9.5" fill="url(#ip-aura)"/>
-  <rect x="30" y="10" width="20" height="5.5" rx="2.75" fill="#000"/>
-  <text x="40" y="46" text-anchor="middle" font-family="Archivo, system-ui, sans-serif" font-size="21" font-weight="600" fill="#eaf6ef">12:08</text>
-  <text x="40" y="56" text-anchor="middle" font-family="Archivo, system-ui, sans-serif" font-size="5.6" fill="#b8c8bf">mercredi 9 décembre</text>
-  <rect x="10" y="96" width="60" height="16" rx="5" fill="#ffffff" fill-opacity=".12"/>
-  <rect x="13.5" y="99.5" width="9" height="9" rx="2.4" fill="#34d399"/>
-  <text x="16" y="106.6" font-family="JetBrains Mono, monospace" font-size="5.5" font-weight="700" fill="#06120c">&gt;_</text>
-  <rect x="26" y="100.5" width="26" height="2.6" rx="1.3" fill="#eaf6ef" fill-opacity=".8"/>
-  <rect x="26" y="105.5" width="38" height="2.2" rx="1.1" fill="#eaf6ef" fill-opacity=".4"/>
-  <rect x="28" y="152" width="24" height="1.8" rx=".9" fill="#eaf6ef" fill-opacity=".7"/>
-  <path d="M5.5 60 L74.5 20 L74.5 44 L5.5 84Z" fill="#fff" opacity=".05"/>
-</svg>`;
+  const champ = (portrait ? 50 : 32) * Math.PI / 180;   // angle de vue vertical
+  const P = Math.max(cw, H * 1.6);                       // largeur de la dalle à l'arrivée : elle couvre la fenêtre
+  const PH = P / 1.6;
 
   /* ----- construction ----- */
-  const anims = [], minuteurs = [];
+  const anims = [];
   const plus = (a) => { anims.push(a); return a; };
-  const apres = (ms, f) => minuteurs.push(setTimeout(f, ms));
-
   const px = (v) => Math.round(v * 10) / 10 + "px";
   const el = (tag, cls, parent) => { const n = document.createElement(tag); if (cls) n.className = cls; parent && parent.appendChild(n); return n; };
-  const place = (n, x, y, w, h) => Object.assign(n.style, { left: px(x), top: px(y), width: px(w), height: px(h) });
 
-  el("div", "intro-mur", intro).setAttribute("aria-hidden", "true");
-  // le sol vit sur son propre plan : il suit la caméra mais n'est pas agrandi
-  // jusqu'au bout (sinon le navigateur doit peindre une texture immense)
-  const plan = el("div", "intro-monde", intro);
-  plan.setAttribute("aria-hidden", "true");
-  plan.style.setProperty("--bureau-y", px(horizon));
-  el("div", "intro-sol", plan);
-  const monde = el("div", "intro-monde", intro);
-  monde.setAttribute("aria-hidden", "true");
-  const halo = el("div", "intro-halo", monde);
-  place(halo, sx - sw * 0.35, sy - sh * 0.35, sw * 1.7, sh * 1.7);
-  // le bureau : plateau épais vu en perspective, chant avec bande LED, piètement métal
-  const arriere = bas - sh * 0.08, avant = clavierY + clavierH + sh * 0.14;
-  const plateauL = sw * (portrait ? 1.3 : 1.55), chant = Math.max(6, sh * 0.055);
-  const piedsH = sh * 0.8, pbL = Math.max(5, sw * 0.028);
-  [-1, 1].forEach((cote) => {
-    const pb = el("div", "intro-pied-bureau", monde);
-    place(pb, cw / 2 + cote * plateauL * 0.43 - pbL / 2, avant + chant - 2, pbL, piedsH);
-  });
-  const traverse = el("div", "intro-traverse", monde);
-  place(traverse, cw / 2 - plateauL * 0.43, avant + chant + piedsH * 0.12, plateauL * 0.86, Math.max(3, pbL * 0.5));
-  const led = el("div", "intro-led-bureau", monde);   // bande LED sous le plateau
-  place(led, cw / 2 - plateauL * 0.5, avant + chant - 2, plateauL, sh * 0.35);
-  const plateau = el("div", "intro-plateau", monde);
-  place(plateau, cw / 2 - plateauL / 2, arriere, plateauL, avant - arriere);
-  const chantEl = el("div", "intro-chant", monde);
-  place(chantEl, cw / 2 - plateauL / 2, avant, plateauL, chant);
-  const lueur = el("div", "intro-lueur", monde);   // lumière de l'écran sur le bureau
-  place(lueur, sx - sw * 0.2, horizon - sh * 0.05, sw * 1.4, sh * 0.7);
+  // la dalle, dessinée à sa taille finale puis réduite : la page reste nette à l'arrivée
+  const vitre = el("div", "intro-vitre", intro);
+  vitre.setAttribute("aria-hidden", "true");
+  Object.assign(vitre.style, { width: P + "px", height: PH + "px" });
 
-  // tapis de bureau sous le clavier et la souris
-  const tapisL = clavierL * 1.42, tapisH = clavierH * 1.75, tapisY = clavierY - clavierH * 0.32;
-  const tapis = el("div", "intro-tapis", monde);
-  place(tapis, cw / 2 - tapisL / 2 + sw * 0.03, tapisY, tapisL, tapisH);
-
-  const pied = el("div", "intro-pied", monde);
-  place(pied, cw / 2 - piedL / 2, sy + sh + b + menton - 2, piedL, piedH + 3);
-  const socle = el("div", "intro-socle", monde);
-  place(socle, cw / 2 - socleL / 2, bas, socleL, socleH);
-  const ombre = el("div", "intro-ombre", monde);
-  place(ombre, cw / 2 - socleL * 0.7, bas - socleH, socleL * 1.4, socleH * 4);
-
-  // une tasse fumante à gauche
-  const u = sh / 100;
-  const tasse = el("div", "intro-tasse", monde);
-  place(tasse, cw / 2 - sw * 0.5, bas - 14 * u, 18 * u, 16.6 * u);
-  tasse.innerHTML = SVG_TASSE;
-  [0, 1, 2].forEach((i) => {
-    const v = el("div", "intro-volute", tasse);
-    v.innerHTML = SVG_VOLUTE;
-    v.style.left = (30 + i * 11) + "%";
-    plus(v.animate([
-      { transform: "translateY(0) scaleY(0.7)", opacity: 0 },
-      { opacity: 0.8, offset: 0.3 },
-      { transform: `translateY(${px(-8 * u)}) scaleY(1.15)`, opacity: 0 },
-    ], { duration: 2000, delay: i * 520, iterations: Infinity, easing: "ease-out" }));
-  });
-  // une grande monstera en pot, à droite
-  const plante = el("div", "intro-plante", monde);
-  const pH = 46 * u, pL = pH * 220 / 300;
-  place(plante, cw / 2 + sw * 0.47, bas + 3 * u - pH, pL, pH);
-  plante.innerHTML = SVG_PLANTE;
-  // un téléphone posé à plat, devant à gauche, écran allumé
-  const tel = el("div", "intro-tel", monde);
-  const telL = sw * 0.07;
-  place(tel, cw / 2 - sw * 0.52, clavierY - clavierH * 0.25, telL, telL * 2.05);
-  tel.innerHTML = SVG_TEL;
-
-  const clavier = el("div", "intro-clavier", monde);
-  place(clavier, cw / 2 - clavierL / 2, clavierY, clavierL, clavierH);
-  // la souris, sur le tapis à droite du clavier
-  const souris = el("div", "intro-souris", monde);
-  place(souris, cw / 2 + clavierL / 2 + sw * 0.045, clavierY + clavierH * 0.12, sw * 0.032, clavierH * 0.62);
-
-  const moniteur = el("div", "intro-moniteur", monde);
-  place(moniteur, sx - b, sy - b, sw + 2 * b, sh + b + menton);
-  moniteur.style.borderRadius = px(Math.max(6, b * 1.3));
-  const cam = el("span", "intro-cam", moniteur);
-  cam.style.top = px(b / 2 - 1.5);
-  const mentonEl = el("div", "intro-menton", moniteur);
-  mentonEl.style.height = px(menton);
-  mentonEl.style.fontSize = px(Math.max(6, menton * 0.34));
-  mentonEl.innerHTML = '<span>&lt;AR/&gt;</span><span class="intro-led"></span>';
-
-  const vitre = el("div", "intro-vitre", monde);
-  place(vitre, sx, sy, sw, sh);
-
-  // 1) fond de l'accueil sur toute la dalle + copie de l'accueil à l'échelle
+  // 1) copie de l'accueil, au centre de la dalle
   const copie = el("div", "intro-copie", vitre);
   copie.inert = true;
   el("div", "hero intro-fond", copie);
   const page = el("div", "intro-page", copie);
-  Object.assign(page.style, { width: cw + "px", height: H + "px", left: px((sw - cw * p) / 2), top: px((sh - H * p) / 2), transform: `scale(${p})` });
+  Object.assign(page.style, { width: cw + "px", height: H + "px", left: (P - cw) / 2 + "px", top: (PH - H) / 2 + "px" });
   ["nav", "theme-switch"].forEach((id) => { const n = document.getElementById(id); if (n) page.appendChild(n.cloneNode(true)); });
   const hero = document.getElementById("accueil");
   const contenu = hero && hero.querySelector(".hero-content");
   if (contenu) el("section", "hero", page).appendChild(contenu.cloneNode(true));
+  // theme.js n'a pas encore réglé l'interrupteur : la copie doit déjà montrer le bon côté
+  copie.querySelectorAll(".theme-switch").forEach((n) => n.setAttribute("aria-checked", String(sombre)));
   copie.querySelectorAll("[id]").forEach((n) => n.removeAttribute("id"));
   copie.querySelectorAll("[data-term-ouvrir]").forEach((n) => n.removeAttribute("data-term-ouvrir"));
 
-  // 2) le bureau de l'écran : une fenêtre de terminal qui se connecte
+  // 2) une fenêtre de terminal qui se connecte
   const term = el("div", "intro-term", vitre);
-  term.style.fontSize = px(Math.max(6.5, sw * 0.019));
+  term.style.fontSize = px(P * 0.021);
   const fen = el("div", "intro-fenetre", term);
   el("div", "intro-barre", fen).innerHTML = "<i></i><i></i><i></i><span>arthur@portfolio: ~</span>";
   const corps = el("div", "intro-corps", fen);
@@ -257,102 +72,253 @@
     return { ligne, cache: el("span", "intro-cache", txt) };
   });
   const curseur = el("span", "curseur", corps.lastChild);
-
   const reflet = el("div", "intro-reflet", vitre);
 
+  const toile = el("canvas", "intro-toile", intro);
+  toile.setAttribute("aria-hidden", "true");
   const passer = el("button", "intro-passer", intro);
   passer.type = "button";
   passer.innerHTML = "Passer l'intro <kbd>Échap</kbd>";
 
-  /* ----- la chorégraphie : un seul mouvement de caméra, sans arrêt -----
-     La caméra tourne autour de l'écran (arrivée de trois quarts, en hauteur)
-     tout en avançant, se retrouve face à lui et continue droit dedans.
-     Le zoom avance à vitesse constante en échelle logarithmique puis freine
-     jusqu'à l'arrêt complet pile quand la vitre recouvre la page.
-     Le trajet est calculé ici puis confié au navigateur (animation fluide). */
-  const DUREE = 2900, T_FONDU = 450, N = 90;
-  const k = portrait ? 0.55 : 1;
-  const S0 = portrait ? 0.42 : 0.36;
+  /* ----- petites matrices 4×4 (rangées par colonnes) ----- */
+  const mul = (a, b) => {
+    const r = new Float32Array(16);
+    for (let c = 0; c < 4; c++) for (let l = 0; l < 4; l++)
+      r[c * 4 + l] = a[l] * b[c * 4] + a[4 + l] * b[c * 4 + 1] + a[8 + l] * b[c * 4 + 2] + a[12 + l] * b[c * 4 + 3];
+    return r;
+  };
+  const norme = (v) => { const n = Math.hypot(...v); return v.map((x) => x / n); };
+  const croix = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  const point = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  function camera(pos, cible, roulis) {
+    const f = 1 / Math.tan(champ / 2), n = 0.05, l = 20;
+    const proj = [f * H / cw, 0, 0, 0, 0, f, 0, 0, 0, 0, (l + n) / (n - l), -1, 0, 0, 2 * l * n / (n - l), 0];
+    const z = norme([pos[0] - cible[0], pos[1] - cible[1], pos[2] - cible[2]]);
+    const x0 = norme(croix([0, 0, 1], z)), y0 = croix(z, x0);
+    const c = Math.cos(roulis), s = Math.sin(roulis);
+    const x = x0.map((v, i) => v * c + y0[i] * s), y = y0.map((v, i) => v * c - x0[i] * s);
+    const vue = [x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -point(x, pos), -point(y, pos), -point(z, pos), 1];
+    return { m: mul(proj, vue), x, y };
+  }
+
+  /* ----- la chorégraphie : un seul mouvement, sans arrêt -----
+     La caméra arrive de trois quarts, en hauteur, tourne autour du bureau en
+     avançant, se retrouve face à l'écran et continue droit dedans. La distance
+     diminue à vitesse constante (échelle logarithmique) puis freine à l'arrivée. */
+  const DUREE = 3600, T_FONDU = 350;
+  const D1 = (H / 2) / Math.tan(champ / 2) * DALLE.l / P;         // la dalle couvre exactement la fenêtre
+  const D0 = portrait ? 4.2 : 3.2;
   const lisse = (x) => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
-  // part déjà lancé, garde de l'élan au milieu, s'arrête en douceur à l'arrivée
   const zoom = (t) => 0.35 * (1 - (1 - t) * (1 - t)) + 0.65 * t * t * (3 - 2 * t);
-  const echelle = (t) => Math.exp(Math.log(S0) + (Math.log(Z) - Math.log(S0)) * zoom(t));
-  const pose = (t, max = Infinity) => {
-    const sc = Math.min(max, echelle(t));
-    const g = 1 - Math.pow(1 - Math.min(1, zoom(t) / 0.72), 2); // orbite terminée avant d'entrer
-    const centre = sc <= 1 ? 1 : 1 - lisse((sc - 1) / (Z - 1)); // le moniteur centré, puis la vitre
-    const x = cw * 0.3 * k * (1 - g);
-    const y = -decalage * Math.min(sc, 1) * centre - H * 0.1 * (1 - g);
-    return `translate(${px(x)}, ${px(y)}) rotateY(${(-48 * (1 - g)).toFixed(3)}deg) rotateX(${(14 * (1 - g)).toFixed(3)}deg) rotateZ(${(2.5 * (1 - g)).toFixed(3)}deg) scale(${sc.toFixed(5)})`;
-  };
-  const images = [], imagesSol = [];
-  for (let i = 0; i <= N; i++) {
-    const t = i / N;
-    images.push({ transform: pose(t), opacity: Math.min(1, 0.25 + t * 6) });
-    imagesSol.push({ transform: pose(t, 1.4), opacity: Math.min(1, 0.25 + t * 6) * (1 - lisse((echelle(t) - 1) / 0.4)) });
+  const distance = (t) => D0 * Math.pow(D1 / D0, zoom(t));
+  function pose(t) {
+    const g = Math.pow(1 - Math.min(1, zoom(t) / 0.78), 2);       // 1 → 0 : l'orbite finit avant d'entrer
+    const d = distance(t), a = -0.86 * g, e = 0.46 * g;
+    const v = lisse(zoom(t) / 0.7);                               // on vise le bureau, puis la dalle
+    const cible = [0.06 * (1 - v), DALLE.y * v - 0.05 * (1 - v), 0.86 + (DALLE.z - 0.86) * v];
+    return camera([
+      cible[0] + d * Math.sin(a) * Math.cos(e),
+      cible[1] - d * Math.cos(a) * Math.cos(e),
+      cible[2] + d * Math.sin(e)], cible, 0.035 * g);
   }
-  // instant (en ms) où l'échelle atteint une valeur donnée
-  const quand = (sc) => { for (let i = 0; i <= 200; i++) if (echelle(i / 200) >= sc) return DUREE * i / 200; return DUREE; };
+  const quand = (d) => { for (let i = 0; i <= 200; i++) if (distance(i / 200) <= d) return DUREE * i / 200; return DUREE; };
 
-
-  plus(monde.animate(images, { duration: DUREE, easing: "linear", fill: "forwards" }));
-  plus(plan.animate(imagesSol, { duration: DUREE, easing: "linear", fill: "forwards" }));
-
-  // le terminal se tape pendant l'orbite
-  const tAccueil = quand(portrait ? 0.95 : 0.8);
-  const glisse = [{ transform: "translateX(0)" }, { transform: "translateX(101%)" }];
-  function taper(i, debut) {
-    const [, texte, vitesse] = lignes[i];
-    const { ligne, cache } = caches[i];
-    plus(ligne.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 1, delay: debut, fill: "both" }));
-    plus(cache.animate(glisse, vitesse
-      ? { duration: texte.length * vitesse, delay: debut, fill: "both", easing: `steps(${texte.length}, end)` }
-      : { duration: 1, delay: debut, fill: "both" }));
+  // place la page HTML exactement dans la dalle 3D
+  function poserVitre(m) {
+    const k = DALLE.l / P, ox = -DALLE.l / 2, oz = DALLE.z + DALLE.h / 2;
+    const col = (x, y, z, w) => {
+      const X = m[0] * x + m[4] * y + m[8] * z + m[12] * w, Y = m[1] * x + m[5] * y + m[9] * z + m[13] * w;
+      const W = m[3] * x + m[7] * y + m[11] * z + m[15] * w;
+      return [(X + W) * cw / 2, (W - Y) * H / 2, W];
+    };
+    const a = col(k, 0, 0, 0), b = col(0, 0, -k, 0), c = col(ox, DALLE.y, oz, 1), w = c[2];
+    vitre.style.transform = `matrix3d(${[a[0], a[1], 0, a[2], b[0], b[1], 0, b[2], 0, 0, w, 0, c[0], c[1], 0, w].map((v) => (v / w).toFixed(9)).join(",")})`;
   }
-  const t1 = Math.min(560, tAccueil - 420), t2 = Math.min(680, tAccueil - 300);
-  taper(0, 80);
-  taper(1, t1);
-  taper(2, t2);
-  plus(curseur.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 1, delay: t2 + lignes[2][1].length * 26, fill: "both" }));
 
-  // l'accueil remplace le terminal en fondu, sans que la caméra ralentisse
-  plus(term.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 360, delay: tAccueil, fill: "forwards", easing: "ease-in-out" }));
-  plus(copie.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 360, delay: tAccueil - 60, fill: "both", easing: "ease-in-out" }));
-  // balayage, reflet et halo s'effacent dès que la vitre grandit : page nette à l'arrivée
-  const tVitre = quand(1.05);
-  plus(reflet.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 380, delay: tVitre, fill: "forwards", easing: "ease-in" }));
-  plus(halo.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 500, delay: tVitre, fill: "forwards" }));
+  /* ----- affichage WebGL ----- */
+  let gl, U, plages, vao, vaoLibre, volutes;
+  function programme(vs, fs) {
+    const p = gl.createProgram();
+    [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]].forEach(([type, src]) => {
+      const s = gl.createShader(type);
+      gl.shaderSource(s, "#version 300 es\nprecision highp float;\n" + src);
+      gl.compileShader(s);
+      gl.attachShader(p, s);
+    });
+    gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+    return p;
+  }
+  function preparer([brut, ...images]) {
+    gl = toile.getContext("webgl2", { alpha: true, antialias: true, premultipliedAlpha: true, powerPreference: "high-performance" });
+    if (!gl) throw new Error("WebGL2 absent");
+    const r = Math.min(devicePixelRatio || 1, 2);
+    toile.width = Math.round(cw * r); toile.height = Math.round(H * r);
+    gl.viewport(0, 0, toile.width, toile.height);
 
-  // la vraie page prend le relais juste avant l'arrêt (la différence n'est plus visible)
-  // on attend les polices (sinon le texte de l'écran change en plein vol, ce qui saccade)
-  // puis deux images pour que tout soit peint avant de lancer la caméra
-  anims.forEach((a) => a.pause());
-  let lance = false;
-  const demarrer = () => {
-    if (lance || fini) return;
-    lance = true;
-    requestAnimationFrame(() => requestAnimationFrame(() => {
-      if (fini) return;
-      anims.forEach((a) => a.play());
-      apres(DUREE * 0.95, () => sortir(T_FONDU));
-    }));
-  };
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(demarrer);
-  else demarrer();
-  setTimeout(demarrer, 900); // pas plus d'attente que ça
+    // mode : 0 objets, 1 pièce (sol quadrillé, fondu au loin), 2 trou de la dalle, 3 vapeur
+    const p = programme(`
+      layout(location=0) in vec3 pos; layout(location=1) in vec2 uv;
+      uniform mat4 cam; uniform float echelle; out vec2 vUv; out vec3 vPos;
+      void main() { vUv = uv; vPos = pos * echelle; gl_Position = cam * vec4(vPos, 1.); }`, `
+      in vec2 vUv; in vec3 vPos; uniform sampler2D tex; uniform int mode; uniform vec3 fond; uniform vec4 grille; uniform float temps;
+      out vec4 c;
+      float bruit(vec2 p) { return fract(52.9829189 * fract(dot(p, vec2(.06711056, .00583715)))); }
+      void main() {
+        if (mode == 2) { c = vec4(0.); return; }
+        if (mode == 3) {
+          float y = vUv.y, x = vUv.x - .5, a = 0.;
+          for (int i = 0; i < 3; i++) {
+            float f = float(i), cx = (f - 1.) * .13 + (.05 + .13 * y) * sin(y * (6. + f) - temps * (2.1 + f * .3) + f * 2.1);
+            a += smoothstep(.03 + .1 * y, 0., abs(x - cx)) * (.6 + .4 * sin(y * 9. - temps * 3. + f * 1.7));
+          }
+          a *= smoothstep(0., .12, y) * pow(1. - y, 1.6) * .16; c = vec4(vec3(a), a); return;
+        }
+        vec3 t = texture(tex, vUv).rgb;
+        if (mode == 1) {
+          if (vPos.y < .799) {
+            vec2 g = vPos.xy / .3, e = max(fwidth(g), 1e-4), d = abs(fract(g - .5) - .5) / e;
+            float l = max(1. - min(d.x / 1.2, 1.), 1. - min(d.y / 1.2, 1.)) * min(1., .16 / max(e.x, e.y));
+            t = mix(t, grille.rgb, l * grille.a * smoothstep(3.6, .6, length(vPos.xy - vec2(0., -.4))));
+          }
+          t = mix(t, fond, max(smoothstep(1.8, 4.6, abs(vPos.x)), smoothstep(1.7, 3.1, vPos.z)));
+        }
+        c = vec4(t + (bruit(gl_FragCoord.xy) - .5) / 200., 1.);
+      }`);
+    gl.useProgram(p);
+    U = {}; ["cam", "echelle", "tex", "mode", "fond", "grille", "temps"].forEach((n) => { U[n] = gl.getUniformLocation(p, n); });
+    gl.uniform3fv(U.fond, sombre ? [0.016, 0.031, 0.024] : [0.875, 0.898, 0.867]);
+    gl.uniform4fv(U.grille, sombre ? [0.2, 0.83, 0.6, 0.3] : [0.03, 0.44, 0.29, 0.26]);
+
+    // géométrie : en-tête (sommets, indices, 3 plages), sommets, indices
+    const t = new Uint32Array(brut, 0, 8), oct = t[0] * 12;
+    plages = [[t[2], t[3]], [t[4], t[5]], [t[6], t[7]]];
+    vao = gl.createVertexArray(); gl.bindVertexArray(vao);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Uint8Array(brut, 32, oct), gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.SHORT, false, 12, 0);
+    gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 2, gl.UNSIGNED_SHORT, true, 12, 8);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint8Array(brut, 32 + oct, t[1] * 2), gl.STATIC_DRAW);
+
+    const aniso = gl.getExtension("EXT_texture_filter_anisotropic");
+    images.forEach((im, i) => {
+      gl.activeTexture(gl.TEXTURE0 + i);
+      gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im);
+      gl.generateMipmap(gl.TEXTURE_2D);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      if (aniso) gl.texParameterf(gl.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT, 8);
+      im.close();
+    });
+    volutes = gl.createBuffer(); vaoLibre = gl.createVertexArray();
+    gl.bindVertexArray(vaoLibre); gl.bindBuffer(gl.ARRAY_BUFFER, volutes);
+    gl.bufferData(gl.ARRAY_BUFFER, 40 * 4, gl.DYNAMIC_DRAW);
+    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 20, 0);
+    gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 2, gl.FLOAT, false, 20, 12);
+    gl.enable(gl.DEPTH_TEST);
+    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    gl.clearColor(...(sombre ? [0.016, 0.031, 0.024] : [0.875, 0.898, 0.867]), 1);
+  }
+  const rect = new Float32Array(40);
+
+  function dessiner(ms) {
+    const { m, x } = pose(Math.min(1, ms / DUREE));
+    poserVitre(m);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.uniformMatrix4fv(U.cam, false, m);
+    gl.uniform1f(U.temps, ms / 1000);
+    // le trou de la dalle et le panneau de vapeur (toujours face à la caméra)
+    const { l, h, y, z } = DALLE, w = 0.055, [tx, ty, tz] = TASSE;
+    rect.set([-l / 2, y, z - h / 2, 0, 0, l / 2, y, z - h / 2, 1, 0, -l / 2, y, z + h / 2, 0, 1, l / 2, y, z + h / 2, 1, 1,
+      tx - x[0] * w, ty - x[1] * w, tz, 0, 0, tx + x[0] * w, ty + x[1] * w, tz, 1, 0,
+      tx - x[0] * w, ty - x[1] * w, tz + 0.2, 0, 1, tx + x[0] * w, ty + x[1] * w, tz + 0.2, 1, 1]);
+    gl.bindVertexArray(vaoLibre);
+    gl.bindBuffer(gl.ARRAY_BUFFER, volutes);
+    gl.bufferSubData(gl.ARRAY_BUFFER, 0, rect);
+    gl.uniform1f(U.echelle, 1);
+    gl.uniform1i(U.mode, 2);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    gl.bindVertexArray(vao);
+    gl.uniform1f(U.echelle, 1 / ECHELLE);
+    [2, 1, 0].forEach((i) => {
+      gl.uniform1i(U.mode, i === 0 ? 1 : 0);
+      gl.uniform1i(U.tex, i);
+      gl.drawElements(gl.TRIANGLES, plages[i][1], gl.UNSIGNED_SHORT, plages[i][0] * 2);
+    });
+    gl.bindVertexArray(vaoLibre);
+    gl.uniform1f(U.echelle, 1);
+    gl.uniform1i(U.mode, 3);
+    gl.enable(gl.BLEND); gl.depthMask(false);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 4, 4);
+    gl.disable(gl.BLEND); gl.depthMask(true);
+  }
+
+  /* ----- ce qui se passe sur l'écran pendant le trajet ----- */
+  function animerEcran() {
+    const tAccueil = quand(portrait ? 1.8 : 1.75);
+    const glisse = [{ transform: "translateX(0)" }, { transform: "translateX(101%)" }];
+    const taper = (i, debut) => {
+      const [, texte, vitesse] = lignes[i], { ligne, cache } = caches[i];
+      plus(ligne.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 1, delay: debut, fill: "both" }));
+      plus(cache.animate(glisse, vitesse
+        ? { duration: texte.length * vitesse, delay: debut, fill: "both", easing: `steps(${texte.length}, end)` }
+        : { duration: 1, delay: debut, fill: "both" }));
+    };
+    taper(0, 250); taper(1, 850); taper(2, 1000);
+    plus(curseur.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 1, delay: 1000 + lignes[2][1].length * 26, fill: "both" }));
+    // l'accueil remplace le terminal en fondu, sans que la caméra ralentisse
+    plus(term.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, delay: tAccueil - 100, fill: "forwards", easing: "ease-in-out" }));
+    plus(copie.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 360, delay: tAccueil, fill: "both", easing: "ease-in-out" }));
+    plus(reflet.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 420, delay: quand(1.25), fill: "forwards", easing: "ease-in" }));
+    anims.forEach((a) => a.pause());
+  }
+
+  /* ----- lecture : une seule horloge pour le canvas, la page et le terminal ----- */
+  let fini = false, temps = 0, avant = 0;
+  function aller(ms) {
+    temps = ms;
+    anims.forEach((a) => { a.currentTime = ms; });
+    dessiner(ms);
+  }
+  function image(t) {
+    if (fini) return;
+    // une image en retard ralentit la caméra au lieu de la faire sauter
+    if (avant) temps += Math.min(t - avant, 40);
+    avant = t;
+    aller(Math.min(temps, DUREE));
+    if (temps >= DUREE) sortir(T_FONDU); else requestAnimationFrame(image);
+  }
+  const auPlus = (ms, p) => Promise.race([p, new Promise((_, non) => setTimeout(() => non(new Error("trop long")), ms))]);
+  const polices = document.fonts ? Promise.race([document.fonts.ready, new Promise((ok) => setTimeout(ok, 900))]) : null;
+  // connexion trop lente ou pas de WebGL : on montre le site, sans intro
+  Promise.all([auPlus(3500, window.introScene), polices]).then(([scene]) => {
+    if (fini) return;
+    preparer(scene);
+    animerEcran();
+    aller(0); // première image : tout est envoyé à la carte graphique avant de partir
+    intro.classList.add("intro-prete");
+    requestAnimationFrame(() => requestAnimationFrame(image));
+  }).catch(() => sortir(260));
+  toile.addEventListener("webglcontextlost", () => sortir(200));
 
   /* ----- sortie (fin normale ou « passer ») ----- */
-  let fini = false;
   function sortir(duree) {
     if (fini) return;
     fini = true;
-    minuteurs.forEach(clearTimeout);
     retirerEcouteurs();
     intro.classList.add("intro-sortie"); // reste affichée pendant le fondu
     racine.classList.add("intro-faite");
     racine.classList.remove("intro-on");  // la vraie page reprend la main (les champs se découvrent)
     const f = intro.animate([{ opacity: 1 }, { opacity: 0 }], { duration: duree, easing: "ease-out", fill: "forwards" });
-    f.onfinish = () => { anims.forEach((a) => a.cancel()); intro.remove(); };
+    f.onfinish = () => {
+      anims.forEach((a) => a.cancel());
+      const perdre = gl && gl.getExtension("WEBGL_lose_context");
+      intro.remove();
+      if (perdre) perdre.loseContext(); // rend la mémoire graphique
+    };
   }
   function terminer() {
     racine.classList.remove("intro-on");
@@ -367,10 +333,12 @@
   addEventListener("keydown", surTouche, true);
   addEventListener("wheel", bloquer, { passive: false, capture: true });
   addEventListener("touchmove", bloquer, { passive: false, capture: true });
+  addEventListener("resize", passerVite);
   function retirerEcouteurs() {
     removeEventListener("keydown", surTouche, true);
     removeEventListener("wheel", bloquer, { capture: true });
     removeEventListener("touchmove", bloquer, { capture: true });
+    removeEventListener("resize", passerVite);
   }
 
   try { sessionStorage.setItem("intro-vue", "1"); } catch (e) {}
