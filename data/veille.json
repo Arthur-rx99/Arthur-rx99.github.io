@@ -1,5 +1,5 @@
 {
-  "miseAJour": "2026-12-23T12:04:07.635Z",
+  "miseAJour": "2026-12-24T12:13:15.657Z",
   "sources": [
     "CERT-FR",
     "Cybermalveillance.gouv.fr",
@@ -65,7 +65,7 @@
       "url": "https://www.malwarebytes.com/blog/feed/index.xml",
       "ok": true,
       "lus": 20,
-      "gardes": 7
+      "gardes": 8
     },
     {
       "source": "KnowBe4",
@@ -77,94 +77,157 @@
   ],
   "articles": [
     {
-      "titre": "Financial services giant Voya discloses data breach affecting advisors",
-      "lien": "https://www.bleepingcomputer.com/news/security/voya-financial-discloses-data-breach-exposing-financial-advisors-info/",
+      "titre": "Microsoft shares mitigations for unpatched Windows SMB flaw",
+      "lien": "https://www.bleepingcomputer.com/news/security/microsoft-shares-mitigations-for-unpatched-windows-smb-flaw/",
       "source": "BleepingComputer",
       "langue": "en",
-      "date": "2026-12-23T10:40:05.000Z",
+      "date": "2026-12-24T10:50:25.000Z",
       "axe": "Actu cyber",
-      "extrait": "American financial services company Voya Financial disclosed a data breach after attackers breached its online portals and stole the personal information of thousands of financial advisors. [...]"
+      "extrait": "Microsoft warned customers of an unpatched flaw in the Server Message Block (SMB) network file-sharing protocol that can let attackers read, modify, or delete shared files without valid credentials. [...]"
     },
     {
-      "titre": "Scylla Attacker Got Back In Using Stolen Credentials ScyllaDB Had Already Deleted From Jenkins",
-      "lien": "https://thehackernews.com/2026/12/scylla-attacker-got-back-in-using.html",
+      "titre": "MongoDB warns of critical flaw enabling admin password resets",
+      "lien": "https://www.bleepingcomputer.com/news/security/critical-mongodb-ops-manager-flaw-lets-hackers-reset-admin-passwords/",
+      "source": "BleepingComputer",
+      "langue": "en",
+      "date": "2026-12-24T09:49:51.000Z",
+      "axe": "Actu cyber",
+      "extrait": "MongoDB warned of a critical Ops Manager vulnerability that could let attackers reset the Global Owner account password and gain full admin privileges. [...]"
+    },
+    {
+      "titre": "Researchers Uncover 40+ Hugging Face Repositories Used to Test Attacks on AI Infrastructure",
+      "lien": "https://thehackernews.com/2026/12/researchers-uncover-40-hugging-face.html",
       "source": "The Hacker News",
       "langue": "en",
-      "date": "2026-12-23T10:00:46.000Z",
+      "date": "2026-12-24T09:24:19.000Z",
       "axe": "Actu cyber",
-      "extrait": "The attacker who broke into Scylla Cloud last week got back in on Saturday, using stolen credentials that ScyllaDB had already deleted from its Jenkins build server, according to NebuSec, the incident response firm the…"
+      "extrait": "Cybersecurity researchers have disclosed details of a coordinated campaign that's abusing Hugging Face repositories to devise various ways to target artificial intelligence (AI) model infrastructure. According to JFrog…"
     },
     {
-      "titre": "ServiceNow warns of AI Platform zero-day exploited in attacks",
-      "lien": "https://www.bleepingcomputer.com/news/security/servicenow-warns-of-ai-platform-zero-day-exploited-in-attacks/",
-      "source": "BleepingComputer",
-      "langue": "en",
-      "date": "2026-12-23T09:34:17.000Z",
-      "axe": "Actu cyber",
-      "extrait": "ServiceNow warned customers to patch a critical-severity zero-day vulnerability in its AI Platform that threat actors have been exploiting in the wild. [...]"
-    },
-    {
-      "titre": "Man pleads guilty to laundering crypto stolen in $190 million heist",
-      "lien": "https://www.bleepingcomputer.com/news/security/man-pleads-guilty-to-laundering-crypto-stolen-in-190-million-heist/",
-      "source": "BleepingComputer",
-      "langue": "en",
-      "date": "2026-12-23T08:30:49.000Z",
-      "axe": "Actu cyber",
-      "extrait": "A dual Israeli-Russian citizen has pleaded guilty to laundering nearly $3 million he stole in August 2022 in the Nomad Bridge cryptocurrency heist, one of the largest hacks in DeFi (decentralized finance) history. [...]"
-    },
-    {
-      "titre": "WhatsApp Begins Rolling Out Hybrid Post-Quantum Encryption for One-on-One Chats",
-      "lien": "https://thehackernews.com/2026/12/whatsapp-begins-rolling-out-hybrid-post.html",
+      "titre": "Attackers Exploit 3 Critical Trellix HX Flaws, Including a CVSS 10.0 Command Execution Flaw",
+      "lien": "https://thehackernews.com/2026/12/attackers-exploit-3-critical-trellix-hx.html",
       "source": "The Hacker News",
       "langue": "en",
-      "date": "2026-12-23T08:21:46.000Z",
+      "date": "2026-12-24T09:24:16.000Z",
       "axe": "Actu cyber",
-      "extrait": "WhatsApp has begun rolling out hybrid post-quantum protection for the end-to-end encryption of one-on-one chats on mobile and the web, parent company Meta said on Monday. The upgrade pairs the existing encryption with…"
+      "extrait": "Multiple security vulnerabilities impacting Trellix HX appliances have come under active exploitation, European cybersecurity agencies have warned. The three critical-severity security flaws are listed below…"
     },
     {
-      "titre": "Hackers Behind Ivanti Breach Signed In to Microsoft Tenants Using App Secrets They Created",
-      "lien": "https://thehackernews.com/2026/12/hackers-behind-ivanti-breach-signed-in.html",
+      "titre": "Malwarebytes earns top certification in all 6 MRG Effitas tests of 2026",
+      "lien": "https://www.malwarebytes.com/blog/product/2026/12/malwarebytes-earns-top-certification-in-all-6-mrg-effitas-tests-of-2026",
+      "source": "Malwarebytes",
+      "langue": "en",
+      "date": "2026-12-24T09:06:11.000Z",
+      "axe": "Actu cyber",
+      "extrait": "Malwarebytes Premium Security was the only product to earn Level 1 Certification in every MRG Effitas consumer security assessment this year."
+    },
+    {
+      "titre": "Comment les cybercriminels délèguent leurs attaques à des agents IA",
+      "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/comment-les-cybercriminels-deleguent-leurs-attaques-a-des-agents-ia",
+      "source": "Le Monde Informatique",
+      "langue": "fr",
+      "date": "2026-12-24T08:00:00.000Z",
+      "axe": "Actu cyber",
+      "extrait": "En cinq jours, un attaquant a sollicité plus de 17 000 fois deux modèles de langage pour cibler des établissements financiers. Microsoft estime ses dépenses d'inférence à 30 dollars. Des conversations retrouvées sur des…"
+    },
+    {
+      "titre": "Microsoft Warns of Unpatched SMB Flaw That Defeats Signing in Windows 11 and Windows Server",
+      "lien": "https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html",
       "source": "The Hacker News",
       "langue": "en",
-      "date": "2026-12-23T08:06:55.000Z",
+      "date": "2026-12-24T06:32:03.000Z",
       "axe": "Actu cyber",
-      "extrait": "Attackers who gained access to customers' Microsoft environments using credentials stolen from Ivanti's cloud service desk created their own secrets for other applications there and signed in with them, Microsoft said…"
+      "extrait": "Windows 11 and Windows Server carry an unpatched flaw in SMB signing, the protection meant to stop file-sharing traffic from being tampered with in transit, Microsoft warned yesterday. An attacker who can intercept a…"
     },
     {
-      "titre": "Insurance giant Sompo warns of breach exposing 27.6 million records",
-      "lien": "https://www.bleepingcomputer.com/news/security/insurance-giant-sompo-warns-of-breach-exposing-276-million-records/",
-      "source": "BleepingComputer",
-      "langue": "en",
-      "date": "2026-12-22T22:32:06.000Z",
-      "axe": "Actu cyber",
-      "extrait": "Sompo Japan Insurance said a cybersecurity incident disclosed earlier this month may have exposed up to 27.57 million customer data records. [...]"
-    },
-    {
-      "titre": "Hackers breach Microsoft Cloud Partner environments at Dicker Data",
-      "lien": "https://www.bleepingcomputer.com/news/security/hackers-breach-microsoft-cloud-partner-environments-at-dicker-data/",
-      "source": "BleepingComputer",
-      "langue": "en",
-      "date": "2026-12-22T21:25:12.000Z",
-      "axe": "Actu cyber",
-      "extrait": "Dicker Data, one of the largest technology distributors in Australia, confirmed that hackers breached its Microsoft Cloud Solution Provider (CSP) management environments and accessed several tenancies. [...]"
-    },
-    {
-      "titre": "German police investigate teen behind AI-built Prime Market drug platform",
-      "lien": "https://www.bleepingcomputer.com/news/legal/german-police-investigate-teen-behind-ai-built-prime-market-drug-platform/",
-      "source": "BleepingComputer",
-      "langue": "en",
-      "date": "2026-12-22T18:50:58.000Z",
-      "axe": "Actu cyber",
-      "extrait": "German authorities have identified a teenager suspected of operating the Prime Market darkweb platform for selling drugs that was developed using AI agents. [...]"
-    },
-    {
-      "titre": "Hacker Breaches W3C via Critical HTML Validator Flaw, Steals Account Password Hashes",
-      "lien": "https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html",
+      "titre": "Hackers Exploit Two Quantum CatDV Zero-Days to Create Admin Accounts and Write Files",
+      "lien": "https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html",
       "source": "The Hacker News",
       "langue": "en",
-      "date": "2026-12-22T17:42:41.000Z",
+      "date": "2026-12-24T05:48:28.000Z",
       "axe": "Actu cyber",
-      "extrait": "The World Wide Web Consortium (W3C), the web standards organization, has reset every account password after an attacker broke into its network through its public HTML validator and copied its store of hashed account…"
+      "extrait": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Wednesday added four vulnerabilities impacting Six Apart Movable Type and Quantum CatDV Server to its Known Exploited Vulnerabilities (KEV) catalog…"
+    },
+    {
+      "titre": "Casio says Yotpo breach exposed 1.35 million customer records",
+      "lien": "https://www.bleepingcomputer.com/news/security/casio-says-yotpo-breach-exposed-135-million-customer-records/",
+      "source": "BleepingComputer",
+      "langue": "en",
+      "date": "2026-12-23T20:56:29.000Z",
+      "axe": "Actu cyber",
+      "extrait": "Casio confirmed that a data breach at its third-party service provider Yotpo exposed information belonging to its customers. [...]"
+    },
+    {
+      "titre": "Australian agencies pause online services over holidays to thwart hackers",
+      "lien": "https://www.bleepingcomputer.com/news/security/australian-agencies-pause-online-services-over-holidays-to-thwart-hackers/",
+      "source": "BleepingComputer",
+      "langue": "en",
+      "date": "2026-12-23T20:19:22.000Z",
+      "axe": "Actu cyber",
+      "extrait": "Several Australian federal agencies are taking some online services offline over the Christmas and New Year holidays as a cybersecurity precaution. [...]"
+    },
+    {
+      "titre": "Anthropic Says Open-Source Maintainers Patched 21,337 Flaws Found by Its AI Scanner",
+      "lien": "https://thehackernews.com/2026/12/anthropic-says-open-source-maintainers.html",
+      "source": "The Hacker News",
+      "langue": "en",
+      "date": "2026-12-23T19:36:16.000Z",
+      "axe": "Actu cyber",
+      "extrait": "Anthropic on Tuesday released an updated version of its OSS Scanner tool, stating open-source maintainers fixed 21,337 vulnerabilities reported using the opt-in vulnerability scanner since it was launched in October…"
+    },
+    {
+      "titre": "W3C resets all account passwords after hackers breach its systems",
+      "lien": "https://www.bleepingcomputer.com/news/security/w3c-resets-all-account-passwords-after-hackers-breach-its-systems/",
+      "source": "BleepingComputer",
+      "langue": "en",
+      "date": "2026-12-23T18:33:14.000Z",
+      "axe": "Actu cyber",
+      "extrait": "The World Wide Web Consortium (W3C) disclosed a security breach that exposed account credentials, internal databases, emails, confidential documents, and source code. [...]"
+    },
+    {
+      "titre": "DigiCert, Barnes & Noble sites compromised to steal credit cards",
+      "lien": "https://www.bleepingcomputer.com/news/security/digicert-barnes-and-noble-sites-compromised-to-steal-credit-cards/",
+      "source": "BleepingComputer",
+      "langue": "en",
+      "date": "2026-12-23T17:40:49.000Z",
+      "axe": "Actu cyber",
+      "extrait": "Hackers compromised third-party scripts used by companies including DigiCert and Barnes & Noble, planting malicious code that stole payment card data from DigiCert's checkout page. [...]"
+    },
+    {
+      "titre": "New WA Sync Malware Steals WhatsApp Web Sessions, Browser Cookies, and Saved Passwords",
+      "lien": "https://thehackernews.com/2026/12/new-wa-sync-malware-steals-whatsapp-web.html",
+      "source": "The Hacker News",
+      "langue": "en",
+      "date": "2026-12-23T16:50:51.000Z",
+      "axe": "Actu cyber",
+      "extrait": "Cybersecurity researchers have disclosed details of a large WhatsApp account-theft operation targeting small and medium businesses in the Asia-Pacific region, particularly in Southeast Asia. \"Via a single corrupted…"
+    },
+    {
+      "titre": "Critical MongoDB Ops Manager Flaw Lets Unauthenticated Attackers Reset Admin Passwords",
+      "lien": "https://thehackernews.com/2026/12/critical-mongodb-ops-manager-flaw-lets.html",
+      "source": "The Hacker News",
+      "langue": "en",
+      "date": "2026-12-23T16:09:00.000Z",
+      "axe": "Actu cyber",
+      "extrait": "A critical flaw in MongoDB Ops Manager lets an attacker without a login set the password of another local user account, including the Global Owner, the management console's most privileged account. MongoDB disclosed the…"
+    },
+    {
+      "titre": "Grafana Patches Critical SQL Expressions Flaw That Could Let Viewers Execute Arbitrary Code",
+      "lien": "https://thehackernews.com/2026/12/grafana-patches-critical-sql.html",
+      "source": "The Hacker News",
+      "langue": "en",
+      "date": "2026-12-23T15:43:25.000Z",
+      "axe": "Actu cyber",
+      "extrait": "Grafana Labs has patched a critical vulnerability in Grafana, its monitoring and dashboard software, that could crash a server and \"could be used to execute arbitrary code as the Grafana process,\" the company said in an…"
+    },
+    {
+      "titre": "New Year, New Security Habits: Start the Year Cyber Safe",
+      "lien": "https://blog.knowbe4.com/new-year-security-habits-cyber-safe",
+      "source": "KnowBe4",
+      "langue": "en",
+      "date": "2026-12-23T13:00:01.000Z",
+      "axe": "Vishing",
+      "extrait": "As the threat landscape has evolved significantly, scammers increasingly leverage artificial intelligence to craft sophisticated messages, replicate voices and generate convincing synthetic videos, rendering traditional…"
     },
     {
       "titre": "New Demon Cookies Phishing Kit Enables Microsoft 365 Account Takeover Despite MFA",
@@ -174,51 +237,6 @@
       "date": "2026-12-22T17:31:20.000Z",
       "axe": "Phishing",
       "extrait": "Cybersecurity researchers have disclosed details of a previously unreported adversary-in-the-middle (AitM) phishing kit called Demon Cookies that's used to steal access to Microsoft 365 accounts even with multi-factor…"
-    },
-    {
-      "titre": "Vercel removes 9,100 malicious AI skills stealing Windows credentials",
-      "lien": "https://www.bleepingcomputer.com/news/security/vercel-removes-9-100-malicious-ai-skills-stealing-windows-credentials/",
-      "source": "BleepingComputer",
-      "langue": "en",
-      "date": "2026-12-22T16:32:08.000Z",
-      "axe": "Actu cyber",
-      "extrait": "Threat actors flooded the top of Vercel's skills.sh rankings with thousands of malicious AI agent skills designed to deliver Windows malware that steals browser data, cryptocurrency wallets, and Steam and Roblox…"
-    },
-    {
-      "titre": "USPS confirms cyberattack after 'The Cabal' claims data theft",
-      "lien": "https://www.bleepingcomputer.com/news/security/usps-confirms-cyberattack-after-the-cabal-claims-data-theft/",
-      "source": "BleepingComputer",
-      "langue": "en",
-      "date": "2026-12-22T15:36:47.000Z",
-      "axe": "Actu cyber",
-      "extrait": "The United States Postal Service (USPS) has confirmed a cybersecurity incident after a data theft extortion group known as The Cabal claimed to have stolen customer, employee, and financial data from the agency. [...]"
-    },
-    {
-      "titre": "CyberheistNews Vol 16 #50 Cyber Attacks Are Suddenly Everywhere And CEOs Freak Out",
-      "lien": "https://blog.knowbe4.com/cyberheistnews-vol-16-50-cyber-attacks-are-suddenly-everywhere-and-ceos-freak-out",
-      "source": "KnowBe4",
-      "langue": "en",
-      "date": "2026-12-22T15:30:07.000Z",
-      "axe": "Actu cyber",
-      "extrait": ""
-    },
-    {
-      "titre": "Hackers Abuse PyMilvus Release Pipeline to Target Cloud and AI Developer Credentials",
-      "lien": "https://thehackernews.com/2026/12/hackers-abuse-pymilvus-release-pipeline.html",
-      "source": "The Hacker News",
-      "langue": "en",
-      "date": "2026-12-22T14:53:38.000Z",
-      "axe": "Actu cyber",
-      "extrait": "Cybersecurity researchers have disclosed a software supply chain attack targeting PyMilvus, the official Python SDK for Zilliz's open-source Milvus vector database. According to reports from Aikido, Endor Labs, JFrog, OX…"
-    },
-    {
-      "titre": "Yazio breach exposes deeply personal data of millions of users",
-      "lien": "https://www.malwarebytes.com/blog/data-breaches/2026/12/yazio-breach-exposes-deeply-personal-data-of-millions-of-users",
-      "source": "Malwarebytes",
-      "langue": "en",
-      "date": "2026-12-22T13:24:18.000Z",
-      "axe": "Actu cyber",
-      "extrait": "A breach at calorie-tracking app Yazio may have exposed users’ weight, height, dietary goals, and other personal information."
     },
     {
       "titre": "Cyberattaques agentiques : les entreprises invitées à se préparer à une déconnexion d'Internet",
@@ -500,15 +518,6 @@
       "extrait": "Cloudflare et OpenDNS quittent la Belgique, menaçant la connectivité des particuliers et des entreprises. Cet article Belgique : Cloudflare et OpenDNS arrêtent leurs DNS publics est apparu en premier sur ZATAZ.COM ."
     },
     {
-      "titre": "PHP corrige cinq failles critiques dans ses versions 8.2 à 8.6",
-      "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/php-corrige-cinq-failles-critiques-dans-ses-versions-8-2-a-8-6",
-      "source": "Le Monde Informatique",
-      "langue": "fr",
-      "date": "2026-12-17T16:53:48.000Z",
-      "axe": "Actu cyber",
-      "extrait": "L'équipe de développement de PHP a publié ce 17 décembre les correctifs de sécurité annoncés la veille. Parmi les vulnérabilités corrigées, plusieurs peuvent conduire à l'exécution de code à distance ou à des injections…"
-    },
-    {
       "titre": "Warning: Phishing Lures Are Posing as Customer Complaints",
       "lien": "https://blog.knowbe4.com/warning-phishing-lures-are-posing-as-customer-complaints",
       "source": "KnowBe4",
@@ -588,15 +597,6 @@
       "date": "2026-12-14T14:04:56.000Z",
       "axe": "Phishing",
       "extrait": "Attackers sent more than 10 million phishing emails impersonating well-known brands that passed Microsoft 365 email authentication checks by exploiting a flaw in the service dubbed SoftSeal. [...]"
-    },
-    {
-      "titre": "Our First Office Day in Utrecht: Securing the Whole Workforce, Humans and AI Agents",
-      "lien": "https://blog.knowbe4.com/office-day-utrecht-securing-humans-ai-agents",
-      "source": "KnowBe4",
-      "langue": "en",
-      "date": "2026-12-14T13:00:00.000Z",
-      "axe": "Phishing",
-      "extrait": "Phishing is on the rise, and almost half of phishing attempts avoid Secure Email Gateways (SEGs). At the same time, AI agents now send emails, access systems, and make decisions alongside employees; and attackers are…"
     },
     {
       "titre": "Microsoft 365 : une campagne de phishing compromet 305 organisations",
