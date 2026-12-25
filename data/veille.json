@@ -1,5 +1,5 @@
 {
-  "miseAJour": "2026-12-24T12:13:15.657Z",
+  "miseAJour": "2026-12-25T11:59:36.591Z",
   "sources": [
     "CERT-FR",
     "Cybermalveillance.gouv.fr",
@@ -44,7 +44,7 @@
       "url": "https://www.lemondeinformatique.fr/flux-rss/thematique/securite/rss.xml",
       "ok": true,
       "lus": 50,
-      "gardes": 32
+      "gardes": 31
     },
     {
       "source": "BleepingComputer",
@@ -76,6 +76,141 @@
     }
   ],
   "articles": [
+    {
+      "titre": "Lazarus Deploys Rewritten BLINDINGCAN With Tools to Decrypt Chrome and Edge Passwords",
+      "lien": "https://thehackernews.com/2026/12/lazarus-deploys-rewritten-blindingcan.html",
+      "source": "The Hacker News",
+      "langue": "en",
+      "date": "2026-12-25T10:01:01.000Z",
+      "axe": "Actu cyber",
+      "extrait": "Cybersecurity researchers have identified a new generation of a backdoor called BLINDINGCAN that has been put to use by the North Korea-linked Lazarus Group (aka Hidden Cobra), targeting a machine in Japan in November…"
+    },
+    {
+      "titre": "Researcher Finds 3 wolfSSL Client Certificate Bypasses, All Patched With No CVEs to Track",
+      "lien": "https://thehackernews.com/2026/12/researcher-finds-3-wolfssl-client.html",
+      "source": "The Hacker News",
+      "langue": "en",
+      "date": "2026-12-25T09:15:38.000Z",
+      "axe": "Actu cyber",
+      "extrait": "An nginx server that rejected a client's certificate accepted the same client's next request, because the failed first attempt had changed which certificate authorities the server trusted. The result, disclosed this week…"
+    },
+    {
+      "titre": "iOS Certificate Flaw Could Let Nearby Attackers Force iPhones to Open AirDrop PDFs Without a Tap",
+      "lien": "https://thehackernews.com/2026/12/researchers-exploit-ios-certificate.html",
+      "source": "The Hacker News",
+      "langue": "en",
+      "date": "2026-12-25T06:53:34.000Z",
+      "axe": "Actu cyber",
+      "extrait": "A certificate flaw in iOS let a nearby attacker pose as an iPhone's owner via AirDrop and push a file that opened without a tap, even on phones set to receive only from contacts, security firm Calif reported yesterday…"
+    },
+    {
+      "titre": "Leaked Adoptium Key Used to Sign Temurin 17 Marketplace Listing with Altered Download URL",
+      "lien": "https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html",
+      "source": "The Hacker News",
+      "langue": "en",
+      "date": "2026-12-25T06:09:38.000Z",
+      "axe": "Actu cyber",
+      "extrait": "A bot account belonging to Eclipse Adoptium pointed the marketplace download link for a Linux build of Eclipse Temurin 17, the project's widely used free Java development kit, at an outside web host for just over four…"
+    },
+    {
+      "titre": "Google Uncovers Linux Backdoor Hidden in Anacron Package Shipped with Ubuntu and Debian",
+      "lien": "https://thehackernews.com/2026/12/google-uncovers-linux-backdoor-hidden.html",
+      "source": "The Hacker News",
+      "langue": "en",
+      "date": "2026-12-25T05:46:28.000Z",
+      "axe": "Actu cyber",
+      "extrait": "Cybersecurity researchers have disclosed details of a backdoor inserted into Debian's anacron that's capable of running a small, preselected payload with root privileges. The modification, which originally occurred in…"
+    },
+    {
+      "titre": "Singapore healthcare data breach impacts 1.1 million people",
+      "lien": "https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/",
+      "source": "BleepingComputer",
+      "langue": "en",
+      "date": "2026-12-24T20:35:45.000Z",
+      "axe": "Actu cyber",
+      "extrait": "Singapore's NHG Health has disclosed a data breach affecting approximately 1.1 million people, with the country's health minister indicating that threat actors may have used AI tools in the attack. [...]"
+    },
+    {
+      "titre": "Amendes.gouv.fr : un pirate revendique la fuite de 2,7 millions d'amendes et de données bancaires",
+      "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/amendes-gouv-fr-un-pirate-revendique-la-fuite-de-2-7-millions-d-amendes-et-de-donnees-bancaires",
+      "source": "Le Monde Informatique",
+      "langue": "fr",
+      "date": "2026-12-24T18:19:58.000Z",
+      "axe": "Actu cyber",
+      "extrait": "Plus de 21 ans de contraventions et des données de cartes bancaires, partiellement masquées, circuleraient sur un forum cybercriminel. Un pirate affirme les avoir extraites du portail de paiement des amendes de l'État…"
+    },
+    {
+      "titre": "MaQuestionMedicale : une fuite de données revendiquée",
+      "lien": "https://www.zataz.com/maquestionmedicale-une-fuite-de-donnees-revendiquee/",
+      "source": "ZATAZ",
+      "langue": "fr",
+      "date": "2026-12-24T16:33:58.000Z",
+      "axe": "Actu cyber",
+      "extrait": "MaQuestionMedicale : un pirate revendique une fuite concernant 158 463 personnes et des pharmacies. Cet article MaQuestionMedicale : une fuite de données revendiquée est apparu en premier sur ZATAZ.COM ."
+    },
+    {
+      "titre": "Maty : près de deux millions de personnes ciblées par une fuite présumée",
+      "lien": "https://www.zataz.com/maty-pres-de-deux-millions-de-personnes-ciblees-par-une-fuite-presumee/",
+      "source": "ZATAZ",
+      "langue": "fr",
+      "date": "2026-12-24T16:12:01.000Z",
+      "axe": "Actu cyber",
+      "extrait": "Un pirate revendique la vente de près de deux millions de fiches personnelles attribuées au bijoutier Maty. Cet article Maty : près de deux millions de personnes ciblées par une fuite présumée est apparu en premier sur…"
+    },
+    {
+      "titre": "PaperCut Warns of Active Exploitation of Multiple Unpatched Flaws in Internet-Facing NG/MF Servers",
+      "lien": "https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html",
+      "source": "The Hacker News",
+      "langue": "en",
+      "date": "2026-12-24T16:02:30.000Z",
+      "axe": "Actu cyber",
+      "extrait": "PaperCut has warned that threat actors are actively exploiting multiple zero-day vulnerabilities in internet-facing instances of its NG/MF print management software through what it describes as artificial intelligence…"
+    },
+    {
+      "titre": "Amendes.gouv.fr : 2,7 millions d’amendes dans la nature ?",
+      "lien": "https://www.zataz.com/amendes-gouv-fr-27-millions-damendes-dans-la-nature/",
+      "source": "ZATAZ",
+      "langue": "fr",
+      "date": "2026-12-24T15:46:14.000Z",
+      "axe": "Actu cyber",
+      "extrait": "Angel_Batista revendique la fuite de 2,7 millions d’amendes françaises et la divulgation d’informations bancaires. Cet article Amendes.gouv.fr : 2,7 millions d’amendes dans la nature ? est apparu en premier sur ZATAZ.COM…"
+    },
+    {
+      "titre": "Hackers Plant Card-Skimming Loaders on 300+ Payment Pages, Including Tax and Social Security Portals",
+      "lien": "https://thehackernews.com/2026/12/hackers-plant-card-skimming-loaders-on.html",
+      "source": "The Hacker News",
+      "langue": "en",
+      "date": "2026-12-24T14:09:37.000Z",
+      "axe": "Actu cyber",
+      "extrait": "The card stealer that was discovered last month on dozens of U.S. newspaper checkout pages has been identified as a single deployment that's part of a much broader operation that spans more than 300 payment pages in…"
+    },
+    {
+      "titre": "ThreatsDay: Signal Tip Line Hijack, Malicious AI Model Repo, 83-Country Botnet and 17 More Stories",
+      "lien": "https://thehackernews.com/2026/12/threatsday-signal-tip-line-hijack.html",
+      "source": "The Hacker News",
+      "langue": "en",
+      "date": "2026-12-24T14:06:20.000Z",
+      "axe": "Actu cyber",
+      "extrait": "A few government websites in Australia are getting Christmas off. Some even have a date and time to be back at work. The people suspected of hijacking a newsroom's confidential tip line seem to have kept regular office…"
+    },
+    {
+      "titre": "KFC Japan warns of data breach affecting up to 17.45 million customers",
+      "lien": "https://www.bleepingcomputer.com/news/security/kfc-japan-warns-of-data-breach-affecting-up-to-1745-million-customers/",
+      "source": "BleepingComputer",
+      "langue": "en",
+      "date": "2026-12-24T14:00:43.000Z",
+      "axe": "Actu cyber",
+      "extrait": "KFC Japan disclosed that hackers breached a third-party cloud-based data analytics service used by the company, exposing personal information belonging to KFC app users. [...]"
+    },
+    {
+      "titre": "PaperCut NG, MF servers targeted in AI-assisted zero-day attacks",
+      "lien": "https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/",
+      "source": "BleepingComputer",
+      "langue": "en",
+      "date": "2026-12-24T13:02:50.000Z",
+      "axe": "Actu cyber",
+      "extrait": "Printing software company PaperCut is warning that hackers are using AI tools to exploit complex chains of vulnerabilities in internet-facing NG and MF servers. [...]"
+    },
     {
       "titre": "Microsoft shares mitigations for unpatched Windows SMB flaw",
       "lien": "https://www.bleepingcomputer.com/news/security/microsoft-shares-mitigations-for-unpatched-windows-smb-flaw/",
@@ -113,15 +248,6 @@
       "extrait": "Multiple security vulnerabilities impacting Trellix HX appliances have come under active exploitation, European cybersecurity agencies have warned. The three critical-severity security flaws are listed below…"
     },
     {
-      "titre": "Malwarebytes earns top certification in all 6 MRG Effitas tests of 2026",
-      "lien": "https://www.malwarebytes.com/blog/product/2026/12/malwarebytes-earns-top-certification-in-all-6-mrg-effitas-tests-of-2026",
-      "source": "Malwarebytes",
-      "langue": "en",
-      "date": "2026-12-24T09:06:11.000Z",
-      "axe": "Actu cyber",
-      "extrait": "Malwarebytes Premium Security was the only product to earn Level 1 Certification in every MRG Effitas consumer security assessment this year."
-    },
-    {
       "titre": "Comment les cybercriminels délèguent leurs attaques à des agents IA",
       "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/comment-les-cybercriminels-deleguent-leurs-attaques-a-des-agents-ia",
       "source": "Le Monde Informatique",
@@ -129,96 +255,6 @@
       "date": "2026-12-24T08:00:00.000Z",
       "axe": "Actu cyber",
       "extrait": "En cinq jours, un attaquant a sollicité plus de 17 000 fois deux modèles de langage pour cibler des établissements financiers. Microsoft estime ses dépenses d'inférence à 30 dollars. Des conversations retrouvées sur des…"
-    },
-    {
-      "titre": "Microsoft Warns of Unpatched SMB Flaw That Defeats Signing in Windows 11 and Windows Server",
-      "lien": "https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html",
-      "source": "The Hacker News",
-      "langue": "en",
-      "date": "2026-12-24T06:32:03.000Z",
-      "axe": "Actu cyber",
-      "extrait": "Windows 11 and Windows Server carry an unpatched flaw in SMB signing, the protection meant to stop file-sharing traffic from being tampered with in transit, Microsoft warned yesterday. An attacker who can intercept a…"
-    },
-    {
-      "titre": "Hackers Exploit Two Quantum CatDV Zero-Days to Create Admin Accounts and Write Files",
-      "lien": "https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html",
-      "source": "The Hacker News",
-      "langue": "en",
-      "date": "2026-12-24T05:48:28.000Z",
-      "axe": "Actu cyber",
-      "extrait": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Wednesday added four vulnerabilities impacting Six Apart Movable Type and Quantum CatDV Server to its Known Exploited Vulnerabilities (KEV) catalog…"
-    },
-    {
-      "titre": "Casio says Yotpo breach exposed 1.35 million customer records",
-      "lien": "https://www.bleepingcomputer.com/news/security/casio-says-yotpo-breach-exposed-135-million-customer-records/",
-      "source": "BleepingComputer",
-      "langue": "en",
-      "date": "2026-12-23T20:56:29.000Z",
-      "axe": "Actu cyber",
-      "extrait": "Casio confirmed that a data breach at its third-party service provider Yotpo exposed information belonging to its customers. [...]"
-    },
-    {
-      "titre": "Australian agencies pause online services over holidays to thwart hackers",
-      "lien": "https://www.bleepingcomputer.com/news/security/australian-agencies-pause-online-services-over-holidays-to-thwart-hackers/",
-      "source": "BleepingComputer",
-      "langue": "en",
-      "date": "2026-12-23T20:19:22.000Z",
-      "axe": "Actu cyber",
-      "extrait": "Several Australian federal agencies are taking some online services offline over the Christmas and New Year holidays as a cybersecurity precaution. [...]"
-    },
-    {
-      "titre": "Anthropic Says Open-Source Maintainers Patched 21,337 Flaws Found by Its AI Scanner",
-      "lien": "https://thehackernews.com/2026/12/anthropic-says-open-source-maintainers.html",
-      "source": "The Hacker News",
-      "langue": "en",
-      "date": "2026-12-23T19:36:16.000Z",
-      "axe": "Actu cyber",
-      "extrait": "Anthropic on Tuesday released an updated version of its OSS Scanner tool, stating open-source maintainers fixed 21,337 vulnerabilities reported using the opt-in vulnerability scanner since it was launched in October…"
-    },
-    {
-      "titre": "W3C resets all account passwords after hackers breach its systems",
-      "lien": "https://www.bleepingcomputer.com/news/security/w3c-resets-all-account-passwords-after-hackers-breach-its-systems/",
-      "source": "BleepingComputer",
-      "langue": "en",
-      "date": "2026-12-23T18:33:14.000Z",
-      "axe": "Actu cyber",
-      "extrait": "The World Wide Web Consortium (W3C) disclosed a security breach that exposed account credentials, internal databases, emails, confidential documents, and source code. [...]"
-    },
-    {
-      "titre": "DigiCert, Barnes & Noble sites compromised to steal credit cards",
-      "lien": "https://www.bleepingcomputer.com/news/security/digicert-barnes-and-noble-sites-compromised-to-steal-credit-cards/",
-      "source": "BleepingComputer",
-      "langue": "en",
-      "date": "2026-12-23T17:40:49.000Z",
-      "axe": "Actu cyber",
-      "extrait": "Hackers compromised third-party scripts used by companies including DigiCert and Barnes & Noble, planting malicious code that stole payment card data from DigiCert's checkout page. [...]"
-    },
-    {
-      "titre": "New WA Sync Malware Steals WhatsApp Web Sessions, Browser Cookies, and Saved Passwords",
-      "lien": "https://thehackernews.com/2026/12/new-wa-sync-malware-steals-whatsapp-web.html",
-      "source": "The Hacker News",
-      "langue": "en",
-      "date": "2026-12-23T16:50:51.000Z",
-      "axe": "Actu cyber",
-      "extrait": "Cybersecurity researchers have disclosed details of a large WhatsApp account-theft operation targeting small and medium businesses in the Asia-Pacific region, particularly in Southeast Asia. \"Via a single corrupted…"
-    },
-    {
-      "titre": "Critical MongoDB Ops Manager Flaw Lets Unauthenticated Attackers Reset Admin Passwords",
-      "lien": "https://thehackernews.com/2026/12/critical-mongodb-ops-manager-flaw-lets.html",
-      "source": "The Hacker News",
-      "langue": "en",
-      "date": "2026-12-23T16:09:00.000Z",
-      "axe": "Actu cyber",
-      "extrait": "A critical flaw in MongoDB Ops Manager lets an attacker without a login set the password of another local user account, including the Global Owner, the management console's most privileged account. MongoDB disclosed the…"
-    },
-    {
-      "titre": "Grafana Patches Critical SQL Expressions Flaw That Could Let Viewers Execute Arbitrary Code",
-      "lien": "https://thehackernews.com/2026/12/grafana-patches-critical-sql.html",
-      "source": "The Hacker News",
-      "langue": "en",
-      "date": "2026-12-23T15:43:25.000Z",
-      "axe": "Actu cyber",
-      "extrait": "Grafana Labs has patched a critical vulnerability in Grafana, its monitoring and dashboard software, that could crash a server and \"could be used to execute arbitrary code as the Grafana process,\" the company said in an…"
     },
     {
       "titre": "New Year, New Security Habits: Start the Year Cyber Safe",
@@ -473,24 +509,6 @@
       "extrait": "Booking.com alerte sur une fuite d’identités. Quels risques pour les voyageurs et comment se protéger ? Cet article Booking.com : alerte sur les données d’identité est apparu en premier sur ZATAZ.COM ."
     },
     {
-      "titre": "Alerte ZATAZ : attention à la fausse mise à jour Ledger",
-      "lien": "https://www.zataz.com/alerte-zataz-attention-a-la-fausse-mise-a-jour-ledger/",
-      "source": "ZATAZ",
-      "langue": "fr",
-      "date": "2026-12-18T15:10:38.000Z",
-      "axe": "Actu cyber",
-      "extrait": "ZATAZ alerte sur une fausse mise à jour Ledger destinée à piéger les détenteurs de cryptomonnaies. Cet article Alerte ZATAZ : attention à la fausse mise à jour Ledger est apparu en premier sur ZATAZ.COM ."
-    },
-    {
-      "titre": "Paiement en ligne : cloisonner pour mieux se protéger",
-      "lien": "https://www.zataz.com/paiement-en-ligne-cloisonner-pour-mieux-se-proteger/",
-      "source": "ZATAZ",
-      "langue": "fr",
-      "date": "2026-12-18T13:31:00.000Z",
-      "axe": "Actu cyber",
-      "extrait": "Carte prépayée : cloisonnez vos paiements en ligne pour limiter votre exposition aux risques de fraude. Cet article Paiement en ligne : cloisonner pour mieux se protéger est apparu en premier sur ZATAZ.COM ."
-    },
-    {
       "titre": "TOAD Attacks: How Callback Phishing Weaponizes The Phone Number",
       "lien": "https://blog.knowbe4.com/toad-attacks-callback-phishing-phone-number",
       "source": "KnowBe4",
@@ -498,24 +516,6 @@
       "date": "2026-12-18T13:00:02.000Z",
       "axe": "Phishing",
       "extrait": ""
-    },
-    {
-      "titre": "Cormeilles-en-Parisis : Majin diffuse 225 979 documents",
-      "lien": "https://www.zataz.com/cormeilles-en-parisis-majin-diffuse-225-979-documents/",
-      "source": "ZATAZ",
-      "langue": "fr",
-      "date": "2026-12-18T10:06:09.000Z",
-      "axe": "Actu cyber",
-      "extrait": "Cyberattaque à Cormeilles-en-Parisis : Majin revendique la diffusion de 225 979 documents dérobés à la mairie. Cet article Cormeilles-en-Parisis : Majin diffuse 225 979 documents est apparu en premier sur ZATAZ.COM ."
-    },
-    {
-      "titre": "Belgique : Cloudflare et OpenDNS arrêtent leurs DNS publics",
-      "lien": "https://www.zataz.com/belgique-cloudflare-et-opendns-arretent-leurs-dns-publics/",
-      "source": "ZATAZ",
-      "langue": "fr",
-      "date": "2026-12-17T17:08:28.000Z",
-      "axe": "Actu cyber",
-      "extrait": "Cloudflare et OpenDNS quittent la Belgique, menaçant la connectivité des particuliers et des entreprises. Cet article Belgique : Cloudflare et OpenDNS arrêtent leurs DNS publics est apparu en premier sur ZATAZ.COM ."
     },
     {
       "titre": "Warning: Phishing Lures Are Posing as Customer Complaints",
