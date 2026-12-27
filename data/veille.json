@@ -1,5 +1,5 @@
 {
-  "miseAJour": "2026-12-26T11:30:37.198Z",
+  "miseAJour": "2026-12-27T11:39:44.922Z",
   "sources": [
     "CERT-FR",
     "Cybermalveillance.gouv.fr",
@@ -76,6 +76,33 @@
     }
   ],
   "articles": [
+    {
+      "titre": "Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack",
+      "lien": "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/",
+      "source": "BleepingComputer",
+      "langue": "en",
+      "date": "2026-12-26T16:49:38.000Z",
+      "axe": "Actu cyber",
+      "extrait": "Florida healthcare system Orlando Health has confirmed that it's recent disruptions were caused by an ARTEX AI-powered cyberattack that forced the organization to take IT systems offline. [...]"
+    },
+    {
+      "titre": "Coinbase confirms Christmas Day exploit after $80 million in crypto withdrawals",
+      "lien": "https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/",
+      "source": "BleepingComputer",
+      "langue": "en",
+      "date": "2026-12-26T15:32:34.000Z",
+      "axe": "Actu cyber",
+      "extrait": "Cryptocurrency exchange Coinbase has confirmed that threat actors exploited a vulnerability in its platform on Christmas Day to steal corporate funds, following reports of over $86 million in suspicious cryptocurrency…"
+    },
+    {
+      "titre": "Kali Linux 2026.4 released with 5 new tools, GNOME 51",
+      "lien": "https://www.bleepingcomputer.com/news/security/kali-linux-20264-released-with-5-new-tools-gnome-51/",
+      "source": "BleepingComputer",
+      "langue": "en",
+      "date": "2026-12-26T14:31:40.000Z",
+      "axe": "Actu cyber",
+      "extrait": "Kali Linux released version 2026.4, its final update of the year, introducing five new hacking tools, the GNOME 51 desktop environment, numerous security updates, and improved Kali NetHunter support for smartwatches…"
+    },
     {
       "titre": "Nexi Breach Exposes Card Data From About 42,000 Transactions, Including Some CVVs",
       "lien": "https://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html",
@@ -194,15 +221,6 @@
       "extrait": "Cybersecurity researchers have disclosed details of a backdoor inserted into Debian's anacron that's capable of running a small, preselected payload with root privileges. The modification, which originally occurred in…"
     },
     {
-      "titre": "Singapore healthcare data breach impacts 1.1 million people",
-      "lien": "https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/",
-      "source": "BleepingComputer",
-      "langue": "en",
-      "date": "2026-12-24T20:35:45.000Z",
-      "axe": "Actu cyber",
-      "extrait": "Singapore's NHG Health has disclosed a data breach affecting approximately 1.1 million people, with the country's health minister indicating that threat actors may have used AI tools in the attack. [...]"
-    },
-    {
       "titre": "Amendes.gouv.fr : un pirate revendique la fuite de 2,7 millions d'amendes et de données bancaires",
       "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/amendes-gouv-fr-un-pirate-revendique-la-fuite-de-2-7-millions-d-amendes-et-de-donnees-bancaires",
       "source": "Le Monde Informatique",
@@ -230,15 +248,6 @@
       "extrait": "Un pirate revendique la vente de près de deux millions de fiches personnelles attribuées au bijoutier Maty. Cet article Maty : près de deux millions de personnes ciblées par une fuite présumée est apparu en premier sur…"
     },
     {
-      "titre": "PaperCut Warns of Active Exploitation of Multiple Unpatched Flaws in Internet-Facing NG/MF Servers",
-      "lien": "https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html",
-      "source": "The Hacker News",
-      "langue": "en",
-      "date": "2026-12-24T16:02:30.000Z",
-      "axe": "Actu cyber",
-      "extrait": "PaperCut has warned that threat actors are actively exploiting multiple zero-day vulnerabilities in internet-facing instances of its NG/MF print management software through what it describes as artificial intelligence…"
-    },
-    {
       "titre": "Amendes.gouv.fr : 2,7 millions d’amendes dans la nature ?",
       "lien": "https://www.zataz.com/amendes-gouv-fr-27-millions-damendes-dans-la-nature/",
       "source": "ZATAZ",
@@ -246,15 +255,6 @@
       "date": "2026-12-24T15:46:14.000Z",
       "axe": "Actu cyber",
       "extrait": "Angel_Batista revendique la fuite de 2,7 millions d’amendes françaises et la divulgation d’informations bancaires. Cet article Amendes.gouv.fr : 2,7 millions d’amendes dans la nature ? est apparu en premier sur ZATAZ.COM…"
-    },
-    {
-      "titre": "Hackers Plant Card-Skimming Loaders on 300+ Payment Pages, Including Tax and Social Security Portals",
-      "lien": "https://thehackernews.com/2026/12/hackers-plant-card-skimming-loaders-on.html",
-      "source": "The Hacker News",
-      "langue": "en",
-      "date": "2026-12-24T14:09:37.000Z",
-      "axe": "Actu cyber",
-      "extrait": "The card stealer that was discovered last month on dozens of U.S. newspaper checkout pages has been identified as a single deployment that's part of a much broader operation that spans more than 300 payment pages in…"
     },
     {
       "titre": "Comment les cybercriminels délèguent leurs attaques à des agents IA",
