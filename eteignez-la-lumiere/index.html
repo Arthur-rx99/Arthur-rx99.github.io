@@ -288,6 +288,13 @@ function dedans(T){
   if(!P){const X=W*.36,Y=H*.3,l=W*.15;c.fillStyle=BLEU;c.beginPath();c.roundRect(X,Y,l,6*u,3*u);c.fill();let k=X+10*u;
     [[11,46,BLEU],[9,40,CREME],[14,50,CREME],[10,43,BLEU],[12,37,CREME]].forEach(([a,b,f])=>{c.fillStyle=f;plume(3*u);c.beginPath();c.rect(k,Y-b*u,a*u,b*u-1);c.fill();c.stroke();k+=(a+3)*u});
     c.fillStyle='#fff';c.beginPath();c.arc(X+l-24*u,Y-14*u,12*u,0,7);c.fill();c.stroke()}
+  // horloge : les aiguilles suivent v.min, donc elles remontent le temps
+  {const X=W*(P?.545:.6),Y=H*(P?.262:.2),R=(P?29:44)*u,m=v.min,aig=(a,l,ep,col,q=0)=>{const k=a*Math.PI*2-Math.PI/2;plume(ep*u,col);c.beginPath();c.moveTo(X-Math.cos(k)*q*R,Y-Math.sin(k)*q*R);c.lineTo(X+Math.cos(k)*l*R,Y+Math.sin(k)*l*R);c.stroke()};
+   c.fillStyle='#DDD3B8';c.beginPath();c.arc(X+3*u,Y+4*u,R+2*u,0,7);c.fill();
+   c.fillStyle='#fff';plume(e);c.beginPath();c.arc(X,Y,R,0,7);c.fill();c.stroke();
+   for(let i=0;i<12;i++){const k=i*Math.PI/6,g=i%3?.8:.7;plume((i%3?1.6:2.8)*u);c.beginPath();c.moveTo(X+Math.cos(k)*g*R,Y+Math.sin(k)*g*R);c.lineTo(X+Math.cos(k)*.85*R,Y+Math.sin(k)*.85*R);c.stroke()}
+   aig(m/720,.44,4,BLEU);aig(m/60,.66,3,BLEU);if(!calme)aig(Math.floor(T/1000)%60/60,.7,1.4,'#8fa2ff',.18);
+   c.fillStyle=BLEU;c.beginPath();c.arc(X,Y,3.2*u,0,7);c.fill()}
   // suspension
   plume(e*.7);c.beginPath();c.moveTo(L.x,-5);c.lineTo(L.x,L.y-26*u);c.stroke();
   c.fillStyle='#fff';plume(e*.7);c.beginPath();c.arc(L.x,L.y+1*u,10*u,0,Math.PI);c.fill();c.stroke();
@@ -345,9 +352,12 @@ function personnage(X,Y,u,T){
   if(reste)ombre(sx+lg/2,sy+1*q,lg*.62);
   for(let i=0;i<reste*4;i++){const f=i%4==3,l=lg*(f?1.06:.94+rnd(i)*.06),x=sx+(lg-l)/2+(rnd(i+3)-.5)*6*q,hh=(f?8:7)*q,y=sy-(i+1)*7.4*q;c.fillStyle=f?BLEU:'#fff';plume(2.3*q);c.beginPath();c.roundRect(x,y,l,hh,2*q);c.fill();c.stroke();if(f){c.fillStyle=CREME;c.fillRect(x+l*.62,y+2.4*q,l*.22,3*q)}}
   // tasse
-  const m=W*(P?.27:.4),n=dY+15*q;ombre(m+3*q,n,17*q);plume(3.4*q);c.fillStyle='#fff';c.beginPath();c.arc(m+13*q,n-11*q,6*q,0,7);c.stroke();
+  const m=W*(P?.27:.4),n=dY+15*q,chaud=Math.max(0,Math.min(1,(1300-v.min)/200)),TA=mix('#bccaff','#ffffff',chaud);ombre(m+3*q,n,17*q);plume(3.4*q);c.fillStyle=TA;c.beginPath();c.arc(m+13*q,n-11*q,6*q,0,7);c.stroke();
   c.beginPath();c.moveTo(m-12*q,n-23*q);c.lineTo(m+12*q,n-23*q);c.lineTo(m+11*q,n-6*q);c.quadraticCurveTo(m+10*q,n,m+4*q,n);c.lineTo(m-4*q,n);c.quadraticCurveTo(m-10*q,n,m-11*q,n-6*q);c.closePath();c.fill();c.stroke();
-  c.globalAlpha=.5;plume(2.6*q);[-4,4].forEach((o,i)=>{const a=calme?0:Math.sin(T*.002+i)*3*q;c.beginPath();c.moveTo(m+o*q,n-29*q);c.bezierCurveTo(m+o*q+5*q+a,n-34*q,m+o*q-5*q-a,n-39*q,m+o*q+a,n-45*q);c.stroke()});c.globalAlpha=1;
+  // froid : un flocon. chaud : la vapeur monte de plus en plus haut
+  if(chaud<.4){c.globalAlpha=1-chaud/.4;plume(2.2*q,'#7f95ff');const fy=n-37*q+(calme?0:Math.sin(T*.0015)*1.5*q);c.beginPath();
+    for(let i=0;i<6;i++){const k=i*Math.PI/3+Math.PI/6,a=Math.cos(k),b=Math.sin(k),z=7.5*q;c.moveTo(m,fy);c.lineTo(m+a*z,fy+b*z);[-.7,.7].forEach(d=>{c.moveTo(m+a*z*.58,fy+b*z*.58);c.lineTo(m+a*z*.58+Math.cos(k+d)*z*.36,fy+b*z*.58+Math.sin(k+d)*z*.36)})}c.stroke();c.globalAlpha=1}
+  if(chaud>.4){const l=(8+20*chaud)*q;[-6,0,6].forEach((o,i)=>{const k=Math.max(0,Math.min(1,chaud*2.4-Math.abs(o)/6*.9));if(!k)return;const a=calme?0:Math.sin(T*.0025+i*1.7)*3*q,y0=n-28*q,h=l*(i==1?1.2:.9);c.globalAlpha=.62*k;plume(2.7*q);c.beginPath();c.moveTo(m+o*q,y0);c.bezierCurveTo(m+o*q+5*q+a,y0-h*.33,m+o*q-5*q-a,y0-h*.66,m+o*q+a,y0-h);c.stroke()});c.globalAlpha=1}
 }
 
 function image(T){
@@ -416,7 +426,7 @@ function montre(){$('h').value=18;regle();vue('fin')}
 const dit=x=>`${Math.floor(x)}\u00a0h${x%1?'\u00a030':''}`;
 function regle(){const h=+$('h').value,x=h-18;$('hv').textContent=dit(h);
   $('calc').textContent=x?`${x<1?'30 min':dit(x)} après 18 h, cinq soirs : ${dit(x*5)} par semaine.`:'La lumière est éteinte. Glissez vers votre heure à vous.';
-  v.lampe=x?1:0;v.pose=1-x/5;v.joie=0;pluie(Math.max(0,(x-1.5)/3.5));vers({t:1-x/5,pluie:pluieVoulue},350)}
+  v.lampe=x?1:0;v.pose=1-x/5;v.joie=0;pluie(Math.max(0,(x-1.5)/3.5));vers({t:1-x/5,pluie:pluieVoulue,min:h*60},350)}
 $('h').oninput=regle;
 $('entrer').onclick=$('fen').onclick=entrer;
 $('rejouer').onclick=()=>{if(occupe)return;S={phase:'intro',faites:[],son:S.son};anims=[];v={z:0,min:1307,t:0,pluie:1,lampe:1,pose:0,joie:0,tire:0,marche:0};pluie(1);vue('intro')};
