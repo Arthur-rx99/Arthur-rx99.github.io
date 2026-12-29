@@ -1,5 +1,5 @@
 {
-  "miseAJour": "2026-12-28T13:59:14.062Z",
+  "miseAJour": "2026-12-29T13:23:44.778Z",
   "sources": [
     "CERT-FR",
     "Cybermalveillance.gouv.fr",
@@ -65,7 +65,7 @@
       "url": "https://www.malwarebytes.com/blog/feed/index.xml",
       "ok": true,
       "lus": 20,
-      "gardes": 9
+      "gardes": 8
     },
     {
       "source": "KnowBe4",
@@ -77,139 +77,247 @@
   ],
   "articles": [
     {
-      "titre": "Microsoft Teams now lets admins block custom file extensions",
-      "lien": "https://www.bleepingcomputer.com/news/microsoft/microsoft-teams-now-lets-admins-block-custom-file-extensions/",
-      "source": "BleepingComputer",
-      "langue": "en",
-      "date": "2026-12-28T13:28:56.000Z",
-      "axe": "Actu cyber",
-      "extrait": "Microsoft Teams now lets administrators modify the list of file extensions commonly associated with security threats to meet their company's security requirements. [...]"
-    },
-    {
-      "titre": "Academic publishing giant Springer Nature hit by cyberattack",
-      "lien": "https://www.bleepingcomputer.com/news/security/academic-publishing-giant-springer-nature-hit-by-cyberattack/",
-      "source": "BleepingComputer",
-      "langue": "en",
-      "date": "2026-12-28T12:23:41.000Z",
-      "axe": "Actu cyber",
-      "extrait": "Academic publishing giant Springer Nature has taken some systems and digital platforms offline while investigating a cyberattack detected on Christmas Eve. [...]"
-    },
-    {
-      "titre": "2026: The year cybercriminals hired an AI workforce",
-      "lien": "https://www.malwarebytes.com/blog/ai/2026/12/2026-the-year-cybercriminals-hired-an-ai-workforce",
-      "source": "Malwarebytes",
-      "langue": "en",
-      "date": "2026-12-28T11:46:11.000Z",
-      "axe": "Actu cyber",
-      "extrait": "AI agents can now carry out complex cyberattacks with little human help. Here's how the new speed and scale of attacks will impact you."
-    },
-    {
-      "titre": "Critical Cacti Flaw Lets Attackers Create Admin Accounts Without Logging In on Some Nginx Setups",
-      "lien": "https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html",
+      "titre": "New \"BunkerBuster\" Linux Kernel Flaw Lets Attackers Reach Services Blocked by IPv6 Firewall Rules",
+      "lien": "https://thehackernews.com/2026/12/new-bunkerbuster-linux-kernel-flaw-lets.html",
       "source": "The Hacker News",
       "langue": "en",
-      "date": "2026-12-28T05:46:55.000Z",
+      "date": "2026-12-29T12:46:39.000Z",
       "axe": "Actu cyber",
-      "extrait": "A critical flaw in the Cacti network monitoring tool lets someone with no login create a permanent administrator account, a researcher has found. The bypass works only where nginx hands requests to PHP-FPM without first…"
+      "extrait": "A flaw in the Linux kernel can let traffic from the public IPv6 internet reach an SSH service that the server's own firewall blocks, researchers at Ikotas Labs, a security research firm, demonstrated yesterday. The flaw…"
     },
     {
-      "titre": "Intruder Breached Mistral AI's Vibe Sandboxes, Exposure of Customer Code and Secrets Unresolved",
-      "lien": "https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html",
+      "titre": "Laravel Livewire Patches Critical Flaw That Could Let Unauthenticated Attackers Execute PHP Code",
+      "lien": "https://thehackernews.com/2026/12/laravel-livewire-patches-critical-flaw.html",
       "source": "The Hacker News",
       "langue": "en",
-      "date": "2026-12-28T04:34:56.000Z",
+      "date": "2026-12-29T12:31:15.000Z",
       "axe": "Actu cyber",
-      "extrait": "An unidentified intruder accessed a limited number of Vibe sandboxes in early November, the French company Mistral AI told affected customers in an email last week. The sandboxes are temporary cloud workspaces where its…"
+      "extrait": "Livewire, a full-stack framework for Laravel, has released patches for a critical security flaw that, if successfully exploited, could result in remote code execution. The vulnerability, which does not have a CVE…"
     },
     {
-      "titre": "Critical Apache ActiveMQ Flaw Allows Unauthenticated RCE on Brokers with WebSockets Enabled",
-      "lien": "https://thehackernews.com/2026/12/critical-apache-activemq-flaw-allows.html",
-      "source": "The Hacker News",
-      "langue": "en",
-      "date": "2026-12-28T04:16:20.000Z",
-      "axe": "Actu cyber",
-      "extrait": "A critical flaw in the Apache ActiveMQ Classic message broker can allow an attacker to run code without logging in on any installation that keeps a WebSocket connector enabled and reachable. The fixed releases, 5.19.13…"
-    },
-    {
-      "titre": "Halo Takes Its Entire Hosted PSA Platform Offline After a No-Login Exploit for HaloPSA Goes Public",
-      "lien": "https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html",
-      "source": "The Hacker News",
-      "langue": "en",
-      "date": "2026-12-28T03:49:24.000Z",
-      "axe": "Actu cyber",
-      "extrait": "Attackers can run code on HaloPSA servers without signing in by using an exploit chain published yesterday that includes working proof-of-concept code, according to the researcher who developed it and the security…"
-    },
-    {
-      "titre": "Vim Flaw Can Run Commands When Users Open a Text File Despite Strict Modeline Checks",
-      "lien": "https://thehackernews.com/2026/12/vim-flaw-can-run-commands-when-users.html",
-      "source": "The Hacker News",
-      "langue": "en",
-      "date": "2026-12-28T03:04:29.000Z",
-      "axe": "Actu cyber",
-      "extrait": "Opening a specially crafted text file in a vulnerable version of terminal Vim can run operating system commands with the privileges of the person who opened it, the Vim project warned yesterday. The editor's strict…"
-    },
-    {
-      "titre": "Vodafone data breach exposes banking details of some UK customers",
-      "lien": "https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/",
+      "titre": "Red Hat takes Ansible Galaxy offline following security breach",
+      "lien": "https://www.bleepingcomputer.com/news/security/red-hat-takes-ansible-galaxy-offline-following-security-breach/",
       "source": "BleepingComputer",
       "langue": "en",
-      "date": "2026-12-27T16:40:59.000Z",
+      "date": "2026-12-29T12:28:42.000Z",
       "axe": "Actu cyber",
-      "extrait": "Vodafone has confirmed a data breach affecting fewer than 25,000 UK customers, potentially exposing personal information, bank account details, and partial payment card information. [...]"
+      "extrait": "Red Hat has taken its Ansible Galaxy community hub offline while it investigates a security breach that cybersecurity firm Lava reported over the weekend. [...]"
     },
     {
-      "titre": "Rogers warns of data breach impacting internet and TV customers",
-      "lien": "https://www.bleepingcomputer.com/news/security/rogers-warns-of-data-breach-impacting-internet-and-tv-customers/",
-      "source": "BleepingComputer",
-      "langue": "en",
-      "date": "2026-12-27T15:37:46.000Z",
-      "axe": "Actu cyber",
-      "extrait": "Canadian telecommunications giant Rogers Communications is warning customers of a data breach after attackers gained access to an internal system containing customer information. [...]"
-    },
-    {
-      "titre": "Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack",
-      "lien": "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/",
-      "source": "BleepingComputer",
-      "langue": "en",
-      "date": "2026-12-26T16:49:38.000Z",
-      "axe": "Actu cyber",
-      "extrait": "Florida healthcare system Orlando Health has confirmed that it's recent disruptions were caused by an ARTEX AI-powered cyberattack that forced the organization to take IT systems offline. [...]"
-    },
-    {
-      "titre": "Coinbase confirms Christmas Day exploit after $80 million in crypto withdrawals",
-      "lien": "https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/",
-      "source": "BleepingComputer",
-      "langue": "en",
-      "date": "2026-12-26T15:32:34.000Z",
-      "axe": "Actu cyber",
-      "extrait": "Cryptocurrency exchange Coinbase has confirmed that threat actors exploited a vulnerability in its platform on Christmas Day to steal corporate funds, following reports of over $86 million in suspicious cryptocurrency…"
-    },
-    {
-      "titre": "Kali Linux 2026.4 released with 5 new tools, GNOME 51",
-      "lien": "https://www.bleepingcomputer.com/news/security/kali-linux-20264-released-with-5-new-tools-gnome-51/",
-      "source": "BleepingComputer",
-      "langue": "en",
-      "date": "2026-12-26T14:31:40.000Z",
-      "axe": "Actu cyber",
-      "extrait": "Kali Linux released version 2026.4, its final update of the year, introducing five new hacking tools, the GNOME 51 desktop environment, numerous security updates, and improved Kali NetHunter support for smartwatches…"
-    },
-    {
-      "titre": "Nexi Breach Exposes Card Data From About 42,000 Transactions, Including Some CVVs",
-      "lien": "https://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html",
+      "titre": "A Defensive Framework to Mitigate Agentic Attacks",
+      "lien": "https://thehackernews.com/2026/12/a-defensive-framework-to-mitigate.html",
       "source": "The Hacker News",
       "langue": "en",
-      "date": "2026-12-26T08:47:44.000Z",
+      "date": "2026-12-29T12:15:11.000Z",
       "axe": "Actu cyber",
-      "extrait": "Italian payments group Nexi has disclosed that it detected unauthorized access to its systems, allowing the attackers to harvest sensitive payment transaction data from a \"limited number\" of customers. The incident…"
+      "extrait": "The intrusion attack no longer needs a person Attackers now hand the whole intrusion to software. Agentic offensive frameworks give AI agents a goal and a set of ordinary hacking tools. The agents scan, try, read the…"
     },
     {
-      "titre": "WebRTC Skimmer May Have Stolen 32,000+ Supré Customers’ Credit Card Data",
-      "lien": "https://thehackernews.com/2026/12/webrtc-skimmer-may-have-stolen-32000.html",
+      "titre": "Jeanne Heuré (Capgemini Invent) : « La remédiation devient l'axe majeur de la cybersécurité »",
+      "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/jeanne-heure-capgemini-invent-la-remediation-devient-l-axe-majeur-de-la-cybersecurite",
+      "source": "Le Monde Informatique",
+      "langue": "fr",
+      "date": "2026-12-29T12:10:15.000Z",
+      "axe": "Actu cyber",
+      "extrait": "L'accélération des cyberattaques par l'IA conduit des entreprises à envisager la suspension de certaines applications et à revoir leurs processus de remédiation. Dans un entretien accordé au Monde Informatique, Jeanne…"
+    },
+    {
+      "titre": "CISA Warns of Active Attacks Exploiting SonicWall, Movable Type and Rocket Software Flaws",
+      "lien": "https://thehackernews.com/2026/12/cisa-warns-of-active-exploitation-of.html",
       "source": "The Hacker News",
       "langue": "en",
-      "date": "2026-12-26T06:46:11.000Z",
+      "date": "2026-12-29T12:03:05.000Z",
       "axe": "Actu cyber",
-      "extrait": "Australian fashion retailer Supré has disclosed that more than 32,000 customers may have had their credit card information stolen by threat actors as part of a skimming attack that recently came to light. According to…"
+      "extrait": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Monday added three security flaws impacting Six Apart Movable Type, SonicWall Secure Mobile Access 1000 (SMA 1000) series appliances, and Rocket…"
+    },
+    {
+      "titre": "Cyberattaques bancaires : ZATAZ lance son observatoire",
+      "lien": "https://www.zataz.com/cyberattaques-bancaires-zataz-lance-son-observatoire/",
+      "source": "ZATAZ",
+      "langue": "fr",
+      "date": "2026-12-29T12:02:00.000Z",
+      "axe": "Actu cyber",
+      "extrait": "Découvrez l'observatoire ZATAZ des cyberattaques bancaires, des fuites KYC et des risques pour votre identité numérique. Cet article Cyberattaques bancaires : ZATAZ lance son observatoire est apparu en premier sur…"
+    },
+    {
+      "titre": "Grand Orient de France : le pirate présumé face aux juges",
+      "lien": "https://www.zataz.com/grand-orient-de-france-le-pirate-presume-face-aux-juges/",
+      "source": "ZATAZ",
+      "langue": "fr",
+      "date": "2026-12-29T10:57:58.000Z",
+      "axe": "Actu cyber",
+      "extrait": "Piratage du Grand Orient de France : la DGSI interpelle un suspect de 22 ans, attendu devant la justice en janvier. Cet article Grand Orient de France : le pirate présumé face aux juges est apparu en premier sur…"
+    },
+    {
+      "titre": "Microsoft Defender fails to block malicious sites on iPhones",
+      "lien": "https://www.bleepingcomputer.com/news/microsoft/microsoft-defender-fails-to-block-malicious-sites-on-iphones/",
+      "source": "BleepingComputer",
+      "langue": "en",
+      "date": "2026-12-29T10:56:50.000Z",
+      "axe": "Actu cyber",
+      "extrait": "Microsoft says iPhone users who updated to iOS 27 can still open malicious websites that IT teams have blocked using Microsoft Defender for Endpoint Web Protection. [...]"
+    },
+    {
+      "titre": "Cadastre piraté : 81 millions de lignes de données en vente",
+      "lien": "https://www.zataz.com/cadastre-pirate-81-millions-de-lignes-de-donnees-en-vente/",
+      "source": "ZATAZ",
+      "langue": "fr",
+      "date": "2026-12-29T10:23:17.000Z",
+      "axe": "Actu cyber",
+      "extrait": "Cadastre piraté : un internaute revendique la vente de 81 millions de lignes cadastrales et de 524 902 comptes. Cet article Cadastre piraté : 81 millions de lignes de données en vente est apparu en premier sur ZATAZ.COM…"
+    },
+    {
+      "titre": "CISA confirms SonicWall auth bypass now exploited in attacks",
+      "lien": "https://www.bleepingcomputer.com/news/security/cisa-confirms-sonicwall-auth-bypass-now-exploited-in-attacks/",
+      "source": "BleepingComputer",
+      "langue": "en",
+      "date": "2026-12-29T09:16:32.000Z",
+      "axe": "Actu cyber",
+      "extrait": "The US Cybersecurity and Infrastructure Security Agency (CISA) has confirmed that a recently patched SonicWall authentication bypass flaw is now being exploited in attacks and ordered federal agencies to secure their…"
+    },
+    {
+      "titre": "Citrix discloses breach, urges customers to rotate credentials",
+      "lien": "https://www.bleepingcomputer.com/news/security/citrix-urges-customers-to-rotate-api-keys-access-tokens-after-cloud-breach/",
+      "source": "BleepingComputer",
+      "langue": "en",
+      "date": "2026-12-29T08:14:58.000Z",
+      "axe": "Actu cyber",
+      "extrait": "Citrix warned customers that attackers who breached its Endpoint Management cloud service on Christmas Eve stole sensitive data, including credentials and API keys. [...]"
+    },
+    {
+      "titre": "Hackers Exploit CVSS 10.0 ByteDance UI-TARS Flaw Still Unpatched in 3 npm Packages",
+      "lien": "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html",
+      "source": "The Hacker News",
+      "langue": "en",
+      "date": "2026-12-29T07:50:25.000Z",
+      "axe": "Actu cyber",
+      "extrait": "A maximum-severity security flaw impacting ByteDance UI-TARS, an open-source artificial intelligence (AI) agent, has come under active exploitation in the wild. The vulnerability, tracked as CVE-2026-81735 (CVSS score…"
+    },
+    {
+      "titre": "Halo Confirms Hackers Are Exploiting Halo2Shell on Unpatched Self-Hosted HaloPSA Servers",
+      "lien": "https://thehackernews.com/2026/12/halo-confirms-hackers-are-exploiting.html",
+      "source": "The Hacker News",
+      "langue": "en",
+      "date": "2026-12-29T04:18:04.000Z",
+      "axe": "Actu cyber",
+      "extrait": "Halo has disclosed that it's seeing limited exploitation associated with a newly disclosed critical security flaw in the HaloPSA Professional Services Automation (PSA) platform. \"Exploitation of the zero-day…"
+    },
+    {
+      "titre": "Lantern VPN Breach Exposed Android and Linux Signing Keys, Direct APK Downloads Still Use One",
+      "lien": "https://thehackernews.com/2026/12/lantern-vpn-breach-exposed-android-and.html",
+      "source": "The Hacker News",
+      "langue": "en",
+      "date": "2026-12-29T04:07:44.000Z",
+      "axe": "Actu cyber",
+      "extrait": "Lantern, a nonprofit VPN built to get around internet censorship, kept signing the Android app on its own download channel with a key exposed in its December breach. A test build released on Sunday still carries that…"
+    },
+    {
+      "titre": "Citrix Says Hacker Stole Customer Data in Endpoint Management Cloud Breach, Urges Credential Rotation",
+      "lien": "https://thehackernews.com/2026/12/citrix-says-hacker-stole-customer-data.html",
+      "source": "The Hacker News",
+      "langue": "en",
+      "date": "2026-12-29T03:48:40.000Z",
+      "axe": "Actu cyber",
+      "extrait": "An attacker broke into Citrix Endpoint Management (CEM), a cloud service that companies use to manage employee devices, and copied customer data last Thursday, Citrix said on Monday. The theft affected some customers…"
+    },
+    {
+      "titre": "PaperCut Ships Urgent Patches After Attackers Chain Up to 4 Flaws for Remote Code Execution",
+      "lien": "https://thehackernews.com/2026/12/papercut-ships-urgent-patches-after.html",
+      "source": "The Hacker News",
+      "langue": "en",
+      "date": "2026-12-29T03:36:54.000Z",
+      "axe": "Actu cyber",
+      "extrait": "PaperCut has released security updates for its NG and MF print management software after attackers chained up to four vulnerabilities to run code remotely on internet-facing servers, the company said. The updates…"
+    },
+    {
+      "titre": "What Happens When Security Teams Give AI a Goal Instead of a Task",
+      "lien": "https://thehackernews.com/2026/12/what-happens-when-security-teams-give.html",
+      "source": "The Hacker News",
+      "langue": "en",
+      "date": "2026-12-29T03:18:00.000Z",
+      "axe": "Actu cyber",
+      "extrait": "At 2 a.m., an attacker points AI at a target and lets the campaign run itself. It finds an exposed VPN gateway, tries an exploit, fails, automatically rewrites it, and tries again. Twenty minutes later it's inside, and…"
+    },
+    {
+      "titre": "Hackers Breached Ansible Galaxy and Planted Code Targeting Users’ GitHub OAuth Tokens",
+      "lien": "https://thehackernews.com/2026/12/hackers-breached-ansible-galaxy-and.html",
+      "source": "The Hacker News",
+      "langue": "en",
+      "date": "2026-12-29T03:17:05.000Z",
+      "axe": "Actu cyber",
+      "extrait": "Attackers compromised Ansible Galaxy, the public registry where teams download shared Ansible automation code, and uploaded collections built to run on its servers and steal credentials, security company StepSecurity…"
+    },
+    {
+      "titre": "Avantages Jeunes : 1,8 million de fiches revendiquées",
+      "lien": "https://www.zataz.com/avantages-jeunes-18-million-de-fiches-revendiquees/",
+      "source": "ZATAZ",
+      "langue": "fr",
+      "date": "2026-12-28T17:02:42.000Z",
+      "axe": "Actu cyber",
+      "extrait": "Avantages Jeunes : un pirate revendique 1,8 million de fiches contenant notamment des données de mineurs. Cet article Avantages Jeunes : 1,8 million de fiches revendiquées est apparu en premier sur ZATAZ.COM ."
+    },
+    {
+      "titre": "Wasp : un nouveau groupe de rançonneurs entre en scène",
+      "lien": "https://www.zataz.com/wasp-un-nouveau-groupe-de-ranconneurs-entre-en-scene/",
+      "source": "ZATAZ",
+      "langue": "fr",
+      "date": "2026-12-28T16:45:14.000Z",
+      "axe": "Actu cyber",
+      "extrait": "Wasp, nouveau groupe de rançonneurs, revendique 17 victimes, dont Lausanne, Waterloo et la société XEFI. Cet article Wasp : un nouveau groupe de rançonneurs entre en scène est apparu en premier sur ZATAZ.COM ."
+    },
+    {
+      "titre": "Coinbase piraté, 45 millions de données à vendre",
+      "lien": "https://www.zataz.com/coinbase-pirate-45-millions-de-donnees-a-vendre/",
+      "source": "ZATAZ",
+      "langue": "fr",
+      "date": "2026-12-28T15:58:04.000Z",
+      "axe": "Actu cyber",
+      "extrait": "Coinbase piraté à Noël. ZATAZ découvre la vente de 109 millions de données revendiquées de Coinbase et Binance. Cet article Coinbase piraté, 45 millions de données à vendre est apparu en premier sur ZATAZ.COM ."
+    },
+    {
+      "titre": "Cyberattaque : les aéroports de la Côte d’Azur touchés",
+      "lien": "https://www.zataz.com/cyberattaque-les-aeroports-de-la-cote-dazur-touches/",
+      "source": "ZATAZ",
+      "langue": "fr",
+      "date": "2026-12-28T15:28:00.000Z",
+      "axe": "Actu cyber",
+      "extrait": "Cyberattaque contre Isoskèle : Aéroports de la Côte d’Azur confirme une violation de données personnelles de clients. Cet article Cyberattaque : les aéroports de la Côte d’Azur touchés est apparu en premier sur ZATAZ.COM…"
+    },
+    {
+      "titre": "XEFI visé par le groupe de hackers WASP, qui menace de publier des données",
+      "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/xefi-vise-par-le-groupe-de-hackers-wasp-qui-menace-de-publier-des-donnees",
+      "source": "Le Monde Informatique",
+      "langue": "fr",
+      "date": "2026-12-28T15:18:04.000Z",
+      "axe": "Actu cyber",
+      "extrait": "Le prestataire informatique français XEFI fait l'objet d'une revendication de cyberattaque par un nouveau groupe cybercriminel baptisé WASP. La société XEFI Grand Lyon SAS figure sur son site de divulgation de données…"
+    },
+    {
+      "titre": "PaperCut NG et MF : des attaques assistées par IA exploitent plusieurs failles",
+      "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/papercut-ng-et-mf-des-attaques-assistees-par-ia-exploitent-plusieurs-failles",
+      "source": "Le Monde Informatique",
+      "langue": "fr",
+      "date": "2026-12-28T14:32:02.000Z",
+      "axe": "Actu cyber",
+      "extrait": "Des attaquants exploitent en chaîne plusieurs vulnérabilités des serveurs de gestion d'impression PaperCut NG et MF avec l'aide de l'IA, selon l'éditeur. Celui-ci indique avoir été alerté par des spécialistes du…"
+    },
+    {
+      "titre": "WhatsApp renforce son chiffrement avec une protection contre les futures attaques quantiques",
+      "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/whatsapp-renforce-son-chiffrement-avec-une-protection-contre-les-futures-attaques-quantiques",
+      "source": "Le Monde Informatique",
+      "langue": "fr",
+      "date": "2026-12-28T14:27:14.000Z",
+      "axe": "Actu cyber",
+      "extrait": "L'objectif est de protéger les échanges contre les futures capacités de déchiffrement des ordinateurs quantiques, mais aussi contre les attaques dites « collecter maintenant, déchiffrer plus tard »."
+    },
+    {
+      "titre": "Cyberattaques de Noël : les accès aux SI et les prestataires en première ligne",
+      "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/cyberattaques-de-noel-les-acces-aux-si-et-les-prestataires-en-premiere-ligne",
+      "source": "Le Monde Informatique",
+      "langue": "fr",
+      "date": "2026-12-28T14:12:00.000Z",
+      "axe": "Actu cyber",
+      "extrait": "Intrusion dans des environnements cloud de Mistral AI, données clients exposées chez les prestataires de La Poste Mobile et Nexity : les cyberattaques révélées autour de Noël, en France et à l'étranger, soulignent les…"
     },
     {
       "titre": "Cyberattaques en série à Noël, de la place Beauvau à Suez et TotalEnergies",
@@ -399,114 +507,6 @@
       "date": "2026-12-21T13:15:00.000Z",
       "axe": "Phishing",
       "extrait": "Lead Analysts : Prabhakaran R, Jeewan Singh Jalal For decades WordPress has been one of the most popular ways to build a website with no coding experience or access to developers."
-    },
-    {
-      "titre": "Cyberattaques du week-end : le préjudice d'Arkéa réévalué à 220 M€",
-      "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/cyberattaques-du-week-end-le-prejudice-d-arkea-reevalue-a-220-m",
-      "source": "Le Monde Informatique",
-      "langue": "fr",
-      "date": "2026-12-21T10:41:09.000Z",
-      "axe": "Actu cyber",
-      "extrait": "Le parquet de Paris a revu à la hausse le montant du préjudice subi par Crédit Mutuel Arkéa. Le week-end des 19 et 20 décembre 2026 a également été marqué par des révélations sur des compromissions de données chez…"
-    },
-    {
-      "titre": "Menace associée aux environnements agentiques offensifs et recommandations (21 décembre 2026)",
-      "lien": "https://www.cert.cyber.gouv.fr/cti/CERTFR-2026-CTI-011/",
-      "source": "CERT-FR",
-      "langue": "fr",
-      "date": "2026-12-21T00:00:00.000Z",
-      "axe": "Actu cyber",
-      "extrait": "Les membres du Centre de Coordination des Crises Cyber (C4*) ont connaissance de plusieurs incidents de sécurité liés à l’utilisation par les attaquants d’outils exploitant le potentiel de l’intelligence artificielle…"
-    },
-    {
-      "titre": "Faux iPhone 18 Pro Max : attention à l’arnaque",
-      "lien": "https://www.zataz.com/faux-iphone-18-pro-max-attention-a-larnaque/",
-      "source": "ZATAZ",
-      "langue": "fr",
-      "date": "2026-12-20T09:28:51.000Z",
-      "axe": "Actu cyber",
-      "extrait": "ZATAZ détecte des ventes de faux iPhone 18 Pro Max. Découvrez les dangers et les recours possibles. Cet article Faux iPhone 18 Pro Max : attention à l’arnaque est apparu en premier sur ZATAZ.COM ."
-    },
-    {
-      "titre": "Toyota France : 15 000 données B2B revendiquées par un pirate",
-      "lien": "https://www.zataz.com/toyota-france-15-000-donnees-b2b-revendiquees-par-un-pirate/",
-      "source": "ZATAZ",
-      "langue": "fr",
-      "date": "2026-12-20T09:19:00.000Z",
-      "axe": "Actu cyber",
-      "extrait": "Toyota France visé par une revendication de fuite de 15 000 données personnelles, commerciales et transactionnelles. Cet article Toyota France : 15 000 données B2B revendiquées par un pirate est apparu en premier sur…"
-    },
-    {
-      "titre": "Leboncoin : pourquoi changer votre mot de passe ?",
-      "lien": "https://www.zataz.com/leboncoin-pourquoi-changer-votre-mot-de-passe/",
-      "source": "ZATAZ",
-      "langue": "fr",
-      "date": "2026-12-20T09:17:55.000Z",
-      "axe": "Actu cyber",
-      "extrait": "ZATAZ découvre une annonce cybercriminelle ciblant les utilisateurs de Leboncoin. Voici comment sécuriser votre compte. Cet article Leboncoin : pourquoi changer votre mot de passe ? est apparu en premier sur ZATAZ.COM ."
-    },
-    {
-      "titre": "Fuites de données : la NBA et la LNB dans le viseur",
-      "lien": "https://www.zataz.com/fuites-de-donnees-la-nba-et-la-lnb-dans-le-viseur/",
-      "source": "ZATAZ",
-      "langue": "fr",
-      "date": "2026-12-20T08:54:02.000Z",
-      "axe": "Actu cyber",
-      "extrait": "NBA et LNB : des pirates revendiquent des documents confidentiels du basketball professionnel. Cet article Fuites de données : la NBA et la LNB dans le viseur est apparu en premier sur ZATAZ.COM ."
-    },
-    {
-      "titre": "Leocare piraté : les données d’assurés dérobées",
-      "lien": "https://www.zataz.com/leocare-pirate-les-donnees-dassures-derobees/",
-      "source": "ZATAZ",
-      "langue": "fr",
-      "date": "2026-12-19T13:38:13.000Z",
-      "axe": "Actu cyber",
-      "extrait": "Leocare victime d'un piratage : données personnelles, IBAN et immatriculations dérobés. Cet article Leocare piraté : les données d’assurés dérobées est apparu en premier sur ZATAZ.COM ."
-    },
-    {
-      "titre": "Jacquie et Michel : deux fuites affichées !",
-      "lien": "https://www.zataz.com/jacquie-et-michel-deux-fuites-affichees/",
-      "source": "ZATAZ",
-      "langue": "fr",
-      "date": "2026-12-19T13:05:38.000Z",
-      "axe": "Actu cyber",
-      "extrait": "Jacquie et Michel : deux fuites revendiquées, avec des risques de sextorsion. Cet article Jacquie et Michel : deux fuites affichées ! est apparu en premier sur ZATAZ.COM ."
-    },
-    {
-      "titre": "Auchan et Waltio : la vengeance d’un pirate informatique",
-      "lien": "https://www.zataz.com/pirate-informatique-waltio-auchan/",
-      "source": "ZATAZ",
-      "langue": "fr",
-      "date": "2026-12-19T12:51:40.000Z",
-      "axe": "Actu cyber",
-      "extrait": "Pirate informatique : Auchan et Waltio voient leurs données ressurgir, sur fond de règlement de comptes. Cet article Auchan et Waltio : la vengeance d’un pirate informatique est apparu en premier sur ZATAZ.COM ."
-    },
-    {
-      "titre": "Magic Box : quand les pirates jouent à la boîte mystère",
-      "lien": "https://www.zataz.com/magic-box-quand-les-pirates-jouent-a-la-boite-mystere/",
-      "source": "ZATAZ",
-      "langue": "fr",
-      "date": "2026-12-19T12:29:11.000Z",
-      "axe": "Actu cyber",
-      "extrait": "Magic box : une boîte mystère cybercriminelle expose des données personnelles. Cet article Magic Box : quand les pirates jouent à la boîte mystère est apparu en premier sur ZATAZ.COM ."
-    },
-    {
-      "titre": "Banque alimentaire : une fuite de données revendiquée",
-      "lien": "https://www.zataz.com/banque-alimentaire-pirate/",
-      "source": "ZATAZ",
-      "langue": "fr",
-      "date": "2026-12-19T11:42:24.000Z",
-      "axe": "Actu cyber",
-      "extrait": "Une fuite présumée expose des données personnelles et sociales attribuées aux bénéficiaires de la Banque alimentaire. Cet article Banque alimentaire : une fuite de données revendiquée est apparu en premier sur ZATAZ.COM…"
-    },
-    {
-      "titre": "Manifestations : les réseaux sociaux sous surveillance",
-      "lien": "https://www.zataz.com/manifestations-les-reseaux-sociaux-sous-surveillance/",
-      "source": "ZATAZ",
-      "langue": "fr",
-      "date": "2026-12-19T11:19:45.000Z",
-      "axe": "Actu cyber",
-      "extrait": "Manifestations du 19 décembre : comment le cyber-renseignement détecte les appels à la violence sur les réseaux sociaux. Cet article Manifestations : les réseaux sociaux sous surveillance est apparu en premier sur…"
     },
     {
       "titre": "TOAD Attacks: How Callback Phishing Weaponizes The Phone Number",
